@@ -1,0 +1,51 @@
+# The stream proxy
+
+Some services deliver audio MPD can't play well by itself. `ap-stream` runs a
+local **stream proxy**: MPD is given `http://127.0.0.1:<port>/stream/<n>.mp4`,
+and the proxy fetches, follows playlists and refreshes URLs. It never
+transcodes: the audio passes through untouched.
+
+## HLS of fragmented MP4
+
+A source resolves an item to `Playable::Hls` (an HLS playlist of fragmented
+MP4, such as SoundCloud's AAC). The registry hands it to the proxy, and MPD
+gets the proxy's URL.
+
+### Why not give MPD the playlist?
+
+Measured with SoundCloud on MPD 0.24:
+
+- Seeking in a short track **ended it** (ffmpeg misread the fragment after
+  the seek: 22 of 23 seeks), and seeking far into a long one downloaded every
+  segment before the target while MPD didn't answer (43 MB for 10 minutes).
+- The playlist's signed URL lasts about the track's length plus 2 minutes
+  from when it's resolved, and the player resolves the next item while the
+  current one plays: after a long track, it's dead.
+
+### How it's served
+
+As **one MP4 file with byte ranges**:
+
+1. The init section.
+2. One `sidx` indexing the whole file, reaching its end (ffmpeg only trusts
+   an index that does; with a `sidx` per segment it walks every fragment at
+   open).
+3. Each segment in a **fixed-size slot**, padded with a `free` box (its own
+   `styp`/`sidx` dropped), so byte offsets map to segments from the playlist
+   alone.
+4. A small `free` box at the end.
+
+Nothing is fetched until MPD opens the URL; then the init and first segment
+together, the next segments two ahead, a few kept. A refused URL (401, 403,
+404, 410) resolves the item again through the registry.
+
+### Result
+
+Measured through `audiopid` on a PC: a track starts in 1.2–2.4 s, seeks land
+exactly and at once (45:00 into a 90-minute set: 0.4 s), tracks follow each
+other gaplessly.
+
+## Planned
+
+`Playable::Proxy` (a source feeding bytes it assembles itself), MPEG-TS and
+DASH, and checking the proxy's memory and CPU on a Zero 2 W.

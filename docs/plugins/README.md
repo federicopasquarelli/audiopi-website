@@ -1,0 +1,94 @@
+# Plugins
+
+A **plugin** is a music source that runs as its own program. `audiopid`
+starts it, talks to it over a Unix socket, and treats it like any built-in
+source: the player, the API and the web app can't tell them apart. Spotify,
+AirPlay, Bluetooth, SoundCloud and Bandcamp are all plugins.
+
+## Before you start
+
+- **No source-specific code goes in the core or the web app.** A plugin uses
+  the contract as it is. If it needs something the contract lacks (a
+  capability, a node kind, a `Playable` variant), extend the contract in
+  `ap-source` so every source can use it.
+- **Pick the kind:**
+
+  | Kind | Who picks the music | Audio path |
+  |---|---|---|
+  | `catalogue` | The AudioPi app: browse and queue | The plugin `resolve`s an item to a file or URL; MPD plays it |
+  | `receiver` | An app on another device | The plugin's program plays into PipeWire and reports what's playing |
+  | `live` | A signal on a physical input | Not supported by plugins yet |
+
+- **Keep it light.** Every installed plugin costs a process (≈ 2–4 MB), and
+  AudioPi runs on a 512 MB Zero 2 W. Use
+  `#[tokio::main(flavor = "current_thread")]` and only the dependencies you
+  need.
+- **Licensing.** MIT OR Apache-2.0 like the rest of the workspace. GPL
+  programs may only run as separate processes.
+- **Unofficial integrations** (undocumented APIs, scraping) are always
+  plugins, never built-in sources.
+
+## Anatomy
+
+```
+plugins/<id>/
+├─ plugin.toml      the manifest: identity, kind, capabilities, settings, texts
+├─ install.sh       run as root when the user installs the plugin
+├─ uninstall.sh     run as root when the user uninstalls it
+├─ Cargo.toml       a workspace crate (the workspace includes ../plugins/*)
+└─ src/
+   ├─ main.rs       a few lines: ap_plugin_sdk::run(...)
+   ├─ lib.rs        the plugin: implements ap_plugin_sdk::Plugin
+   └─ tests.rs
+```
+
+- `<id>` is the folder name, the source id and the URI prefix
+  (`<id>:<anything>`): lowercase letters, digits and `-`, starting with a
+  letter.
+- The program is the manifest's `exec`, by convention
+  `audiopi-plugin-<id>`.
+- On the device the folder is `/usr/lib/audiopi/plugins/<id>/`
+  (root-owned), the program in its `bin/`.
+
+## Lifecycle
+
+1. **Catalogue.** `audiopid` reads every `plugins/*/plugin.toml` at start. A
+   manifest that doesn't validate is logged and skipped. The Plugins page
+   lists every valid one.
+2. **Install.** The user presses Install. `audiopid` starts
+   `audiopi-plugin-install@<id>.service` over D-Bus, which runs `install.sh`
+   as root. The state is saved in `/data/config/plugins.toml`.
+3. **Start.** `audiopid` listens on `/run/audiopi/plugins/<id>/plugin.sock`
+   and starts the program with:
+
+   | Variable | Value |
+   |---|---|
+   | `AUDIOPI_PLUGIN_SOCKET` | The socket to connect to |
+   | `AUDIOPI_PLUGIN_DATA` | `/data/plugins/<id>`: persistent, deleted on uninstall |
+   | `AUDIOPI_PLUGIN_RUN` | `/run/audiopi/plugins/<id>`: tmpfs, cleared at boot |
+   | `PIPEWIRE_PROPS` | `{ audiopi.source = "<id>" }`, so its audio is recognised |
+
+4. **Configure.** The first call is always `configure` (settings, secrets,
+   device name), sent again on every change. The plugin reports its status.
+5. **Serve.** Calls arrive (`browse`, `expand`, `resolve`, `control`,
+   `action`…), and the plugin sends events whenever it likes.
+6. **Supervision.** If the program exits, `audiopid` restarts it with
+   backoff. It runs as its own process group: when it stops, everything it
+   started is killed too.
+7. **Uninstall.** The program is stopped and `uninstall.sh` runs as root.
+   Its settings, secrets and `/data/plugins/<id>` are deleted.
+
+## The plugins in the repository
+
+| Plugin | Kind | Shows |
+|---|---|---|
+| `plugins/soundcloud` | catalogue | A web API with no account, search, paging by id and cursor, `Playable::Hls` through the stream proxy, a fake service for tests |
+| `plugins/bandcamp` | catalogue | JSON APIs over GET and POST, paging by cursor, a `text` setting, a card notice, MP3 streams as `Playable::Url`, a fake service for tests |
+| `plugins/spotify` | receiver | A wrapped program downloaded on first use, a WebSocket client, transport/seek/volume, a `secret` setting |
+| `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
+| `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
+| `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
+
+## Next
+
+Build one: [the tutorial](./tutorial.md).

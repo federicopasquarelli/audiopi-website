@@ -1,0 +1,67 @@
+# Reference: plugin.toml
+
+Unknown keys are rejected.
+
+| Key | Required | Meaning |
+|---|---|---|
+| `id` | ✓ | The folder name; source id and URI prefix. `[a-z][a-z0-9-]*` |
+| `name` | ✓ | Display name |
+| `version` | ✓ | The plugin's version |
+| `api` | ✓ | Source Plugin Protocol version: `1` |
+| `kind` | ✓ | `catalogue` \| `receiver` \| `live` |
+| `capabilities` | | Any of `browse`, `search`, `queue`, `transport`, `seek`, `metadata`, `volume`, `auto_start`, `record`, `resume` ([meanings](../concepts/sources.md#capabilities)) |
+| `exec` | ✓ | Program name in the plugin's `bin/`. `[a-z][a-z0-9-]*` |
+| `actions` | | Card button names. `[a-z][a-z0-9_]*` |
+| `item_actions` | | View-item button names |
+| `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` |
+| `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice`), `default` (not for `secret`), `choices` (required for `choice`) |
+| `[strings.<lang>]` | | Texts per language, below |
+
+Text values are at most 1024 characters with no control characters.
+
+## String keys
+
+| Key | Used for |
+|---|---|
+| `description` | The plugin's line on the Plugins page and its card |
+| `settings.<key>.label`, `settings.<key>.help` | A setting's label and help |
+| `choices.<key>.<value>` | A choice's labels (otherwise the raw value) |
+| `actions.<name>` | A button's label (card and item buttons) |
+| anything else | Keys the plugin's `View` uses (`ready_help`…), with `{placeholders}` |
+
+## A real one: Bluetooth
+
+```toml
+id = "bluetooth"
+name = "Bluetooth"
+version = "0.1.0"
+api = 1
+kind = "receiver"
+capabilities = ["transport", "volume", "metadata"]
+exec = "audiopi-plugin-bluetooth"
+# The view shows whichever applies: `pair` or `stop_pairing` (receiving),
+# `scan` or `stop_scan` (sending).
+actions = ["pair", "stop_pairing", "scan", "stop_scan"]
+item_actions = ["connect", "disconnect", "forget"]
+# A phone's audio is made by PipeWire's Bluetooth plugin, not by this
+# plugin's program: it's claimed for the audio switch by its properties.
+streams = [{ "device.api" = "bluez5" }]
+
+[[settings]]
+key = "mode"
+type = "choice"
+choices = ["receive", "send"]
+default = "receive"
+
+[strings.en]
+description = "Play from a phone, tablet or computer over Bluetooth…"
+settings.mode.label = "Bluetooth audio"
+choices.mode.receive = "Receive: play from a phone to AudioPi"
+choices.mode.send = "Send: play from AudioPi to a speaker or headphones"
+actions.pair = "Pair a new device"
+pairing = "Visible as “{name}” for 2 minutes: …"
+# …
+
+[strings.it]
+# every key again, in Italian
+```

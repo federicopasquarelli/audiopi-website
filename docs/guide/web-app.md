@@ -1,0 +1,72 @@
+# The web app
+
+AudioPi's interface is a web app served by the device itself at
+`http://audiopi.local` (or the device's address). Open it on a phone, a
+tablet or a computer; there's nothing to install.
+
+## Layout
+
+- **Phone** (the default): a bottom bar (Home, Library, Search, Queue,
+  Settings, Plugins) and a **mini player** above it. Tap the mini player for
+  **Now playing**.
+- **From 768 px wide**: a sidebar and a player bar at the bottom.
+
+Every page has its own URL (`/library/albums/3`, `/settings#audio`), so the
+back button, bookmarks and shared links work.
+
+## Main screens
+
+| Screen | What's there |
+|---|---|
+| **Home** | Recently added albums |
+| **Library** | The sections (albums, artists, folders, genres, playlists, sources), recently played tracks and recently added albums. See [Library](./library.md) |
+| **Search** | The library first, then every source that can search. See [Search](./search.md) |
+| **Now playing** | The cover, track, source, seek bar, volume, shuffle and repeat, over a fluid background in the cover's colours |
+| **Queue** | Up next in the real play order: drag to reorder, remove, jump, Save as playlist |
+| **Settings** | Typed cards in tabs: General, Network, Audio, Library |
+| **Plugins** | Every plugin with Install / Uninstall, and the installed ones' status and settings |
+
+## Playing things
+
+Albums, folders, artists, genres, playlists and tracks all offer the same
+actions, on a button row and in a menu (**right-click** on a computer,
+**long-press** on a phone):
+
+- **Play**: replaces the queue and plays.
+- **Shuffle**: replaces the queue with shuffle on.
+- **Play next**: right after the current item.
+- **Add to queue**: at the end.
+- **Add to playlist**: an existing playlist or a new one.
+
+Details in [Playback](./playback.md).
+
+## Lock screen and notifications
+
+On phones, the browser's **Media Session** support puts the title, artist,
+cover and play/pause/next/previous on the lock screen and in the
+notification area while AudioPi's tab is open.
+
+## Now playing colours
+
+When the playing track's cover changes, `audiopid` takes six colours from it,
+whatever the source (a library album, an AirPlay sender's cover, a Spotify
+cover), and the Now playing background fades to them. Nothing is stored:
+only the latest palette is kept, in memory.
+
+## Theme and language
+
+Light, dark or following the system, and English or Italian. Both are
+choices of each browser, not settings of the device.
+
+## Live, no polling
+
+Everything that changes (the player, the queue, a library scan, the network,
+plugins) arrives over a WebSocket the moment it happens. The app never polls,
+and the device sends no per-second position ticks: the app moves the seek
+bar itself from the last known position.
+
+## Offline
+
+The web app makes no requests outside the device: no web fonts, CDNs or
+analytics. The one exception is cover art a source hands over as its own URL
+(Spotify's covers), which the browser loads from that source.

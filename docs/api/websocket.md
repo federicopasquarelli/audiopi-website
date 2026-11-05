@@ -1,0 +1,117 @@
+# WebSocket
+
+The WebSocket carries **events and snapshots**, and accepts **the same
+commands as REST**: same names, parameters, results and error codes, because
+both run the same code. Reads stay on REST.
+
+## Connecting
+
+```
+GET /api/v1/ws   (Upgrade: websocket)
+```
+
+- **Origin check:** a handshake whose `Origin` doesn't name the same host as
+  `Host` gets HTTP 403 (`cross_origin`). Clients that send no `Origin`
+  (apctl, scripts) are allowed.
+- **Auth:** none yet (open on the LAN).
+- **Framing:** one JSON object per text frame, UTF-8.
+
+## The envelope
+
+Every message from the server:
+
+```json
+{ "seq": 1042, "ts": 1792000000000, "type": "player.state", "data": { } }
+```
+
+| Field | Meaning |
+|---|---|
+| `seq` | Per-connection counter, starting at 1 with `hello`, +1 per message, **no gaps**. A gap means the client missed something |
+| `ts` | When the event was produced (Unix epoch ms) |
+| `type` | `<topic>.<event>`, or `hello` / `ack` / `error` / `resync` |
+| `data` | The payload; its shape depends on `type` |
+
+Clients must ignore unknown `type`s and unknown fields.
+
+## hello
+
+The first message:
+
+```json
+{ "seq": 1, "ts": 1792000000000, "type": "hello", "data": { "api": 1, "version": "0.1.0", "name": "Living room" } }
+```
+
+## Client operations
+
+```json
+{ "id": 1, "op": "subscribe",   "topics": ["player", "queue"] }
+{ "id": 2, "op": "unsubscribe", "topics": ["queue"] }
+{ "id": 3, "op": "ping" }
+{ "id": 4, "op": "command", "command": { "name": "player.volume", "params": { "volume": 40 } } }
+```
+
+`id` is the client's, echoed in the reply:
+
+| Reply | When |
+|---|---|
+| `{"type": "ack", "data": {"id": 1}}` | It succeeded. For a command, `data.result` is what the REST route returns |
+| `{"type": "error", "data": {"id": 1, "code": "…", "message": "…"}}` | It failed; nothing was applied |
+
+| `code` | Meaning |
+|---|---|
+| `bad_request` | Not JSON, unknown `op`, missing fields, or an unknown command. `id` is `null` if the message couldn't be parsed at all |
+| `unknown_topic` | A topic in `subscribe` doesn't exist. **None** of that request's topics are subscribed |
+| any REST code | A command's own errors, as its REST route reports them |
+
+## Subscriptions and snapshots
+
+- Until it subscribes, a connection receives only `hello` and `system`
+  events (`settings.changed`).
+- On `subscribe`, the server sends the `ack`, then a **snapshot** of each newly
+  subscribed topic (the events that describe its current state), then live
+  events.
+- Subscribing to a topic already subscribed sends only the `ack`.
+- A client that reconnects just resubscribes and gets fresh snapshots: there's
+  no server-side replay.
+
+## resync
+
+A client that falls too far behind gets:
+
+```json
+{ "type": "resync", "data": { "topics": ["player", "queue"] } }
+```
+
+followed by fresh snapshots of those topics. Replace your state for them.
+`seq` stays gapless.
+
+## Topics
+
+| Topic | Events | Snapshot |
+|---|---|---|
+| `system` | `settings.changed` (the full `Settings`) | – (always delivered) |
+| `player` | `player.state` (`PlayerState`): once per change, after it took place, with MPD's position; nothing while nothing changes. A position within 1 s of the interpolated one isn't a change; a seek always is. `player.skipped` (`Skipped`): items their sources couldn't play | `player.state` |
+| `queue` | `queue.changed` (the whole `QueueView`) | `queue.changed` |
+| `library` | `library.scan` (`ScanStatus`, at most every 250 ms while scanning, and at the end), `library.changed` (`LibraryStats`, after a scan or tag edit changed tracks), `library.played` (`Played`), `library.history` (`HistoryPruned`), `library.playlist` (`PlaylistChanged`; `playlist` is `null` once deleted) | `library.scan` |
+| `cover` | `cover.palette` (`CoverPalette`: `art` and six `#rrggbb` `colors`, or `null`), when the playing track's cover URL changes, any source | the latest |
+| `network` | `network.state` (the whole `NetworkState`) | `network.state` |
+| `audio` | `audio.state` (the whole `AudioState`) | `audio.state` |
+| `sources` | `sources.changed` (`SourceInfo[]`) | `sources.changed` |
+| `plugins` | `plugins.changed` (`PluginInfo[]`) | `plugins.changed` |
+
+Planned topics (`downloads`, `import`, `search:<id>`…) register when their
+modules land. Topic families take a suffix, such as `search:<id>`.
+
+## Why there are no position ticks
+
+`player.state` carries `position_ms` and `position_ts`. While playing,
+the position now is `position_ms + (now − position_ts)`. Nothing is sent
+while nothing changes, so traffic and CPU stay near zero during playback.
+When MPD's position drifts more than 1 s from the interpolated one (or
+someone seeks), a new `player.state` brings clients back in step.
+
+## Commands
+
+Every command, its parameters, and its REST route: [Commands](./commands.md).
+The web app sends player, queue and network commands over the socket, for
+lower latency while dragging the volume or seek bar.

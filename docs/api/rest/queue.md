@@ -1,0 +1,52 @@
+# Queue
+
+`GET /queue` → `QueueView`: `items` in **play order** (with shuffle on, the
+shuffled order), `current` (index in `items`), `shuffle`, `repeat`,
+`version`. Each `QueueItem` has its own `id` (the same track can be queued
+twice), its `uri` and `source`, what to show (`title`, `artist`, `album`,
+`track_no`, `duration_ms`, 0 when unknown or endless, `art`, `format`), and
+`unplayable`.
+
+## Changing the queue
+
+`items` are URIs of any source: items (`local:track/12`) or nodes
+(`local:album/3`, a folder, `local:playlist/7`), which the device expands
+into their items in play order. URIs that name nothing playable are left out;
+if nothing is left, `404 not_found`.
+
+| Call | Body | WebSocket |
+|---|---|---|
+| `POST /queue/replace` | `{"items": [uri…], "start": 0, "shuffle": false, "play": true}`: Play, Shuffle play, Play from here. `start` is an index in the expanded items; left out, the first (or with `shuffle`, a random one) | `queue.replace` |
+| `POST /queue/add` | `{"items": [uri…], "position": "end" \| "next"}`; starts playing if the queue was empty | `queue.add` |
+| `POST /queue/undo` | – restores the queue before the last replace, once | `queue.undo` |
+| `POST /queue/jump` | `{"id"}`: play this item | `queue.jump` |
+| `POST /queue/move` | `{"from", "to"}`: play-order positions | `queue.move` |
+| `POST /queue/remove` | `{"ids": […]}`; removing the current item moves on | `queue.remove` |
+| `POST /queue/clear` | `{"keep_current": true}` | `queue.clear` |
+| `POST /queue/save` | `{"name"}`: a new playlist of every item, in play order; `201` with the `PlaylistSummary`, `409 queue_empty` | `queue.save` |
+
+```sh
+# Play from the 4th track of a folder, mixed with a SoundCloud track next
+curl -X POST http://audiopi.local/api/v1/queue/replace \
+  -d '{"items": ["local:folder/data/music/Jazz"], "start": 3}'
+curl -X POST http://audiopi.local/api/v1/queue/add \
+  -d '{"items": ["soundcloud:tracks:123"], "position": "next"}'
+```
+
+## Playing items
+
+Each item is resolved by its source right before it plays. An item that
+can't be resolved is marked `unplayable` and skipped; one `player.skipped`
+(`Skipped`: the item `ids`, the first one's `title`, the `reason`) covers a
+run of skipped items. An item its source says no longer exists leaves the
+queue.
+
+## Persistence
+
+The queue is saved to `/data/state/queue.json` when it changes; position and
+volume to `/data/state/playback.json`. After a restart the player is paused
+at the saved position (playing, with `playback.resume`).
+
+## Endpoints
+
+<ApiOperations tag="queue" />
