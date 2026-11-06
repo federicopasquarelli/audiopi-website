@@ -18,7 +18,7 @@ back button, bookmarks and shared links work.
 
 | Screen | What's there |
 |---|---|
-| **Home** | Recently added albums |
+| **Home** | The player (cover, track, artist, album and year, seek bar, controls), recently played and recently added albums |
 | **Library** | The sections (albums, artists, folders, genres, playlists, sources), recently played tracks and recently added albums. See [Library](./library.md) |
 | **Search** | The library first, then every source that can search. See [Search](./search.md) |
 | **Now playing** | The cover, track, source, seek bar, volume, shuffle and repeat, over a fluid background in the cover's colours |

@@ -94,6 +94,7 @@ followed by fresh snapshots of those topics. Replace your state for them.
 | `queue` | `queue.changed` (the whole `QueueView`) | `queue.changed` |
 | `library` | `library.scan` (`ScanStatus`, at most every 250 ms while scanning, and at the end), `library.changed` (`LibraryStats`, after a scan or tag edit changed tracks), `library.played` (`Played`), `library.history` (`HistoryPruned`), `library.playlist` (`PlaylistChanged`; `playlist` is `null` once deleted) | `library.scan` |
 | `cover` | `cover.palette` (`CoverPalette`: `art` and six `#rrggbb` `colors`, or `null`), when the playing track's cover URL changes, any source | the latest |
+| `lyrics` | `lyrics.changed` (`TrackLyrics`: `uri`, `status` (`off`, `loading`, `found`, `not_found`, `failed`), `provider`, `synced` (`{time_ms, text}[]`), `plain`), when the playing track changes or its lookup moves on, any source | the latest |
 | `network` | `network.state` (the whole `NetworkState`) | `network.state` |
 | `audio` | `audio.state` (the whole `AudioState`) | `audio.state` |
 | `sources` | `sources.changed` (`SourceInfo[]`) | `sources.changed` |

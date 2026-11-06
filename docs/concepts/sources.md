@@ -12,6 +12,8 @@ and the web app know nothing about any particular one.
 | **Receiver** | An app on another device | The receiver's program plays into PipeWire | Spotify Connect, AirPlay, Bluetooth; later UPnP/OpenHome |
 | **Live** | A signal on a physical input | PipeWire capture → output | Line in, S/PDIF in <Badge text="planned" type="warning" /> |
 
+A plugin can also be a **service** (`kind = "service"`): no music of its own, not listed under Library → Sources, only something added to what plays. [Lyrics](../guide/lyrics.md) are one.
+
 ## Capabilities
 
 A source's manifest declares what it can do, and the app adapts: controls a
@@ -29,6 +31,7 @@ source doesn't support are disabled (not hidden, so the layout doesn't jump).
 | `auto_start` | Can start playing by itself |
 | `record` | Can be recorded |
 | `resume` | Can take its playback back by itself after a restart |
+| `lyrics` | Finds the lyrics of its own tracks, or of any source's if it's a service |
 
 ## URIs
 

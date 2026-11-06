@@ -15,6 +15,7 @@ Rust is the supported path today.
 {"id": 7, "call": "search", "query": "jazz", "offset": 0, "limit": 50}
 {"id": 4, "call": "resolve", "uri": "myradio:jazz"}
 {"id": 0, "call": "started", "uri": "myradio:jazz"}
+{"id": 8, "call": "lyrics", "query": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": null, "duration_ms": 200000}}
 {"id": 5, "call": "control", "control": {"type": "seek", "value": 93000}}
 {"id": 6, "call": "action", "name": "forget", "params": {"item": "phone-1"}}
 ```
@@ -27,6 +28,7 @@ Rust is the supported path today.
 | `expand` | `Item[]` |
 | `resolve` | `Playable`: `{"type": "url", "value": "<path or http(s) URL>"}`, or `{"type": "hls", "value": "<playlist URL>"}` (fragmented MP4, not encrypted) |
 | `started` | No reply expected |
+| `lyrics` | `Lyrics` `{synced: [{time_ms, text}], plain}` for a track (capability `lyrics`): one of its own, or of any source if its kind is `service`. A track's own source is asked first. Error `not_found` when it has none |
 | `control` | `null`. `Control`: `play`, `pause`, `next`, `previous`, `seek` (ms), `volume` (0–100), `shuffle` (bool), `repeat` (`off` \| `all` \| `one`), `resume` |
 | `action` | Any JSON |
 

@@ -21,7 +21,7 @@ the `playlist` as it is now, `null` once deleted).
 |---|---|
 | `GET /playlists?offset=&limit=` | `Page<PlaylistSummary>`, A–Z: `id`, `uri`, `name`, `item_count`, `duration_ms`, `art`, `created_ms`, `updated_ms` |
 | `GET /playlists/{id}` | One `PlaylistSummary` |
-| `GET /playlists/{id}/items?offset=&limit=` | `Page<PlaylistItem>` in order: entry `id`, `uri`, `title`, `artist`, `album`, `album_id`, `track_no`, `duration_ms`, `art`, `format`, `missing` |
+| `GET /playlists/{id}/items?offset=&limit=` | `Page<PlaylistItem>` in order: entry `id`, `uri`, `title`, `artist`, `album`, `album_id`, `track_no`, `year`, `duration_ms`, `art`, `format`, `missing` |
 
 ## Changing
 

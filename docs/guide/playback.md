@@ -54,6 +54,12 @@ found deleted), it leaves the queue.
 |---|---|---|
 | **Resume after a restart** (`playback.resume`) | Off | After a restart (of AudioPi, the device, or MPD), play again if it was playing, from where it was. Off: it comes back paused at the same position |
 | **Fade** (`playback.fade_ms`) | 0 | 0–2000 ms. Pause, stop and skips fade out first; resume fades in |
+| **Crossfade** (`playback.crossfade_ms`) | Off | 1–10 s. The end of each track blends into the start of the next. Off, tracks are gapless |
+| **Volume levelling** (`playback.replay_gain`) | Off | ReplayGain from your files' tags: per track, per album, or automatic (per album in order, per track when shuffled). Files without the tags play as they are |
+
+Crossfade and volume levelling apply to the queue (the library and
+streaming services), not to Spotify, AirPlay or Bluetooth, and change the
+signal, so playback isn't bit-perfect while they're on.
 
 If the queue's next item isn't reachable yet at boot (its USB drive is still
 being checked and mounted), the player waits for its source to say it's
@@ -70,5 +76,5 @@ nothing gets louder or quieter at the switch. See
 
 ## Not yet
 
-Crossfade, ReplayGain, "stop after current" in the app (it's in the API),
+"Stop after current" in the app (it's in the API),
 album shuffle, keyboard shortcuts.

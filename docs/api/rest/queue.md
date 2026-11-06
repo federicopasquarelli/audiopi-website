@@ -4,7 +4,7 @@
 shuffled order), `current` (index in `items`), `shuffle`, `repeat`,
 `version`. Each `QueueItem` has its own `id` (the same track can be queued
 twice), its `uri` and `source`, what to show (`title`, `artist`, `album`,
-`track_no`, `duration_ms`, 0 when unknown or endless, `art`, `format`), and
+`track_no`, `year`, `duration_ms`, 0 when unknown or endless, `art`, `format`), and
 `unplayable`.
 
 ## Changing the queue
@@ -17,7 +17,7 @@ if nothing is left, `404 not_found`.
 | Call | Body | WebSocket |
 |---|---|---|
 | `POST /queue/replace` | `{"items": [uri…], "start": 0, "shuffle": false, "play": true}`: Play, Shuffle play, Play from here. `start` is an index in the expanded items; left out, the first (or with `shuffle`, a random one) | `queue.replace` |
-| `POST /queue/add` | `{"items": [uri…], "position": "end" \| "next"}`; starts playing if the queue was empty | `queue.add` |
+| `POST /queue/add` | `{"items": [uri…], "position": "end" \| "next"}`; starts playing if the queue was empty. Nothing goes in twice: repeats among those given are left out, and so are items already in the queue (played ones too); with `next` those move up to play next, except the current item. Returns the queue plus the counts `added`, `moved` and `duplicates` (left out) | `queue.add` |
 | `POST /queue/undo` | – restores the queue before the last replace, once | `queue.undo` |
 | `POST /queue/jump` | `{"id"}`: play this item | `queue.jump` |
 | `POST /queue/move` | `{"from", "to"}`: play-order positions | `queue.move` |

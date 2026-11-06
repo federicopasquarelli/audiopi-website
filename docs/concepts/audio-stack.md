@@ -54,6 +54,6 @@ polkit).
   bypassing PipeWire; receivers are unavailable while MPD holds it.
 - `format.bitperfect` in the player state, comparing the source format with
   what the ALSA device actually runs.
-- Hardware mixer volume, crossfade, ReplayGain.
+- Hardware mixer volume.
 - **DSP:** PipeWire filter-chain for parametric EQ, crossover and room
   correction.

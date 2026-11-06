@@ -8,8 +8,8 @@ Unknown keys are rejected.
 | `name` | ✓ | Display name |
 | `version` | ✓ | The plugin's version |
 | `api` | ✓ | Source Plugin Protocol version: `1` |
-| `kind` | ✓ | `catalogue` \| `receiver` \| `live` |
-| `capabilities` | | Any of `browse`, `search`, `queue`, `transport`, `seek`, `metadata`, `volume`, `auto_start`, `record`, `resume` ([meanings](../concepts/sources.md#capabilities)) |
+| `kind` | ✓ | `catalogue` \| `receiver` \| `live` \| `service` |
+| `capabilities` | | Any of `browse`, `search`, `queue`, `transport`, `seek`, `metadata`, `volume`, `auto_start`, `record`, `resume`, `lyrics` ([meanings](../concepts/sources.md#capabilities)) |
 | `exec` | ✓ | Program name in the plugin's `bin/`. `[a-z][a-z0-9-]*` |
 | `actions` | | Card button names. `[a-z][a-z0-9_]*` |
 | `item_actions` | | View-item button names |

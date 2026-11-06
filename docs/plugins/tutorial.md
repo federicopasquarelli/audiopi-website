@@ -148,6 +148,7 @@ impl Plugin for Radio {
                 artist: None,
                 album: None,
                 track_no: None,
+                year: None,
                 duration_ms: 0, // endless
                 art: None,
                 format: None,

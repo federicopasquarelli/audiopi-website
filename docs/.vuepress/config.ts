@@ -78,6 +78,7 @@ export default defineUserConfig({
             '/guide/playlists',
             '/guide/search',
             '/guide/tags',
+            '/guide/lyrics',
             '/guide/usb-drives',
           ],
         },
