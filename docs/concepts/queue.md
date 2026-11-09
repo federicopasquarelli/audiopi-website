@@ -39,8 +39,8 @@ its turn comes back.
 
 Turning shuffle on doesn't reorder the stored queue. The player keeps a
 separate **play order**: a random permutation of the remaining items, with
-the current item first. `GET /queue` returns items in play order, so what you
-see is what plays.
+the current item first. `GET /queue/items` returns items in play order, so
+what you see is what plays.
 
 - Turning shuffle off goes back to the stored order, continuing from the
   current item.
@@ -75,8 +75,11 @@ online.
 
 ## Events
 
-Every change publishes the whole `QueueView` as `queue.changed`, and the
-player state as `player.state`: **one per change, after it took place**
+Every change publishes the `QueueView` as `queue.changed`: the queue's
+version, size, current item and totals, never its items, which clients load
+a page at a time from `GET /queue/items` (and again when the version
+changes). The player state comes as `player.state`: **one per change,
+after it took place**
 (the player reads MPD's status first), and none while nothing changes.
 There are no periodic events or position ticks: `position_ms` comes with
 `position_ts`, and clients interpolate.

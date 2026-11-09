@@ -20,8 +20,14 @@ web address and land there.
   hidden one.
 - The hotspot closes as soon as the device is online by cable or Wi-Fi, and
   opens again after 30 s offline.
-- With a Wi-Fi network saved, it steps aside for 30 s every 5 minutes so that
-  network can come back (a router that boots after the device).
+- With a Wi-Fi network saved, it waits 2 minutes before opening. Then, once a
+  minute, it disappears for a few seconds to look for that network, and joins
+  it if it's back (a router that boots after the device). It doesn't while
+  your phone has the setup page open on the hotspot.
+- If the Wi-Fi goes away while AudioPi is running (the router is off or
+  rebooting), the hotspot doesn't open: AudioPi joins the network again as
+  soon as it's back. If that network is gone for good, restart AudioPi to get
+  the hotspot.
 - A Wi-Fi profile is saved only once it has connected, so a wrong password
   leaves nothing behind.
 :::

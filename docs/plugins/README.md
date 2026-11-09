@@ -85,6 +85,7 @@ plugins/<id>/
 |---|---|---|
 | `plugins/soundcloud` | catalogue | A web API with no account, search, paging by id and cursor, `Playable::Hls` through the stream proxy, a fake service for tests |
 | `plugins/bandcamp` | catalogue | JSON APIs over GET and POST, paging by cursor, a `text` setting, a card notice, MP3 streams as `Playable::Url`, a fake service for tests |
+| `plugins/radio` | catalogue | A public API over several servers (failover), paging by offset, endless items, a file in its data folder, no settings |
 | `plugins/spotify` | receiver | A wrapped program downloaded on first use, a WebSocket client, transport/seek/volume, a `secret` setting |
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |

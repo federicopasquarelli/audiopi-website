@@ -12,8 +12,18 @@ network isn't AudioPi's to manage.
   mode). The radio can't scan while it's the hotspot, so the list from just
   before is kept.
 - **Back online:** the hotspot closes.
-- **A saved network:** the hotspot steps aside for 30 s every 5 minutes so it
-  can come back (a router that boots after the device).
+- **A saved network:** at start the hotspot waits 2 minutes instead of 30 s.
+  Then, once a minute, it steps aside for a scan of a few seconds: a saved
+  network in range is joined at once (a router that boots after the device),
+  otherwise the hotspot opens again straight away. Not while a phone has the
+  setup page open on the hotspot: its WebSocket holds the hotspot
+  (`Network::hold_hotspot`), and the server pings it every 15 s so a phone
+  that left stops holding it after 30 s.
+- **An outage:** once the device has been online since it started, losing a
+  saved Wi-Fi network never opens the hotspot. While it's the hotspot the
+  radio can't see the router, so it stays with NetworkManager, which joins the
+  network again as soon as it's back (it never stops retrying:
+  `connection.autoconnect-retries=0` in `os/`).
 
 ## Joining safely
 

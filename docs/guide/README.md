@@ -26,7 +26,7 @@ into a development AudioPi (see [Installation](./installation.md)). The
 | **Your library** | A fast, parallel, incremental scanner and a SQLite index. Albums, artists, genres and folders, cover art, recently added and played, search. [Library →](./library.md) |
 | **One queue** | Play, Shuffle, Play next and Add to queue on anything. One queue mixes sources, shuffle shows the real play order, Undo restores a replaced queue. [Playback →](./playback.md) |
 | **Receivers** | Spotify Connect (Spotify's own Soloist client), AirPlay and Bluetooth. A receiver that starts playing takes the output, and AudioPi shows and controls it. [Spotify →](./spotify.md) |
-| **Services** | SoundCloud's charts, artists, playlists and search, and Bandcamp's discover, genres, artists, albums, search and your collection, with no account. [SoundCloud →](./soundcloud.md) · [Bandcamp →](./bandcamp.md) |
+| **Services** | SoundCloud's charts, artists, playlists and search, and Bandcamp's discover, genres, artists, albums, search and your collection, with no account. Internet radio from around the world, by country, genre and language. [SoundCloud →](./soundcloud.md) · [Bandcamp →](./bandcamp.md) · [Radio →](./radio.md) |
 | **Playlists** | Of items from any source, kept with what each source said about them. [Playlists →](./playlists.md) |
 | **Tags** | Edit a track's or an album's tags from the album page, written safely. [Tags →](./tags.md) |
 | **Setup from a phone** | No network? A hotspot with a captive portal opens, and the phone shows the setup wizard. [First boot →](./first-boot.md) |

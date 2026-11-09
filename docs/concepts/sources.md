@@ -45,6 +45,7 @@ Everything a source offers has a URI, `<source>[@instance]:<opaque part>`:
 | `local:playlist/7` | A playlist |
 | `soundcloud:tracks:123` | A SoundCloud track |
 | `bandcamp:album:3437273216:3104888983` | A Bandcamp album (its artist's id, then its own) |
+| `radio:station:9617a958-0601-11e8-ae97-52543be04c81` | A radio station (its id in radio-browser.info) |
 | `bluetooth:AA:BB:CC:DD:EE:FF` | The connected phone's playback |
 
 The core routes by the prefix, so **one queue mixes sources**. The part after

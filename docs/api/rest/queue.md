@@ -1,11 +1,27 @@
 # Queue
 
-`GET /queue` → `QueueView`: `items` in **play order** (with shuffle on, the
-shuffled order), `current` (index in `items`), `shuffle`, `repeat`,
-`version`. Each `QueueItem` has its own `id` (the same track can be queued
-twice), its `uri` and `source`, what to show (`title`, `artist`, `album`,
-`track_no`, `year`, `duration_ms`, 0 when unknown or endless, `art`, `format`), and
-`unplayable`.
+`GET /queue` → `QueueView`: the queue **without its items**. `version`
+(increases with every change), `total` (items), `current` (play-order
+position of the current item; the ones before it have played) and
+`current_item`, `shuffle`, `repeat`, `duration_ms` (every item),
+`upcoming_ms` (the items after the current one, unplayable ones left out),
+`unplayable` (how many) and `sources` (each source once). Every queue command
+returns it, and `queue.changed` pushes it.
+
+`GET /queue/items?offset=0&limit=50` → `QueuePage`: `{items, total, offset,
+version}`, the items in **play order** (with shuffle on, the shuffled order).
+`offset` is a play-order position, `limit` 1–500 (default 50). Keep the pages
+you loaded while `queue.changed` brings their `version`; load them again when
+it brings another. Each `QueueItem` has its own `id` (the same track can be
+queued twice), its `uri` and `source`, what to show (`title`, `artist`,
+`album`, `track_no`, `year`, `duration_ms`, 0 when unknown or endless, `art`,
+`format`), and `unplayable`.
+
+```sh
+# What plays after the current item
+curl http://audiopi.local/api/v1/queue                       # "current": 4
+curl 'http://audiopi.local/api/v1/queue/items?offset=5&limit=50'
+```
 
 ## Changing the queue
 
@@ -17,7 +33,7 @@ if nothing is left, `404 not_found`.
 | Call | Body | WebSocket |
 |---|---|---|
 | `POST /queue/replace` | `{"items": [uri…], "start": 0, "shuffle": false, "play": true}`: Play, Shuffle play, Play from here. `start` is an index in the expanded items; left out, the first (or with `shuffle`, a random one) | `queue.replace` |
-| `POST /queue/add` | `{"items": [uri…], "position": "end" \| "next"}`; starts playing if the queue was empty. Nothing goes in twice: repeats among those given are left out, and so are items already in the queue (played ones too); with `next` those move up to play next, except the current item. Returns the queue plus the counts `added`, `moved` and `duplicates` (left out) | `queue.add` |
+| `POST /queue/add` | `{"items": [uri…], "position": "end" \| "next"}`; starts playing if the queue was empty. Nothing goes in twice: repeats among those given are left out, and so are items already in the queue (played ones too); with `next` those move up to play next, except the current item. Returns the `QueueView` plus the counts `added`, `moved` and `duplicates` (left out) | `queue.add` |
 | `POST /queue/undo` | – restores the queue before the last replace, once | `queue.undo` |
 | `POST /queue/jump` | `{"id"}`: play this item | `queue.jump` |
 | `POST /queue/move` | `{"from", "to"}`: play-order positions | `queue.move` |
