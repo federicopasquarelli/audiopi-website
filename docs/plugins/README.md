@@ -18,7 +18,7 @@ AirPlay, Bluetooth, SoundCloud and Bandcamp are all plugins.
   | `catalogue` | The AudioPi app: browse and queue | The plugin `resolve`s an item to a file or URL; MPD plays it |
   | `receiver` | An app on another device | The plugin's program plays into PipeWire and reports what's playing |
   | `live` | A signal on a physical input | Not supported by plugins yet |
-  | `service` | Nobody: no music of its own | None: it adds to what any source plays (`lyrics`) |
+  | `service` | Nobody: no music of its own | None: it adds to what any source plays (`lyrics`), or follows it (`now_playing`: a display) |
 
 - **Keep it light.** Every installed plugin costs a process (≈ 2–4 MB), and
   AudioPi runs on a 512 MB Zero 2 W. Use
@@ -88,6 +88,7 @@ plugins/<id>/
 | `plugins/radio` | catalogue | A public API over several servers (failover), paging by offset, endless items, a file in its data folder, no settings |
 | `plugins/spotify` | receiver | A wrapped program downloaded on first use, a WebSocket client, transport/seek/volume, a `secret` setting |
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
+| `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
 

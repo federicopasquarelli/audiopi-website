@@ -80,6 +80,7 @@ export default defineUserConfig({
             '/guide/tags',
             '/guide/lyrics',
             '/guide/usb-drives',
+            '/guide/oled-display',
           ],
         },
         {

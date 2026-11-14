@@ -1,0 +1,83 @@
+# OLED display
+
+Show what's playing on a small OLED screen wired to the Pi: the song, its
+artist, album and track number, and how far it's got. It works for any source:
+your library, Spotify, AirPlay, Bluetooth, SoundCloud, Bandcamp or the radio.
+
+## The display
+
+The plugin is for **SSD1309** displays, 128×64 pixels, with four pins
+(I2C). They're sold as 1.3", 1.5" or 2.4" modules. Displays with an SSD1306 or
+SH1106 chip aren't supported yet.
+
+Wire it to the Pi's header with the Pi turned off:
+
+| Display pin | Pi pin |
+|---|---|
+| VCC | 1 (3.3 V) |
+| GND | 6 (ground) |
+| SDA | 3 (GPIO 2, SDA) |
+| SCL | 5 (GPIO 3, SCL) |
+
+Match the wires by the labels printed next to the display's pins: many
+modules have them in another order (GND, VDD, SCL, SDA). VDD and VCC are the
+same pin.
+
+A DAC HAT on the header usually leaves these pins free to share: the display
+and the DAC's chip sit on the same bus at different addresses.
+
+## Setting it up
+
+1. Open **Plugins** and install **OLED display**.
+2. If its card says to restart, restart AudioPi (**Settings → General →
+   Power**). The first install turns I2C on, which takes a restart, unless
+   something (often a DAC HAT) had turned it on already.
+3. The display shows the device's name, then the song as soon as something
+   plays.
+
+## What it shows
+
+```text
+▶ [#3]          1:23/4:05
+Title of the song
+Artist
+Album · 1999
+[██████░░░░░░░░░░░░░░░░░]
+```
+
+- The top line: playing or paused, the track number in a white box, and the
+  position. Radio streams have no length, so only the time played shows, with
+  no bar.
+- A line too long for the screen waits a moment, then scrolls.
+- Letters the screen's font doesn't have (Cyrillic, Greek, Japanese…) are
+  written in Latin letters.
+- With nothing playing, the device's name.
+
+## Settings
+
+In the plugin's card:
+
+- **Display address:** 0x3C on most modules; 0x3D if yours has its address
+  jumper moved. Many modules print it on the back as **0x78** (that's 0x3C)
+  and **0x7A** (0x3D): the same addresses, written another way.
+- **I2C bus:** 1 is the header's pins 3 and 5. Leave it unless you've wired
+  the display to another bus.
+- **Upside down:** for a display mounted the other way up.
+- **Brightness:** low, medium or high.
+- **Turn the screen off:** after 1, 5 (the default), 15 or 60 minutes with
+  nothing playing, or never. It comes back on with the music. OLED screens
+  wear where they're lit, so leaving the same picture on for days marks them.
+
+## If it stays dark
+
+The card says what's wrong:
+
+- **No display answers:** check the four wires (SDA and SCL are easy to swap)
+  and the address. Some 2.42" modules only answer once the pad marked `D2` on
+  the back is bridged with a drop of solder (a note in Chinese next to it says
+  so). AudioPi keeps looking every 10 seconds, so the display appears once
+  it's fixed.
+- **No I2C bus, or AudioPi can't use it:** restart AudioPi to finish
+  installing the plugin.
+- **The address is taken by a system driver:** something else claimed that
+  address; set the display to its other address.
