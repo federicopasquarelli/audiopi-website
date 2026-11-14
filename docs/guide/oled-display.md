@@ -49,6 +49,9 @@ Album · 1999
   position. Radio streams have no length, so only the time played shows, with
   no bar.
 - A line too long for the screen waits a moment, then scrolls.
+- When the volume changes, from the app or a phone playing to AudioPi, a
+  volume bar (`VOL`) takes the progress bar's place, until 5 seconds after
+  the last change.
 - Letters the screen's font doesn't have (Cyrillic, Greek, Japanese…) are
   written in Latin letters.
 - With nothing playing, the device's name.

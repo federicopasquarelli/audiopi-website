@@ -16,7 +16,7 @@ Rust is the supported path today.
 {"id": 4, "call": "resolve", "uri": "myradio:jazz"}
 {"id": 0, "call": "started", "uri": "myradio:jazz"}
 {"id": 8, "call": "lyrics", "query": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": null, "duration_ms": 200000}}
-{"id": 0, "call": "now_playing", "playing": {"status": "playing", "source": "local", "item": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": "Album", "track_no": 3, "year": 1999, "duration_ms": 200000, "art": null, "format": "flac"}, "position_ms": 93000, "position_ts": 1763140000000}}
+{"id": 0, "call": "now_playing", "playing": {"status": "playing", "source": "local", "item": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": "Album", "track_no": 3, "year": 1999, "duration_ms": 200000, "art": null, "format": "flac"}, "position_ms": 93000, "position_ts": 1763140000000, "volume": 40, "mute": false}}
 {"id": 5, "call": "control", "control": {"type": "seek", "value": 93000}}
 {"id": 6, "call": "action", "name": "forget", "params": {"item": "phone-1"}}
 ```
@@ -30,7 +30,7 @@ Rust is the supported path today.
 | `resolve` | `Playable`: `{"type": "url", "value": "<path or http(s) URL>"}`, or `{"type": "hls", "value": "<playlist URL>"}` (fragmented MP4, not encrypted) |
 | `started` | No reply expected |
 | `lyrics` | `Lyrics` `{synced: [{time_ms, text}], plain}` for a track (capability `lyrics`): one of its own, or of any source if its kind is `service`. A track's own source is asked first. Error `not_found` when it has none |
-| `now_playing` | No reply expected. What the player plays (capability `now_playing`), whatever its source: `status` (`playing` \| `paused` \| `stopped`), `source` (who holds the output), `item` (an `Item`, or `null`), `position_ms` at `position_ts` (add the time since while playing). Sent whenever it changes, and once when the plugin becomes ready; never periodically |
+| `now_playing` | No reply expected. What the player plays (capability `now_playing`), whatever its source: `status` (`playing` \| `paused` \| `stopped`), `source` (who holds the output), `item` (an `Item`, or `null`), `position_ms` at `position_ts` (add the time since while playing), `volume` (0–100, kept while muted) and `mute`. Sent whenever it changes, and once when the plugin becomes ready; never periodically |
 | `control` | `null`. `Control`: `play`, `pause`, `next`, `previous`, `seek` (ms), `volume` (0–100), `shuffle` (bool), `repeat` (`off` \| `all` \| `one`), `resume` |
 | `action` | Any JSON |
 
