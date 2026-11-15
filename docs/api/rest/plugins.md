@@ -9,6 +9,7 @@ and is a source like any other. The list is pushed on the `plugins` topic
 |---|---|---|
 | 404 | `not_found` | No such plugin or action |
 | 409 | `installed` / `not_installed` | Already installed / not installed |
+| 409 | `disabled` | Turned off: no actions |
 | 409 | `busy` | It, or another plugin, is being installed or uninstalled: one at a time (the message names it) |
 | 422 | `invalid_params` | An unknown setting or a bad value |
 | 502 | `plugin_failed` | The plugin failed an action |
@@ -21,6 +22,7 @@ and is a source like any other. The list is pushed on the `plugins` topic
 
 - `state`: `available`, `installing`, `installed`, `uninstalling`; `error`:
   why the last install or uninstall failed.
+- `enabled`: installed and turned on; `false` when not installed.
 - When installed: `status` (the source status), `values` (its settings,
   defaults filled in), `secrets` (which secret settings are set, never their
   values), and `view`:
@@ -44,6 +46,18 @@ plugin in `installing` / `uninstalling`; the outcome follows as
 `audiopi-plugin-install@<id>.service`), then starts it. Uninstalling stops
 it, runs `uninstall.sh`, and deletes its settings, secrets and data folder.
 WebSocket: `plugins.install`, `plugins.uninstall` with the `id`.
+
+## On and off
+
+`POST /plugins/{id}/enable`, `/disable` turn an installed plugin on or off
+and answer with it. Off, its program stops and it's no longer a source
+(`status` `disabled`); it stays installed with its settings, and stays off
+after a restart. WebSocket: `plugins.enable`, `plugins.disable` with the
+`id`.
+
+```sh
+curl -X POST http://audiopi.local/api/v1/plugins/airplay/disable
+```
 
 ## Settings
 

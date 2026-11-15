@@ -10,7 +10,7 @@ Open **Plugins** and install Bandcamp. It needs no system packages.
 
 ## Your collection (optional)
 
-In the Bandcamp card on the Plugins page, set **Bandcamp username** to the
+On Bandcamp's page under Plugins, set **Bandcamp username** to the
 name in your profile's address (`bandcamp.com/name`; pasting the whole
 address works too). Your collection and wishlist need to be public on your
 Bandcamp profile. If there's no fan by that name, the card says so.

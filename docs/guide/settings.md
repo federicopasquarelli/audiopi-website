@@ -33,9 +33,12 @@ that breaks a rule is `invalid_setting`. On any error nothing changes.
 
 ## Plugin settings
 
-Each installed plugin's settings are on its card, generated from its
-manifest, and stored in `/data/config/plugins.toml`. Secret ones (an API key)
-go in `/data/config/secrets.toml`, readable only by the service, and are
+The Plugins page lists every plugin: **Install** for the ones not
+installed, and for each installed one a switch to turn it off (its program
+stops and it's gone from AudioPi until you turn it on again; its settings
+stay) and its own page, with its status, its settings (generated from its
+manifest) and **Uninstall**. Settings are stored in
+`/data/config/plugins.toml`. Secret ones (an API key) go in `/data/config/secrets.toml`, readable only by the service, and are
 never returned by the API. Change them with
 `PATCH /api/v1/plugins/{id}/settings`.
 
