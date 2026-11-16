@@ -99,9 +99,10 @@ followed by fresh snapshots of those topics. Replace your state for them.
 | `audio` | `audio.state` (the whole `AudioState`) | `audio.state` |
 | `sources` | `sources.changed` (`SourceInfo[]`) | `sources.changed` |
 | `plugins` | `plugins.changed` (`PluginInfo[]`) | `plugins.changed` |
+| `plugin:<id>` | `plugin.live` (`PluginLive`: a plugin's live values, `sections` of labelled, typed `facts`), only for plugins with `live` in their manifest. The plugin measures only while some client is subscribed: subscribe while its page is open | the latest |
 
 Planned topics (`downloads`, `import`, `search:<id>`…) register when their
-modules land. Topic families take a suffix, such as `search:<id>`.
+modules land. Topic families take a suffix, such as `plugin:<id>`.
 
 ## Why there are no position ticks
 

@@ -12,7 +12,7 @@ and the web app know nothing about any particular one.
 | **Receiver** | An app on another device | The receiver's program plays into PipeWire | Spotify Connect, AirPlay, Bluetooth; later UPnP/OpenHome |
 | **Live** | A signal on a physical input | PipeWire capture → output | Line in, S/PDIF in <Badge text="planned" type="warning" /> |
 
-A plugin can also be a **service** (`kind = "service"`): no music of its own, not listed under Library → Sources, only something added to what plays. [Lyrics](../guide/lyrics.md) are one, the [OLED display](../guide/oled-display.md) another.
+A plugin can also be a **service** (`kind = "service"`): no music of its own, not listed under Library → Sources, only something added to what plays. [Lyrics](../guide/lyrics.md) are one, the [OLED display](../guide/oled-display.md) another, [System information](../guide/system-info.md) a third.
 
 ## Capabilities
 

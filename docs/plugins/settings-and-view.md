@@ -105,6 +105,43 @@ every one.
 `plugin.<id>`. **Give every key in every language the app has** (`en`,
 `it`).
 
+## Live values
+
+The view goes out with the whole plugin list to every client whenever it
+changes, so it's for things that change now and then. For values that change
+all the time (a temperature, a speed), declare `live = true` and send them
+as `Live`, **only while someone has the plugin's page open**:
+
+```rust
+use ap_plugin_sdk::{FactValue, Live, Text, ViewFact, ViewSection};
+
+fn watch(&self, watching: bool) {
+    // true: start measuring every few seconds, sending what changed.
+    // false: stop.
+}
+
+// While watched:
+self.host.live(Live {
+    sections: vec![ViewSection {
+        title: Text::new("section.health"),
+        facts: vec![ViewFact {
+            label: Text::new("fact.temperature"),
+            value: FactValue::Celsius { celsius: 48.3 },
+            warning: false,
+        }],
+    }],
+});
+```
+
+The page subscribes to the plugin's topic (`plugin:<id>`) while it's open;
+`audiopid` counts the subscribers and calls `watch(true)` for the first one
+and `watch(false)` once the last one has gone. Values are typed so the app
+writes them in the viewer's language: `text`, `message` (a `Text`), `bytes`,
+`usage` (`used` of `total` bytes, with a bar), `percent` (with a bar),
+`celsius`, `hertz`, `rate` (bytes/s) and `duration` (ms). `warning: true`
+shows a value as a warning. Each section is a card below the plugin's own.
+`plugins/system-info` is the example.
+
 ## Status
 
 `host.status(...)` drives the card's status line and `GET /sources`:

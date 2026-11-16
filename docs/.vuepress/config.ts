@@ -89,7 +89,7 @@ export default defineUserConfig({
         },
         {
           text: 'System',
-          children: ['/guide/audio-output', '/guide/network', '/guide/settings', '/guide/troubleshooting'],
+          children: ['/guide/audio-output', '/guide/network', '/guide/settings', '/guide/system-info', '/guide/troubleshooting'],
         },
       ],
       '/concepts/': [

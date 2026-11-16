@@ -14,6 +14,7 @@ Unknown keys are rejected.
 | `actions` | | Card button names. `[a-z][a-z0-9_]*` |
 | `item_actions` | | View-item button names |
 | `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` |
+| `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
 | `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice`), `default` (not for `secret`), `choices` (required for `choice`) |
 | `[strings.<lang>]` | | Texts per language, below |
 
@@ -27,7 +28,7 @@ Text values are at most 1024 characters with no control characters.
 | `settings.<key>.label`, `settings.<key>.help` | A setting's label and help |
 | `choices.<key>.<value>` | A choice's labels (otherwise the raw value) |
 | `actions.<name>` | A button's label (card and item buttons) |
-| anything else | Keys the plugin's `View` uses (`ready_help`…), with `{placeholders}` |
+| anything else | Keys the plugin's `View` and `Live` use (`ready_help`…), with `{placeholders}` |
 
 ## A real one: Bluetooth
 

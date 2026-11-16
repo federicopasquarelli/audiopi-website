@@ -19,6 +19,7 @@ Rust is the supported path today.
 {"id": 0, "call": "now_playing", "playing": {"status": "playing", "source": "local", "item": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": "Album", "track_no": 3, "year": 1999, "duration_ms": 200000, "art": null, "format": "flac"}, "position_ms": 93000, "position_ts": 1763140000000, "volume": 40, "mute": false, "shuffle": false, "repeat": "off"}}
 {"id": 5, "call": "control", "control": {"type": "seek", "value": 93000}}
 {"id": 6, "call": "action", "name": "forget", "params": {"item": "phone-1"}}
+{"id": 0, "call": "watch", "watching": true}
 ```
 
 | Call | Reply `result` |
@@ -33,6 +34,7 @@ Rust is the supported path today.
 | `now_playing` | No reply expected. What the player plays (capability `now_playing`), whatever its source: `status` (`playing` \| `paused` \| `stopped`), `source` (who holds the output), `item` (an `Item`, or `null`), `position_ms` at `position_ts` (add the time since while playing), `volume` (0–100, kept while muted) and `mute`, `shuffle` and `repeat` (`off` \| `all` \| `one`). Sent whenever it changes, and once when the plugin becomes ready; never periodically |
 | `control` | `null`. `Control`: `play`, `pause`, `next`, `previous`, `seek` (ms), `volume` (0–100), `shuffle` (bool), `repeat` (`off` \| `all` \| `one`), `resume` |
 | `action` | Any JSON |
+| `watch` | No reply expected. Manifest `live`: whether some client has its page open, sent when that changes and after `configure` while one has. While watched, send `live` events; otherwise measure nothing |
 
 ## plugin → audiopid: replies
 
@@ -60,6 +62,7 @@ Sent at any time, without an `id`:
 {"event": "view", "data": {"notice": {"key": "sign_in_help"}, "links": [{"label": {"key": "open_sign_in"}, "url": "https://…"}], "input": {"action": "sign_in", "label": {"key": "code_label"}, "help": null}, "items": [], "actions": []}}
 {"event": "removed", "data": {"uris": ["myradio:jazz"]}}
 {"event": "available"}
+{"event": "live", "data": {"sections": [{"title": {"key": "section.health"}, "facts": [{"label": {"key": "fact.temperature"}, "value": {"type": "celsius", "celsius": 48.3}, "warning": false}]}]}}
 ```
 
 | Event | Meaning |
@@ -68,6 +71,7 @@ Sent at any time, without an `id`:
 | `playback` | A receiver's playback, and whether it's the active device |
 | `view` | The card's notice, links, input, list and buttons |
 | `removed` | These URIs no longer exist: the player drops them from the queue |
+| `live` | Its page's live values (manifest `live`), while watched: published on the WebSocket topic `plugin:<id>` |
 | `available` | Items that couldn't play may play now: a waiting queue tries again |
 
 **Logging:** write to stderr, and `audiopid` puts it in its log.

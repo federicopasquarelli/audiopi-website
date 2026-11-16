@@ -18,7 +18,7 @@ and is a source like any other. The list is pushed on the `plugins` topic
 
 `GET /plugins` → `PluginInfo[]`, by name: the manifest (`id`, `name`,
 `version`, `api`, `kind`, `capabilities`, `exec`, `settings`, `actions`,
-`item_actions`, `streams`, `strings`), and:
+`item_actions`, `streams`, `live`, `strings`), and:
 
 - `state`: `available`, `installing`, `installed`, `uninstalling`; `error`:
   why the last install or uninstall failed.

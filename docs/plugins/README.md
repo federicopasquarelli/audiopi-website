@@ -89,6 +89,7 @@ plugins/<id>/
 | `plugins/spotify` | receiver | A wrapped program downloaded on first use, a WebSocket client, transport/seek/volume, a `secret` setting |
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
 | `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
+| `plugins/system-info` | service | `live`: values measured only while its page is open (`watch`), read from /proc and /sys on the blocking pool, no settings; tested against a Pi 5's files in a folder |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
 
