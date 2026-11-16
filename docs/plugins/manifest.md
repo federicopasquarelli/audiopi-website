@@ -63,5 +63,6 @@ pairing = "Visible as “{name}” for 2 minutes: …"
 # …
 
 [strings.it]
-# every key again, in Italian
+# every key again, in Italian; the same for da, de, es, fr, pt, sv
+# (a text left out falls back to English)
 ```

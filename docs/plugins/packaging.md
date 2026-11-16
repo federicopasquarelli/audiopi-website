@@ -67,7 +67,8 @@ plugin from the Plugins page: `install.sh` really runs as root there, and
 - [ ] `plugins/<id>/` with `plugin.toml`, `install.sh`, `uninstall.sh`, a
       crate named `audiopi-plugin-<id>`.
 - [ ] The right `kind`, only the capabilities it really supports, strings in
-      **English and Italian** for every key.
+      **English** for every key, and in the UI's other
+      languages (da, de, es, fr, it, pt, sv).
 - [ ] `configure` reports a status every time and handles every change.
 - [ ] No secret in logs, and no source-specific code outside
       `plugins/<id>/`.

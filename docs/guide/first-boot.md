@@ -39,7 +39,7 @@ own URL (`/setup#wifi`), so the browser's back button works.
 
 | Step | What you choose |
 |---|---|
-| **Language** | English or Italian. It's per browser, like the theme |
+| **Language** | English, Danish, French, German, Italian, Portuguese (Brazilian), Spanish and Swedish. It's per browser, like the theme |
 | **Wi-Fi** | A network from the list and its password. Shown only when the device had no connection (it's on its hotspot). The device then joins it, and the phone follows to `http://audiopi.local`; on a wrong password the hotspot comes back with the reason |
 | **Name** | The device's name, also used for Spotify, AirPlay and Bluetooth |
 | **Audio output** | Built-in, USB DAC or a DAC HAT from the list. A HAT needs a reboot, which the wizard offers |

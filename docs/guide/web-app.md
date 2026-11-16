@@ -55,8 +55,8 @@ only the latest palette is kept, in memory.
 
 ## Theme and language
 
-Light, dark or following the system, and English or Italian. Both are
-choices of each browser, not settings of the device.
+Light, dark or following the system, and the language: English, Danish, French, German, Italian, Portuguese (Brazilian), Spanish and Swedish.
+Both are choices of each browser, not settings of the device.
 
 ## Live, no polling
 

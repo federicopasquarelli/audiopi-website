@@ -56,8 +56,9 @@ These were decided and aren't reopened without a reason:
   layout only; theme changes go in tokens.
 - **Mobile first.** The phone layout is the default, `md` (768 px) and up gets
   the sidebar. Touch targets ≥ 36 px, safe-area insets.
-- **vue-i18n for every string**, English and Italian (`it` is typed against
-  `en`, so it can't miss a key).
+- **vue-i18n for every string**, in English, Danish, French, German,
+  Italian, Portuguese (Brazilian), Spanish and Swedish (each typed against
+  `en`, so none can miss a key).
 - **Live data from WebSocket subscriptions, never polling.**
 - Long lists are virtualized; routes and heavy dialogs are lazy chunks.
 - **No external requests** (fonts, CDNs, analytics), except a source's own
