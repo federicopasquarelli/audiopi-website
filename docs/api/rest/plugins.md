@@ -18,11 +18,13 @@ and is a source like any other. The list is pushed on the `plugins` topic
 
 `GET /plugins` → `PluginInfo[]`, by name: the manifest (`id`, `name`,
 `version`, `api`, `kind`, `capabilities`, `exec`, `settings`, `actions`,
-`item_actions`, `streams`, `live`, `strings`), and:
+`item_actions`, `streams`, `live`, `apply`, `ui`, `strings`), and:
 
 - `state`: `available`, `installing`, `installed`, `uninstalling`; `error`:
   why the last install or uninstall failed.
 - `enabled`: installed and turned on; `false` when not installed.
+- `apply_error`: why its `apply.sh` (manifest `apply`) last failed to put
+  its settings into the system; `null` once a run succeeded.
 - When installed: `status` (the source status), `values` (its settings,
   defaults filled in), `secrets` (which secret settings are set, never their
   values), and `view`:

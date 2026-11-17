@@ -15,10 +15,14 @@ Unknown keys are rejected.
 | `item_actions` | | View-item button names |
 | `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` |
 | `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
-| `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice`), `default` (not for `secret`), `choices` (required for `choice`) |
+| `apply` | | `true`: it has an `apply.sh`, run as root with its settings whenever they change ([apply.sh](./packaging.md#apply-sh)) |
+| `[[ui]]` | | Its own components in the app: `slot` (`home.after_player` \| `home.player_side` \| `now_playing.main` \| `now_playing.actions` \| `plugin.page`), `component` (`ui/<component>.vue`, PascalCase), `order` (default 0) ([Components in the app](./settings-and-view.md#components-in-the-app)) |
+| `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice` \| `folders`), `default` (not for `secret`), `choices` (required for `choice`) |
 | `[strings.<lang>]` | | Texts per language, below |
 
-Text values are at most 1024 characters with no control characters.
+Text values are at most 1024 characters with no control characters. A
+`folders` value is a list of up to 64 absolute paths, without `.` or `..`,
+each once.
 
 ## String keys
 

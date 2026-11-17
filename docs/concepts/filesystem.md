@@ -16,7 +16,8 @@
 | `/data/music/` | Internal music storage | |
 | `/data/cache/` | Cover thumbnails, service caches | |
 | `/data/plugins/<id>/` | Each installed plugin's data (Spotify's Soloist binary and state…) | |
-| `/data/samba/` | Samba's password database and state | root |
+| `/data/samba/` | The Network shares plugin's: Samba's password database, its state and the plugin's checked settings | root |
+| `/data/INTERNAL/` | A folder to copy music into over the network, created and shared by default by the Network shares plugin | service user |
 | `/media/<label>` | USB drives (`/media` is a tmpfs) | |
 | `/run/audiopi/` | Runtime: MPD's socket, plugin sockets and run folders | tmpfs |
 | `/usr/lib/audiopi/plugins/` | Plugin manifests, scripts and programs | root-owned |
@@ -43,7 +44,7 @@ compilers, Python, Node or Docker.
 | Network | NetworkManager, avahi-daemon |
 | Audio | PipeWire, WirePlumber, pipewire-alsa, pipewire-pulse, ALSA utilities |
 | Players | MPD |
-| Storage | ext4, FAT, exFAT and NTFS drivers, AudioPi's USB automount (udev + `systemd-mount`), `ntfsfix`, smbd, cifs-utils, nfs-common |
+| Storage | ext4, FAT, exFAT and NTFS drivers, AudioPi's USB automount (udev + `systemd-mount`), `ntfsfix`, cifs-utils, nfs-common (Samba's smbd comes with the Network shares plugin) |
 | Updates | RAUC |
 | AudioPi | `audiopid`, with the web app embedded |
 

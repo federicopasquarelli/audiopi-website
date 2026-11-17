@@ -12,7 +12,7 @@ Undecided things are listed here, not guessed.
 | **SoundCloud access** | Settled: the web API soundcloud.com uses. Risk: SoundCloud may change or refuse it at any time |
 | **Bandcamp access** | Settled for streaming and search: the APIs bandcamp.com and Bandcamp's app use, in a plugin. Risk: Bandcamp may change them at any time; purchases (signing in, downloads) are the dependable part, not built yet |
 | **TIDAL / Qobuz** | Both gate playback behind partner SDKs. Apply early; UPnP/OpenHome covers them meanwhile |
-| **USB share's user and cost** | Who signs in on the image (the `audiopi` user has no login), an on/off setting, and smbd's idle RAM against the Zero 2 W budget (ksmbd is the lighter option) |
+| **Network shares' cost** | The Network shares plugin runs Samba's smbd while it's on: its idle RAM against the Zero 2 W budget isn't measured yet; ksmbd (in the kernel) is the lighter option if the Raspberry Pi kernel has it |
 | **Wi-Fi + Bluetooth on a shared radio** (Zero 2 W, 3B+) | Measure; document limits |
 | **Two SQLite drivers** (slsk-web's sqlx and AudioPi's rusqlite) | Measure the binary size; unify later if it matters |
 | **`rpi-image-gen` config details** | Field names follow its docs but are unverified; check with `rpi-image-gen metadata --lint` |

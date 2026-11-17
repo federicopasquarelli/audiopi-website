@@ -1,7 +1,9 @@
 # A dev Pi
 
-Until the image exists, a stock **Raspberry Pi OS Lite (Trixie, arm64)** is
-made into a dev AudioPi by `os/dev-pi-setup.sh`.
+A stock **Raspberry Pi OS Lite (Trixie, arm64)** is made into a dev AudioPi
+by `os/dev-pi-setup.sh`. The other way is to flash the dev image
+([The OS image](./os-image.md#developing-on-a-flashed-pi)), where `deploy`
+works the same.
 
 ```sh
 ./dev.sh pi-setup <user>@<host>    # once per Pi; asks for the sudo password.
@@ -25,7 +27,8 @@ made into a dev AudioPi by `os/dev-pi-setup.sh`.
   stays up. `count` behaves like a real device.
 - Re-run the Wi-Fi setup with `nmcli connection delete <ssid>` (no sudo: the
   `audiopi-dev` group may).
-- The USB drive's samba password is asked once by `pi-setup`.
+- Sharing folders over SMB is the Network shares plugin's: install it from
+  the Plugins page and set its password there.
 
 ## Where things are
 

@@ -8,7 +8,7 @@ code; the texts come from `[strings.<lang>]`.
 ```toml
 [[settings]]
 key = "quality"
-type = "choice"              # switch | text | secret | choice
+type = "choice"              # switch | text | secret | choice | folders
 choices = ["low", "high"]
 default = "high"
 
@@ -23,6 +23,11 @@ choices.quality.low = "Low"
 choices.quality.high = "High"
 settings.api_key.label = "API key"
 ```
+
+A `folders` setting is a list of folders on the device, picked with the
+same folder picker as the music library's (`default = ["/data/INTERNAL"]`):
+absolute paths, without `.` or `..`, each once. It says nothing about what's
+in them; the plugin decides which it takes.
 
 The plugin gets them in `configure`:
 
@@ -141,6 +146,137 @@ writes them in the viewer's language: `text`, `message` (a `Text`), `bytes`,
 `celsius`, `hertz`, `rate` (bytes/s) and `duration` (ms). `warning: true`
 shows a value as a warning. Each section is a card below the plugin's own.
 `plugins/system-info` is the example.
+
+## Components in the app
+
+When the generic card and live values aren't enough, a plugin can put **its
+own Vue components** in places the app sets aside for them, called slots. Each
+one is a `.vue` file in the plugin's `ui/` folder, named in the manifest:
+
+```toml
+[[ui]]
+slot = "home.after_player"   # where it goes
+component = "HomeStrip"      # ui/HomeStrip.vue
+order = 0                    # lower first, among the slot's components
+```
+
+| Slot | Where |
+|---|---|
+| `home.after_player` | Home, under the player |
+| `home.player_side` | Inside Home's player: under the controls, from `lg` a column on its right ✱ |
+| `now_playing.main` | Now playing, in the cover's place ✱ |
+| `now_playing.actions` | Now playing's bottom row of buttons |
+| `plugin.page` | The plugin's own page, under its card |
+
+✱ These change their place's layout, so a component there says when it
+shows something: it emits `active` (`defineEmits<{ active: [boolean] }>()`,
+true or false, and again whenever it changes), and the place makes room only
+while one is active.
+
+- The files are **compiled into the web app** with it: there's no loading of
+  plugin code at run time. Each is its own lazy chunk, loaded only while the
+  plugin is installed and turned on and its slot is on screen.
+- Each component gets one prop, `plugin` (`PluginInfo`: its status, its
+  settings' values, its view), and is written like the app's own: TypeScript
+  without `any`, shadcn-vue components from `@/components/ui`, the app's
+  composables (`usePluginLive`, `usePlayer`…), texts through vue-i18n from
+  the manifest's strings (`t('plugin.<id>.<key>')`).
+- `npm run typecheck`, `lint` and `build` cover `plugins/*/ui` too; a test
+  checks that the manifest's components and the `ui/*.vue` files match.
+- Only `ui/*.vue` are slot components; put what they share in a subfolder
+  (`ui/lib/`) and import it relatively.
+- Examples: `plugins/system-info/ui/HomeStrip.vue` (its live values on Home,
+  hidden by its `home` setting) and `plugins/lrclib/ui/` (the lyrics in Now
+  playing and on Home, with `active`).
+
+### A component, in full
+
+`plugins/myradio/ui/OpenButton.vue`, a button in Now playing's bottom row
+that opens the plugin's page:
+
+```vue
+<script setup lang="ts">
+import { Radio } from '@lucide/vue'
+import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
+
+import { Button } from '@/components/ui/button'
+import type { Plugin } from '@/composables/usePlugins'
+
+const props = defineProps<{ plugin: Plugin }>()
+const { t } = useI18n()
+</script>
+
+<template>
+  <Button as-child variant="ghost" size="icon-lg" :aria-label="t('plugin.myradio.open')">
+    <RouterLink :to="`/settings/plugins/${props.plugin.id}`"><Radio /></RouterLink>
+  </Button>
+</template>
+```
+
+```toml
+[[ui]]
+slot = "now_playing.actions"
+component = "OpenButton"
+
+[strings.en]
+open = "My radio"
+```
+
+- `props.plugin.values` holds its settings (a `switch` to hide it, as
+  system-info's `home`), `props.plugin.status` and `props.plugin.view` the
+  rest of what its card shows.
+- In a ✱ slot, say whether it shows something, once at the start and on
+  every change:
+
+  ```ts
+  const emit = defineEmits<{ active: [shown: boolean] }>()
+  watch(shown, value => emit('active', value), { immediate: true })
+  ```
+
+- Several components of one plugin share state through a module in `ui/lib/`
+  (lrclib's `useLyrics`: one subscription, whichever components are on
+  screen).
+
+### What a component can import
+
+`plugins/` has no `node_modules` of its own: a component imports the app's
+packages, resolved to the app's copy so there's one of each.
+
+| Import | What |
+|---|---|
+| `vue`, `vue-i18n`, `vue-router`, `@vueuse/core` | As in the app |
+| `@lucide/vue` | Icons |
+| `@audiopi/api` | `api` (REST), `Schema<'…'>` types |
+| `@/components/ui/…` | shadcn-vue components, with their default look |
+| `@/composables/…`, `@/lib/…`, `@/components/app/…` | The app's own: `usePluginLive`, `usePlayer`, `lib/format`… |
+| `./lib/…` | The plugin's own helpers |
+
+Anything else fails the typecheck and the build. To make another package
+importable, add it to the web app (`ui/apps/web/package.json`), then to
+`resolve.dedupe` in `vite.config.ts` and `paths` in `tsconfig.app.json`.
+The app's own modules aren't a stable API: they're compiled together with
+the plugins, so a change that breaks a plugin's component fails the
+typecheck in the same pull request, which fixes both.
+
+### Adding a slot
+
+Slots are added when a plugin needs a place that none of them gives. The core
+owns them, so a new one is a change to the app, not the plugin:
+
+1. A variant of `UiSlot` (`core/crates/ap-plugins/src/manifest.rs`), named
+   `<page>.<place>` with `#[serde(rename = "…")]`, its doc comment saying
+   where it is and whether it's ✱.
+2. `scripts/cargo.sh test` writes it into `docs/api/openapi.json`, and
+   `npm run generate` (part of the build) into `schema.d.ts`, so
+   `PluginSlot`'s `name` accepts it.
+3. `<PluginSlot name="<page>.<place>" />` where it goes in the app. A ✱ slot
+   binds `v-model:active` to a ref and makes room only while it's true; keep
+   the `PluginSlot` mounted (inside a `v-show`, not a `v-if`), or its
+   components can't say they have something to show (`NowPlaying.vue`,
+   `HomePlayer.vue`). A slot on a plugin's own pages passes `:only` with its id.
+4. The slot tables: here, in the manifest reference, in DESIGN.md §16 and in
+   CLAUDE.md.
 
 ## Status
 

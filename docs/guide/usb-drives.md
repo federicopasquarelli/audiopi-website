@@ -27,11 +27,16 @@ of skipping its tracks.
 
 ## Sharing over the network (SMB)
 
-Each drive is also shared over SMB under its folder's name, read-write, so
-you can copy music onto it from a computer. Look for AudioPi in your file
-manager's network section, or connect to `smb://audiopi.local/<label>`.
+With the **Network shares** plugin installed (Settings → Plugins), each
+drive is also shared over SMB under its folder's name, read-write, so you
+can copy music onto it from a computer. Look for AudioPi in your file
+manager's network section, or connect to `smb://audiopi.local/<label>`
+(`\\audiopi.local\<label>` on Windows).
 
-- Only the service user can sign in, with its Samba password.
+- Its card sets who can open them: one user name and password for every
+  shared folder, or open access with no sign-in (recent Windows versions
+  refuse that). It also shares the folders you pick, `INTERNAL` (on the
+  memory card) by default, and *Every USB drive* can be turned off.
 - One share per drive (not one share of `/media`), so the computer sees the
   drive's real free space.
 

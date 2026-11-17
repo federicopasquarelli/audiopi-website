@@ -37,10 +37,13 @@ plugins/<id>/
 ├─ install.sh       run as root when the user installs the plugin
 ├─ uninstall.sh     run as root when the user uninstalls it
 ├─ Cargo.toml       a workspace crate (the workspace includes ../plugins/*)
-└─ src/
-   ├─ main.rs       a few lines: ap_plugin_sdk::run(...)
-   ├─ lib.rs        the plugin: implements ap_plugin_sdk::Plugin
-   └─ tests.rs
+├─ src/
+│  ├─ main.rs       a few lines: ap_plugin_sdk::run(...)
+│  ├─ lib.rs        the plugin: implements ap_plugin_sdk::Plugin
+│  └─ tests.rs
+└─ ui/              optional: its own Vue components, placed in the app's slots
+   ├─ <Name>.vue    one per [[ui]] entry in the manifest
+   └─ lib/          what they share (any subfolder: not slot components)
 ```
 
 - `<id>` is the folder name, the source id and the URI prefix
@@ -77,7 +80,8 @@ plugins/<id>/
    backoff. It runs as its own process group: when it stops, everything it
    started is killed too.
 7. **Uninstall.** The program is stopped and `uninstall.sh` runs as root.
-   Its settings, secrets and `/data/plugins/<id>` are deleted.
+   Its settings, secrets and `/data/plugins/<id>` are deleted, and its
+   components leave the app's slots (also while it's turned off).
 
 ## The plugins in the repository
 
@@ -90,6 +94,7 @@ plugins/<id>/
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
 | `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
 | `plugins/system-info` | service | `live`: values measured only while its page is open (`watch`), read from /proc and /sys on the blocking pool, no settings; tested against a Pi 5's files in a folder |
+| `plugins/network-shares` | service | `apply`: an `apply.sh` doing the work as root with its settings (Samba), a `folders` setting, a hook for USB drives, a program that only shows a notice |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
 

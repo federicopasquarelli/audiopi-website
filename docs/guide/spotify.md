@@ -17,6 +17,11 @@ Spotify's own official headless client for Linux and the Raspberry Pi.
 4. In the Spotify app, open the device list and pick your AudioPi by its
    name.
 
+The name in Spotify is the device's own, unless you give the card's
+**Name in Spotify** field another one. **Cache size** (100 MB to 1 GB,
+200 MB by default) is how much storage Spotify may use on the device.
+Changing either restarts Soloist. The icon Spotify shows can't be changed.
+
 ## Using it
 
 - When Spotify starts playing, it **takes the output**: AudioPi's queue
@@ -27,6 +32,8 @@ Spotify's own official headless client for Linux and the Raspberry Pi.
   level you set in the Spotify app becomes AudioPi's. Nothing jumps at the
   switch.
 - **Playing anything from AudioPi** pauses Spotify and takes the output back.
+- **Disconnect** on the card (shown while Spotify plays on AudioPi) makes
+  AudioPi stop being the device in use; pick it in the app to play again.
 
 ## Status
 

@@ -31,6 +31,38 @@ DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends <packa
 One install or uninstall runs at a time (the scripts run the package
 manager); others are refused with `busy`.
 
+## apply.sh
+
+A plugin that sets up part of the system, rather than (only) running a
+program, declares `apply = true` and ships an `apply.sh`. It runs as root
+too (`audiopi-plugin-apply@<id>.service`) after the plugin is installed,
+whenever its settings change, when it's turned on or off, when the device
+is renamed, and when audiopid starts. It gets the settings as files in
+`$AUDIOPI_APPLY_DIR` (`/run/audiopi/apply/<id>/`, deleted once it ended),
+each its value and a newline:
+
+| File | |
+|---|---|
+| `enabled` | `yes`, or `no` when the plugin is turned off: undo what it set up |
+| `device_name` | The device's name |
+| `settings/<key>` | `true`/`false`, the text, or a `folders` setting's paths, one per line |
+| `secrets/<key>` | A `secret` setting's value, only when it's set |
+
+`$AUDIOPI_SERVICE_USER` is the unprivileged user audiopid runs as.
+
+- **Check every value.** They were checked against the manifest, but they
+  come from that user, and the script runs as root: a path must be one
+  you mean to touch, a name must be plain, and nothing goes into a config
+  file without being checked.
+- **Read them as that user** (`runuser -u "$AUDIOPI_SERVICE_USER" -- head -c 65536 -- "$AUDIOPI_APPLY_DIR/<file>"`),
+  so a link in the folder gets the script nothing that user couldn't read.
+- **Keep what you need later** (a hook that runs without audiopid) in your
+  own root-owned place, as checked.
+- If it fails, the card shows `apply_error` until a run succeeds; the
+  output is in the journal of its unit.
+
+`plugins/network-shares/apply.sh` is the example.
+
 ## Trying it
 
 **Dev stack** (`./dev.sh run`): plugins come straight from `plugins/` and
@@ -75,6 +107,9 @@ plugin from the Plugins page: `install.sh` really runs as root there, and
 - [ ] Wrapped programs go through `ap_source::process` and can be replaced by
       a fake in tests.
 - [ ] Tests with `test_host()`, and `./dev.sh check` passes.
+- [ ] Components of its own (if any) in `ui/`, one per `[[ui]]` entry,
+      built from shadcn-vue, texts in the manifest, `active` in ✱ slots;
+      checked on a phone and a desktop layout.
 - [ ] System packages only in `install.sh` (undone by `uninstall.sh`); scripts
       that can run twice.
 - [ ] Tried in `./dev.sh run`, and on a Pi when it touches hardware, audio or
