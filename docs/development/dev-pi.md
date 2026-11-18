@@ -17,10 +17,11 @@ works the same.
 
 ## How it differs from the image
 
-- `audiopid` and the audio stack (PipeWire, WirePlumber, MPD) run as **the SSH
-  user**, not `audiopi`; the script puts that user in place of `audiopi` in
-  the overlays.
-- That user has read-write access to `/home`, so music can live in `~/music`.
+- As on the image, `audiopid` and the audio stack (PipeWire, WirePlumber, MPD)
+  run as the `audiopi` system user. The SSH user is in the `audiopi-dev`
+  group, so it can deploy to `/opt/audiopi-dev` and restart `audiopid`
+  without sudo. Put music in `/data/music` or on a USB drive: `audiopi` can't
+  read your home folder.
 - A systemd drop-in makes `audiopid` able to ignore Ethernet:
   `pi-ethernet … ignore` sets `AUDIOPI_NET_IGNORE_ETHERNET=1`, so the cable
   doesn't count as online and the setup hotspot can be tested while SSH

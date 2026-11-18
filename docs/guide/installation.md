@@ -38,9 +38,9 @@ Nothing else is installed on the PC: every toolchain runs in a container.
 Follow the log with `./dev.sh pi-logs <user>@<host>`.
 
 ::: tip How a dev Pi differs from the image
-On a dev Pi, `audiopid` and the audio stack run as your SSH user instead of
-`audiopi`, with read-write access to `/home` (so music can live in
-`~/music`). `./dev.sh pi-ethernet <user>@<host> ignore` makes the cable not
+On a dev Pi, as on the image, `audiopid` and the audio stack run as the
+`audiopi` system user, so put music in `/data/music` or on a USB drive, not in
+your home folder. `./dev.sh pi-ethernet <user>@<host> ignore` makes the cable not
 count as online, so the setup hotspot can be tested while SSH stays up.
 More in [Development → Dev Pi](../development/dev-pi.md).
 :::
