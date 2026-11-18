@@ -62,7 +62,10 @@ scripts/image.sh build /tmp/stage release out/          # an arm64 Debian/Ubuntu
 
 ## Flashing with Raspberry Pi Imager
 
-The image has no usable login until Imager's settings give it one.
+Without any settings the image logs in as **`pi`**, password **`audiopi`**
+(with sudo), on a screen and keyboard; the dev image also over SSH
+(`ssh pi@audiopi.local`). Every card has that same password: set your own
+in Imager, or change it with `passwd`.
 
 1. Next to the downloaded image, run `scripts/image.sh manifest audiopi-<version>.img.xz`.
 2. Open the `.rpi-imager-manifest` it writes in Raspberry Pi Imager 2.x
@@ -70,7 +73,8 @@ The image has no usable login until Imager's settings give it one.
    file**). Picking the `.img.xz` with **Use custom** instead works, but
    without the settings screen.
 3. Pick AudioPi, then set the user name and password, the Wi-Fi network,
-   SSH (optional) and the time zone, and write the card.
+   SSH (optional) and the time zone (all optional: without a user, the
+   default login stays), and write the card.
 
 On first boot AudioPi applies them once and deletes the file Imager wrote
 (it holds the Wi-Fi password): the user becomes the login for SSH and the
@@ -79,7 +83,7 @@ doesn't open. Without Wi-Fi set, the hotspot works as usual.
 
 ## Developing on a flashed Pi
 
-Flash the dev image (its manifest requires a user). Then, as on a dev Pi:
+Flash the dev image. Then, as on a dev Pi:
 
 ```sh
 ./dev.sh deploy <user>@<hostname>.local

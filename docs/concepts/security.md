@@ -45,3 +45,5 @@ shairport-sync, Samba) run as separate processes.
 ## Remote access
 
 SSH is off in release images; a setting will enable it with key-only login.
+Every image has the default login `pi` / `audiopi` (the dev image over SSH
+too) until Raspberry Pi Imager's settings or `passwd` replace it.
