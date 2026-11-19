@@ -17,8 +17,9 @@ option.
   pure-Rust or BSD/MIT crates elsewhere. Every new dependency gets a license
   check.
 - **GPL programs run as separate processes:** MPD, BlueZ, shairport-sync,
-  Samba, ntfs-3g's `ntfsfix`, upmpdcli. The image will provide their sources
-  or a written offer, as the GPL requires.
+  Samba, ntfs-3g's `ntfsfix`, upmpdcli. They're installed from Debian's and
+  Raspberry Pi's archives, which provide their sources; AudioPi doesn't
+  redistribute them.
 - **Spotify Soloist** is Spotify's proprietary software, downloaded on the
   device under Spotify's terms, never redistributed by AudioPi.
 

@@ -54,7 +54,7 @@ Run the wizard again from **Settings → About → Run setup again** (it clears
 
 ## Preseed <Badge text="planned" type="warning" />
 
-Placing an `audiopi.toml` on the boot partition before first boot will skip
+Placing an `audiopi.toml` on the boot partition before AudioPi first starts will skip
 the wizard steps it covers. It's validated, merged into
 `/data/config/audiopi.toml` and deleted, so secrets such as the Wi-Fi
 password don't stay on the FAT partition.

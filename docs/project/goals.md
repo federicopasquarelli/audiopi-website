@@ -2,8 +2,8 @@
 
 ## Goals
 
-- **One image, ready to play.** Flash, boot, join Wi-Fi from a phone, play.
-  No terminal at any point.
+- **One command, ready to play.** Install on Raspberry Pi OS, join Wi-Fi
+  from a phone, play.
 - **Light.** Runs fully on a Raspberry Pi Zero 2 W (512 MB).
 - **Fast.** The app responds instantly on a phone; a 50,000-track library is
   indexed in minutes the first time and in seconds afterwards.

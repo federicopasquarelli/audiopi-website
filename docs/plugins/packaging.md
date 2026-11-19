@@ -3,7 +3,7 @@
 ## The scripts
 
 Both run **as root** through `audiopi-plugin-install@<id>.service` /
-`-uninstall@`. `/usr/libexec/audiopi/plugin-script` only runs them if the
+`-uninstall@`. `/opt/audiopi/libexec/plugin-script` only runs them if the
 plugins folder, the plugin's folder and the script are root-owned and not
 writable by others.
 
@@ -73,7 +73,7 @@ there: fake the program, or try it on a Pi.
 **Dev Pi:**
 
 ```sh
-./dev.sh pi-setup <user>@<host>   # copies manifests + scripts to /usr/lib/audiopi/plugins
+./dev.sh pi-setup <user>@<host>   # copies manifests + scripts to /opt/audiopi/plugins
 ./dev.sh deploy <user>@<host>     # cross-builds the programs into /opt/audiopi-dev/plugins
 ```
 
@@ -89,10 +89,8 @@ plugin from the Plugins page: `install.sh` really runs as root there, and
   and the view's `links` and `input` for an OAuth flow where the user pastes
   a code back.
 - Resource limits per plugin, scoped API tokens, `requires` checks.
-- Plugins from outside the image (a signed index).
+- Plugins from outside AudioPi's releases (a signed index).
 - The conformance suite every source will have to pass.
-- On the image the root is read-only, so how `install.sh` installs packages
-  there is an [open question](../project/open-questions.md).
 
 ## Checklist
 

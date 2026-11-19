@@ -163,7 +163,7 @@ export default defineUserConfig({
             '/development/conventions',
             '/development/api-changes',
             '/development/testing',
-            '/development/os-image',
+            '/development/releases',
             '/development/website',
           ],
         },

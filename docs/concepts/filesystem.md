@@ -4,9 +4,10 @@
 
 | Path | Content | Mode |
 |---|---|---|
-| `/` | The system (A or B slot) | read-only |
+| `/` | Raspberry Pi OS's system partition, grown to the card on its first boot | rw, ext4 |
+| `/opt/audiopi/` | AudioPi's programs: `bin/audiopid`, `plugins/<id>/` (manifests, scripts, programs), `libexec/` helper scripts | root-owned |
 | `/boot/firmware` | Firmware, `config.txt` (which includes `audiopi.txt`, the output's lines), an optional `audiopi.toml` preseed | rw, FAT |
-| `/data` | The persistent partition, grown to fill the card on first boot | rw, ext4 |
+| `/data` | AudioPi's data, a folder on the system partition | rw |
 | `/data/config/audiopi.toml` | All settings | |
 | `/data/config/plugins.toml` | Installed plugins and their settings | |
 | `/data/config/secrets.toml` | Secrets (API keys), owner-only, never returned by the API | 0600 |
@@ -20,7 +21,6 @@
 | `/data/INTERNAL/` | A folder to copy music into over the network, created and shared by default by the Network shares plugin | service user |
 | `/media/<label>` | USB drives (`/media` is a tmpfs) | |
 | `/run/audiopi/` | Runtime: MPD's socket, plugin sockets and run folders | tmpfs |
-| `/usr/lib/audiopi/plugins/` | Plugin manifests, scripts and programs | root-owned |
 
 `/data` is owned by root; each folder by whoever writes it, so no service can
 swap a folder another trusts.
@@ -31,33 +31,26 @@ One file, `/data/config/audiopi.toml`, written atomically (temp file, fsync,
 rename) on every change and published as `settings.changed`. Never an ad-hoc
 config file elsewhere.
 
-## The image <Badge text="planned" type="warning" />
+## What AudioPi installs
 
-Built with `rpi-image-gen` from its `trixie-minbase` layer: it starts nearly
-empty and contains only what AudioPi's layers list. No man pages, docs,
-compilers, Python, Node or Docker.
+AudioPi runs on stock Raspberry Pi OS Lite and adds only what it needs,
+installed by `install.sh` (see [Installation](../guide/installation.md)):
 
 | Area | Contents |
 |---|---|
-| Boot | Raspberry Pi firmware and kernel, DAC overlays |
-| Init | systemd (trimmed), journald to RAM |
-| Network | NetworkManager, avahi-daemon |
-| Audio | PipeWire, WirePlumber, pipewire-alsa, pipewire-pulse, ALSA utilities |
-| Players | MPD |
-| Storage | ext4, FAT, exFAT and NTFS drivers, AudioPi's USB automount (udev + `systemd-mount`), `ntfsfix`, cifs-utils, nfs-common (Samba's smbd comes with the Network shares plugin) |
-| Updates | RAUC |
-| AudioPi | `audiopid`, with the web app embedded |
+| Network | NetworkManager's hotspot helpers (dnsmasq-base), polkit, avahi-daemon |
+| Audio | PipeWire, WirePlumber, MPD |
+| Storage | AudioPi's USB automount (udev + `systemd-mount`), `ntfsfix` (Samba's smbd comes with the Network shares plugin) |
+| AudioPi | `/opt/audiopi`: `audiopid` with the web app embedded, the plugins |
 
 Plugins add their own packages when installed (shairport-sync, BlueZ).
 
-## Updates <Badge text="planned" type="warning" />
+## Updates
 
-- **A/B root partitions with RAUC.** The update goes to the inactive slot;
-  the bootloader tries it once, and the new system marks itself good only
-  after `audiopid` reports healthy. Otherwise the next boot returns to the
-  previous slot.
-- **Signed bundles**, checked against a key in the image.
-- **Stable and beta channels.**
+- **AudioPi:** run `install.sh` again. It replaces `/opt/audiopi` and
+  AudioPi's files in `/etc`, then restarts `audiopid`. Updating from
+  Settings is planned.
 - `/data` is untouched; settings and database migrations run when the new
   `audiopid` starts.
+- **The system:** Raspberry Pi OS's own packages, through apt.
 - Soloist updates are separate (the Spotify plugin's own updater).

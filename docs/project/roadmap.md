@@ -1,27 +1,27 @@
 # Roadmap
 
 AudioPi is **in development**. Work didn't follow the phase order: most of
-Phases 1 to 3 were built on a Raspberry Pi running Raspberry Pi OS, before
-the image (Phase 0) exists. Some Phase 0 items are deferred on purpose.
+Phases 1 to 3 were built on a Raspberry Pi running Raspberry Pi OS, which
+became the way to install it. Some Phase 0 items are deferred on purpose.
 
 ## Phases
 
 | Phase | Scope | Done when |
 |---|---|---|
-| **0. Foundations** | Docker toolchain, Rust workspace, `ap-api` + `ap-events`, `ap-config`, `apctl`, the first `rpi-image-gen` image | A built image boots on the Pi 5 and `apctl` gets `hello` |
+| **0. Foundations** | Docker toolchain, Rust workspace, `ap-api` + `ap-events`, `ap-config`, `apctl`, the installer and releases | An install on Raspberry Pi OS runs on the Pi 5 and `apctl` gets `hello` |
 | **1. Core player** | Source contract and registry, the library, the queue, MPD, output selection, radio, the first UI | The local library plays on the Pi 5 and Zero 2 W within budgets |
-| **2. First boot** | Hotspot + captive portal, wizard, DAC detection, USB automount, SMB/NFS, preseed | A fresh image is set up from a phone with no terminal |
+| **2. First boot** | Hotspot + captive portal, wizard, DAC detection, USB automount, SMB/NFS, preseed | A fresh install is set up from a phone with no terminal |
 | **3. Receivers** | Spotify (Soloist), AirPlay, Bluetooth both ways, UPnP renderer, hand-over | All wireless sources work and hand over cleanly |
 | **4. Library management** | Tag editor, undo journal, import pipeline with an Inbox folder | Tags edited and imports land without a rescan |
 | **5. Soulseek** | slsk-web's crates embedded, downloads → import | Search → download → tagged album in the library |
 | **6. Services** | Plugin protocol + SDK, SoundCloud, Bandcamp, OpenSubsonic, Jellyfin, UPnP servers, podcasts, scrobbling | SoundCloud and Bandcamp usable from the app |
-| **7. Polish** | Line in, S/PDIF, CD, kiosk UI, themes, DSP, RAUC A/B updates, MQTT / Home Assistant, multiroom (Snapcast), Squeezelite | 1.0 |
+| **7. Polish** | Line in, S/PDIF, CD, kiosk UI, themes, DSP, updates from Settings, MQTT / Home Assistant, multiroom (Snapcast), Squeezelite | 1.0 |
 
 ## Progress
 
 | Phase | Done | Left |
 |---|---|---|
-| **0** | Docker toolchain, Rust workspace, REST + WebSocket with the generated OpenAPI spec, event bus, settings, `apctl`, CI | The `rpi-image-gen` layers and first image, `cargo deny` |
+| **0** | Docker toolchain, Rust workspace, REST + WebSocket with the generated OpenAPI spec, event bus, settings, `apctl`, CI | A first release and a run of the installer, `cargo deny` |
 | **1** | Source contract and registry with `local`; one queue mixing sources with shuffle, repeat, undo and persistence; MPD; the parallel incremental scanner and index; covers; play history; the web app (home, library, album/artist/genre/folder pages, the source browser, Now playing with cover colours, queue, Media Session, settings, EN/IT); playlists of any source; playback resume, fade, crossfade and ReplayGain | Smart playlists, M3U/XSPF, radio, file watching, the Zero 2 W budget check |
 | **2** | Hotspot, captive portal and Wi-Fi join; the setup wizard; audio output with the boot configuration and reboot; sample rate and mono; USB automount and SMB share (in `os/`) | HAT EEPROM detection, SMB/NFS shares, preseed, drives in the app, tests on a real device |
 | **3** | Spotify, AirPlay and Bluetooth (receiving, and sending in development) as plugins; the plugin system; the audio switch; one shared volume. Spotify, AirPlay and Bluetooth tried on a Pi 4 with real devices | The Spotify expiry warning in the app, AirPlay next/previous/volume, AirPlay 2, Bluetooth sending on a Pi, UPnP renderer |

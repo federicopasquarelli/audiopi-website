@@ -15,7 +15,7 @@ BlueZ, shairport-sync, NetworkManager) and for plugins.
 | **`audiopid`** | One Rust binary: API, queue, library, sources, plugins, network, system | One process keeps RAM low, avoids internal network hops, and lets one event bus drive the whole API |
 | **Plugins** | Sources that are their own programs: Spotify, AirPlay, Bluetooth, SoundCloud, Bandcamp | Process isolation for fragile or third-party integrations; each costs nothing while uninstalled |
 | **Engines** | MPD (playback), PipeWire + WirePlumber (the audio graph), NetworkManager, BlueZ | Proven programs, run as separate processes, so GPL code is never linked into `audiopid` |
-| **OS** | Debian Trixie arm64 from `rpi-image-gen`, read-only root, `/data` | Raspberry Pi firmware, kernels and DAC overlays come ready-made |
+| **OS** | Stock Raspberry Pi OS Lite (Trixie, 64-bit); AudioPi in `/opt/audiopi`, its data in `/data` | Raspberry Pi firmware, kernels, DAC overlays, partitions and Imager's settings come ready-made |
 
 ## Principles
 

@@ -9,14 +9,13 @@
 | Raspberry Pi 3B+ | 1 GB | Full | |
 | Raspberry Pi Zero 2 W | 512 MB | Full | Sets the resource budgets. The kiosk screen UI won't be offered on it |
 
-Every board runs the same **arm64** system. Whether one image covers every
-board or there are two (Zero 2 W / 3B+ and 4 / 5) is decided when the image
-build exists.
+Every board runs the same **arm64** release, on Raspberry Pi OS Lite
+(64-bit).
 
 ::: details The original Zero and Zero W
 `./dev.sh deploy` can also build for ARMv6 when a dev Pi runs 32-bit
 Raspberry Pi OS, so the original Zero / Zero W can run `audiopid` for
-development. Those boards aren't supported: no image, no budgets, and no
+development. Those boards aren't supported: no release, no budgets, and no
 Spotify (Soloist has no ARMv6 build).
 :::
 

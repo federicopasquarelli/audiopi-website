@@ -51,7 +51,7 @@ plugins/<id>/
   letter.
 - The program is the manifest's `exec`, by convention
   `audiopi-plugin-<id>`.
-- On the device the folder is `/usr/lib/audiopi/plugins/<id>/`
+- On the device the folder is `/opt/audiopi/plugins/<id>/`
   (root-owned), the program in its `bin/`.
 
 ## Lifecycle

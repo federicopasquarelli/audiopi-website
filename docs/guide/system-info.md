@@ -18,7 +18,7 @@ Open it from the Plugins page to see the values.
 | Software | AudioPi's version, the operating system, the Linux kernel, the network name, how long it has been running |
 | Processor | Load, speed, temperature, the fan (Pi 5 with its cooler), the power supply |
 | Memory | Memory and swap in use, with a bar |
-| Storage | Space used on the system, the data partition and each USB drive |
+| Storage | Space used on the system, the data folder and each USB drive |
 | Wi-Fi, Ethernet | Signal (Wi-Fi), receiving and sending speed, data received and sent since it started |
 | Sound cards | Each card, and what it's playing: sample rate, format and channels |
 

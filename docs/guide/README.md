@@ -1,20 +1,20 @@
 # What is AudioPi?
 
-AudioPi is a Linux distribution for the Raspberry Pi that turns the board into
-a **network music player**. You flash it, set it up from a phone, and play:
+AudioPi turns a Raspberry Pi into a **network music player**. You install
+it on Raspberry Pi OS with one command, set it up from a phone, and play:
 your own music library, Spotify Connect, AirPlay, Bluetooth, SoundCloud and
 Bandcamp,
 all controlled from a web app that works on phones and desktops.
 
 It is built around one small Rust daemon, `audiopid`. It serves a REST +
 WebSocket API and the web app, drives MPD for playback, and supervises the
-plugins that bring in other sources. The system underneath is a minimal
-Debian Trixie arm64 image.
+plugins that bring in other sources. The system underneath is stock
+Raspberry Pi OS Lite (Trixie, 64-bit).
 
 ::: warning In development
 Most of the core player, first-boot setup and the receivers (Spotify,
-AirPlay, Bluetooth) work and run on a Raspberry Pi with Raspberry Pi OS. The
-AudioPi **image** isn't built yet: today a stock Raspberry Pi OS Lite is made
+AirPlay, Bluetooth) work and run on a Raspberry Pi with Raspberry Pi OS. No
+release has been published yet: today a stock Raspberry Pi OS Lite is made
 into a development AudioPi (see [Installation](./installation.md)). The
 [roadmap](../project/roadmap.md) says what is finished and what is left.
 :::

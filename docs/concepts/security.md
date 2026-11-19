@@ -32,8 +32,8 @@
 
 - `/data/config/secrets.toml`, mode 0600, one section per plugin. Never
   returned by any route or event; a plugin's `Config` never prints them.
-- Wi-Fi passwords in a preseed are moved off the FAT boot partition on first
-  boot.
+- Wi-Fi passwords in a preseed (planned) will be moved off the FAT boot
+  partition when AudioPi first starts.
 - Soloist's API key is passed on its command line (there's no other way), so
   it's visible in `ps` to users of the device.
 
@@ -44,6 +44,5 @@ shairport-sync, Samba) run as separate processes.
 
 ## Remote access
 
-SSH is off in release images; a setting will enable it with key-only login.
-Every image has the default login `pi` / `audiopi` (the dev image over SSH
-too) until Raspberry Pi Imager's settings or `passwd` replace it.
+SSH and the login are Raspberry Pi OS's: set in Raspberry Pi Imager when
+the card is flashed. AudioPi doesn't change them.
