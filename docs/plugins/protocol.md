@@ -28,7 +28,7 @@ Rust is the supported path today.
 | `browse` | `NodePage` `{title, playable, items: Node[], total, offset}`. `total` may be a lower bound (one more than given so far while there are more) |
 | `search` | `NodePage`, as `browse` (capability `search`) |
 | `expand` | `Item[]` |
-| `resolve` | `Playable`: `{"type": "url", "value": "<path or http(s) URL>"}`, or `{"type": "hls", "value": "<playlist URL>"}` (fragmented MP4, not encrypted) |
+| `resolve` | `Playable`: `{"type": "url", "value": "<path or http(s) URL>"}`, or `{"type": "hls", "value": "<playlist URL>"}` (fragmented MP4, not encrypted), or `{"type": "ranged", "value": "<file URL>"}` (fetched by byte ranges) |
 | `started` | No reply expected |
 | `lyrics` | `Lyrics` `{synced: [{time_ms, text}], plain}` for a track (capability `lyrics`): one of its own, or of any source if its kind is `service`. A track's own source is asked first. Error `not_found` when it has none |
 | `now_playing` | No reply expected. What the player plays (capability `now_playing`), whatever its source: `status` (`playing` \| `paused` \| `stopped`), `source` (who holds the output), `item` (an `Item`, or `null`), `position_ms` at `position_ts` (add the time since while playing), `volume` (0–100, kept while muted) and `mute`, `shuffle` and `repeat` (`off` \| `all` \| `one`). Sent whenever it changes, and once when the plugin becomes ready; never periodically |

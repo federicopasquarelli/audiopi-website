@@ -5,7 +5,7 @@ Its audio goes straight into PipeWire, never through `audiopid`. The plugin
 supervises the program and reports what's playing:
 
 ```rust
-use ap_source::{Actions, Item, PlaybackStatus, SourcePlayback};
+use ap_source::{Actions, AudioFormat, Item, PlaybackStatus, SourcePlayback};
 
 self.host.playback(true, SourcePlayback {
     status: PlaybackStatus::Playing,
@@ -14,6 +14,10 @@ self.host.playback(true, SourcePlayback {
     position_ts: now_ms,         // Unix epoch ms at which position_ms was true
     volume: Some(70),            // AudioPi's 0–100 scale, if it has a volume
     actions: Actions { pause: true, seek: true, next: true, previous: true, ..Actions::default() },
+    // What its audio arrives in, if it knows (a Bluetooth link's codec):
+    // shown as the player's format. Leave it out when the audio plays
+    // through AudioPi's player (the `player` permission).
+    format: Some(AudioFormat { codec: Some("aptx".into()), sample_rate: 44_100, bits: None, channels: 2 }),
     ..SourcePlayback::default()
 });
 ```

@@ -176,7 +176,7 @@ mod tests;
 | `browse(Some(uri), …)` | The user opens a node with `children: true` | That node's page, by `offset` + `limit` (50 by default) |
 | `search(query, …)` | The Search page, with the `search` capability | A page of nodes, like `browse` |
 | `expand(uris)` | `queue.replace` / `queue.add` with this source's URIs | The items, in play order (an album URI expands to its tracks) |
-| `resolve(uri)` | Right before the item plays, every time | `Playable::Url` (an absolute path or `http(s)` URL; expiring URLs are fine) or `Playable::Hls` (fragmented-MP4 HLS, through the [stream proxy](../concepts/stream-proxy.md)) |
+| `resolve(uri)` | Right before the item plays, every time | `Playable::Url` (an absolute path or `http(s)` URL; expiring URLs are fine), `Playable::Hls` (fragmented-MP4 HLS) or `Playable::Ranged` (a file fetched by byte ranges), both through the [stream proxy](../concepts/stream-proxy.md) |
 | `started(uri)` | The item started playing | Nothing |
 
 - The queue saves expanded items, so a restored queue shows without the

@@ -43,7 +43,7 @@ seconds and open the AirPlay menu again, or toggle the phone's Wi-Fi.
 
 ## Reading the logs
 
-On a dev Pi: `./dev.sh pi-logs <user>@<host>`, or over SSH:
+From the web app: install the [Logs](./logs.md) plugin. On a dev Pi: `./dev.sh pi-logs <user>@<host>`, or over SSH:
 
 ```sh
 journalctl -u audiopid -b --no-pager

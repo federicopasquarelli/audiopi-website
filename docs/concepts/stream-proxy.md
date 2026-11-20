@@ -1,7 +1,7 @@
 # The stream proxy
 
 Some services deliver audio MPD can't play well by itself. `ap-stream` runs a
-local **stream proxy**: MPD is given `http://127.0.0.1:<port>/stream/<n>.mp4`,
+local **stream proxy**: MPD is given `http://127.0.0.1:<port>/stream/<n>.mp4` (or `/stream/<n>`),
 and the proxy fetches, follows playlists and refreshes URLs. It never
 transcodes: the audio passes through untouched.
 
@@ -38,6 +38,17 @@ As **one MP4 file with byte ranges**:
 Nothing is fetched until MPD opens the URL; then the init and first segment
 together, the next segments two ahead, a few kept. A refused URL (401, 403,
 404, 410) resolves the item again through the registry.
+
+## Files fetched by byte ranges
+
+Some servers send a whole file barely faster than it plays, and byte ranges
+fast: YouTube's googlevideo gives ~29 KB/s without a range (a 149 kbps Opus
+stream needs ~19 KB/s) and ~1.6 MB/s with one. A source resolves such an
+item to `Playable::Ranged` (the file's URL). The proxy serves MPD the file
+as it is, with its length and type, and fetches it from the origin in
+pieces of 256 KB as MPD reads, two ahead, a few kept. Nothing is fetched
+until MPD opens the URL; the first piece tells the file's length. A refused
+URL resolves the item again, as for HLS.
 
 ### Result
 

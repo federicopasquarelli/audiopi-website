@@ -94,6 +94,7 @@ plugins/<id>/
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
 | `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
 | `plugins/system-info` | service | `live`: values measured only while its page is open (`watch`), read from /proc and /sys on the blocking pool, no settings; tested against a Pi 5's files in a folder |
+| `plugins/logs` | service | `pages`: a page of its own with requests and events, `watch` to follow only while it's open, a program it runs (journalctl) for each page, a group from `install.sh`, a fake for the dev stack |
 | `plugins/network-shares` | service | `apply`: an `apply.sh` doing the work as root with its settings (Samba), a `folders` setting, a hook for USB drives, a program that only shows a notice |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
