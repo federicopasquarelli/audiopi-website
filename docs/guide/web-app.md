@@ -11,7 +11,7 @@ tablet or a computer; there's nothing to install.
   **Now playing**.
 - **From 768 px wide**: a sidebar and a player bar at the bottom.
 
-Every page has its own URL (`/library/albums/3`, `/settings#audio`), so the
+Every page has its own URL (`/library/albums/3`, `/settings/audio`), so the
 back button, bookmarks and shared links work.
 
 ## Main screens
@@ -45,6 +45,10 @@ Details in [Playback](./playback.md).
 On phones, the browser's **Media Session** support puts the title, artist,
 cover and play/pause/next/previous on the lock screen and in the
 notification area while AudioPi's tab is open.
+
+AudioPi's own notifications (a scan finished, a plugin stopped working, a
+phone connected) are in the **bell** and pop up in every open app; choose
+which in **Settings → Notifications**. See [Notifications](./notifications.md).
 
 ## Now playing colours
 

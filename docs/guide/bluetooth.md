@@ -56,6 +56,14 @@ own buttons, their absolute volume, and reconnecting to the last speaker by
 itself.
 :::
 
+## Notifications
+
+A paired phone or speaker connecting or disconnecting is a
+[notification](./notifications.md), with its name: switches **Device
+connected** and **Device disconnected**, both on. Nothing is said for the
+devices already connected when AudioPi starts, nor while Bluetooth is turned
+on or off or switches mode.
+
 ## Good to know
 
 - Switching the mode disconnects what was connected the other way, and an

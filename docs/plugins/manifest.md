@@ -16,6 +16,8 @@ Unknown keys are rejected.
 | `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` |
 | `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
 | `apply` | | `true`: it has an `apply.sh`, run as root with its settings whenever they change ([apply.sh](./packaging.md#apply-sh)) |
+| `permissions` | | What it may do beyond answering the core: `pages` (pages of its own), `notifications` (in the app's bell). Listed on the Plugins page before Install |
+| `[[notifications]]` | | The kinds of notification it posts, each a switch in Settings → Notifications: `kind` (`[a-z][a-z0-9_]*`, unique), `default` (`true` unless given). Needs `notifications`, which needs at least one ([Notifications](./notifications.md)) |
 | `[[ui]]` | | Its own components in the app: `slot` (`home.after_player` \| `home.player_side` \| `now_playing.main` \| `now_playing.actions` \| `plugin.page`), `component` (`ui/<component>.vue`, PascalCase), `order` (default 0) ([Components in the app](./settings-and-view.md#components-in-the-app)) |
 | `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice` \| `folders`), `default` (not for `secret`), `choices` (required for `choice`) |
 | `[strings.<lang>]` | | Texts per language, below |
@@ -32,6 +34,8 @@ each once.
 | `settings.<key>.label`, `settings.<key>.help` | A setting's label and help |
 | `choices.<key>.<value>` | A choice's labels (otherwise the raw value) |
 | `actions.<name>` | A button's label (card and item buttons) |
+| `notifications.<kind>.label`, `.help` | A notification kind's switch in Settings → Notifications (required for each kind, in every language) |
+| `note.<key>.title`, `note.<key>.body` | A notification's text, with its `{placeholders}` |
 | anything else | Keys the plugin's `View` and `Live` use (`ready_help`…), with `{placeholders}` |
 
 ## A real one: Bluetooth

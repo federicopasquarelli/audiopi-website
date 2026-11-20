@@ -2,8 +2,8 @@
 
 All settings live in one file on the device, `/data/config/audiopi.toml`.
 They're typed and validated in `audiopid`, and each one has its own control in
-**Settings** (tabs: General, Network, Audio, Library; the tab is in the URL,
-`/settings#audio`).
+**Settings** (sections: General, Network, Audio, Library, Notifications;
+each one its own page, `/settings/audio`).
 
 From the API: read them with `GET /api/v1/settings`, change them with a JSON
 merge patch (`PATCH /api/v1/settings`; `null` resets a key). Every change is
@@ -19,6 +19,7 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `playback.fade_ms` | `0` | 0–2000. Fade out on pause, stop and skips; fade in on resume |
 | `library.roots` | `["/data/music"]` | Absolute paths, no trailing `/`, no `.`/`..`/`//`, none inside another, at most 32. Changing it starts a scan. A patch replaces the whole list |
 | `library.history_days` | `90` | 0–3650. Plays older than this are dropped from the history; `0` keeps them forever |
+| `notifications.kinds` | `{}` | Kinds of [notification](./notifications.md) turned on (`true`) or off (`false`): `library_scan` for the system's, `<plugin>.<kind>` for a plugin's (`bluetooth.device_connected`). A kind left out takes its default. Merged kind by kind; `null` puts one back to its default |
 | `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart |
 | `setup.completed` | `false` | While `false`, the app shows the setup wizard |
 

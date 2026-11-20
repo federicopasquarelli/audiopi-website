@@ -22,8 +22,9 @@ Open it from the Plugins page to see the values.
 | Wi-Fi, Ethernet | Signal (Wi-Fi), receiving and sending speed, data received and sent since it started |
 | Sound cards | Each card, and what it's playing: sample rate, format and channels |
 
-The values update every 2 seconds **while the page is open**, and AudioPi
-reads nothing while it isn't, so the plugin costs nothing in between. A
+The values update every 2 seconds **while the page is open**; while it
+isn't, the plugin only reads the few values its warnings need (below), every
+30 seconds. A
 value worth a look shows as a warning:
 
 - **Temperature** at 80 °C or more: the Pi slows itself down to cool off.
@@ -33,6 +34,19 @@ value worth a look shows as a warning:
 - **Memory** or **storage** with less than a tenth left.
 - **Wi-Fi signal** weaker than −75 dBm: streams may break up. Move the Pi
   or the router, or use a cable.
+
+### Warnings when the page is closed
+
+Every 30 seconds, page open or not, the plugin also reads the few values
+that say something's wrong, and tells you in the [bell](./notifications.md):
+
+| Switch | When |
+|---|---|
+| Power supply too weak | The Pi's firmware reports under-voltage |
+| Processor too hot | It reaches 80 °C; again only after it cooled below 70 °C |
+| Storage almost full | The system's or the data folder's storage has less than 5 % free; again only after it's back above 10 % (USB drives aren't watched) |
+
+Each is told at most once an hour, however often it comes and goes.
 
 The sound card line shows what the card really receives. With
 **Settings → Audio → Sound** following the source, a CD-quality file plays at

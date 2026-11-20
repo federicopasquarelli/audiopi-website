@@ -54,6 +54,11 @@ for a newer build daily and swaps it in at the next moment nothing plays. If a
 build expires anyway, it's replaced by a fresh download, never restarted in a
 loop.
 
+You're told in the [bell](./notifications.md) when the build in use expires
+within 14 days and no newer one is out yet, and again if it expires with
+none newer (switch **Spotify Soloist expiring**). **Spotify Soloist updated**,
+off by default, tells you each time a newer build is swapped in.
+
 ::: tip After a reboot
 A Spotify Connect session lasts only while Soloist runs, so after a restart
 AudioPi is in the device list again but not signed in until someone picks it

@@ -91,7 +91,7 @@ followed by fresh snapshots of those topics. Replace your state for them.
 |---|---|---|
 | `system` | `settings.changed` (the full `Settings`) | – (always delivered) |
 | `player` | `player.state` (`PlayerState`): once per change, after it took place, with MPD's position; nothing while nothing changes. A position within 1 s of the interpolated one isn't a change; a seek always is. `player.skipped` (`Skipped`): items their sources couldn't play | `player.state` |
-| `queue` | `queue.changed` (`QueueView`: the queue without its items; they're paged from `GET /queue/items`, reloaded when the `version` changes) | `queue.changed` |
+| `queue` | `queue.changed` (`QueueView`: the queue without its items; they're paged from `GET /queue/items`, reloaded when the `version` changes), `queue.ended` (`QueueEnded`: `total`; it played to its end by itself, not on stop) | `queue.changed` |
 | `library` | `library.scan` (`ScanStatus`, at most every 250 ms while scanning, and at the end), `library.changed` (`LibraryStats`, after a scan or tag edit changed tracks), `library.played` (`Played`), `library.history` (`HistoryPruned`), `library.playlist` (`PlaylistChanged`; `playlist` is `null` once deleted) | `library.scan` |
 | `cover` | `cover.palette` (`CoverPalette`: `art` and six `#rrggbb` `colors`, or `null`), when the playing track's cover URL changes, any source | the latest |
 | `lyrics` | `lyrics.changed` (`TrackLyrics`: `uri`, `status` (`off`, `found`, `not_found`, `failed`), `provider`, `synced` (`{time_ms, text}[]`), `plain`), once per track with its answer, again only if the answer changes, any source | the latest |
@@ -99,6 +99,7 @@ followed by fresh snapshots of those topics. Replace your state for them.
 | `audio` | `audio.state` (the whole `AudioState`) | `audio.state` |
 | `sources` | `sources.changed` (`SourceInfo[]`) | `sources.changed` |
 | `plugins` | `plugins.changed` (`PluginInfo[]`) | `plugins.changed` |
+| `notifications` | `notifications.state` (`NotificationsState`: `total` and `unread`, after every change on any client), `notification.added` (`Notification`, as it's posted), `notifications.kinds` (`NotificationKindList`: every kind that can be posted, each `enabled` or not; again when a plugin comes or goes or the setting changes). [Notifications](./rest/notifications.md) | `notifications.state`, `notifications.kinds` |
 | `plugin:<id>` | `plugin.live` (`PluginLive`: a plugin's live values, `sections` of labelled, typed `facts`), only for plugins with `live` in their manifest. The plugin measures only while some client is subscribed: subscribe while its page is open | the latest |
 
 Planned topics (`downloads`, `import`, `search:<id>`…) register when their

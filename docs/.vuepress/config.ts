@@ -73,6 +73,7 @@ export default defineUserConfig({
           text: 'Using AudioPi',
           children: [
             '/guide/web-app',
+            '/guide/notifications',
             '/guide/library',
             '/guide/playback',
             '/guide/playlists',
@@ -126,6 +127,7 @@ export default defineUserConfig({
             '/api/rest/playlists',
             '/api/rest/sources',
             '/api/rest/plugins',
+            '/api/rest/notifications',
             '/api/rest/network',
             '/api/rest/audio',
           ],
@@ -143,6 +145,7 @@ export default defineUserConfig({
             '/plugins/tutorial',
             '/plugins/receivers',
             '/plugins/settings-and-view',
+            '/plugins/notifications',
             '/plugins/programs-and-art',
             '/plugins/packaging',
             '/plugins/testing',

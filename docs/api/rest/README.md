@@ -13,6 +13,7 @@ parameters and responses).
 | [Playlists](./playlists.md) | User playlists of any source |
 | [Sources](./sources.md) | Every source, browsing, search, sign-in, source art |
 | [Plugins](./plugins.md) | Install, uninstall, settings, card actions |
+| [Notifications](./notifications.md) | The bell's list, reading and clearing, the kinds that can be posted |
 | [Network](./network.md) | Wi-Fi, Ethernet, the setup hotspot |
 | [Audio output](./audio.md) | Outputs, the boot configuration, sound cards |
 
