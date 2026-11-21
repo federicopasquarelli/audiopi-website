@@ -1,0 +1,9 @@
+node_modules/
+docs/.vuepress/.temp/
+docs/.vuepress/.cache/
+docs/.vuepress/dist/
+.docker-sync-stamp
+
+# Editors / OS
+.vscode/
+.DS_Store

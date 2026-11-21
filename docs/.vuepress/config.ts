@@ -8,8 +8,11 @@ import { openapiPlugin } from './openapi'
 
 const __dirname = getDirname(import.meta.url)
 const REPO = 'https://github.com/federicopasquarelli/audiopi'
-// The spec `cargo test` writes from the Rust handlers.
-const SPEC = path.resolve(__dirname, '../../../docs/api/openapi.json')
+const WEBSITE_REPO = 'https://github.com/federicopasquarelli/audiopi-website'
+// The spec `cargo test` writes from the Rust handlers, in the AudioPi
+// repository. dev.sh mounts it and sets AUDIOPI_SPEC; without it, the audiopi
+// checkout next to this one.
+const SPEC = process.env.AUDIOPI_SPEC ?? path.resolve(__dirname, '../../../audiopi/docs/api/openapi.json')
 
 export default defineUserConfig({
   lang: 'en-US',
@@ -26,9 +29,9 @@ export default defineUserConfig({
   theme: defaultTheme({
     logo: '/logo.svg',
     repo: REPO,
-    docsRepo: REPO,
+    docsRepo: WEBSITE_REPO,
     docsBranch: 'main',
-    docsDir: 'website/docs',
+    docsDir: 'docs',
     editLinkText: 'Edit this page on GitHub',
     colorMode: 'auto',
     themePlugins: {

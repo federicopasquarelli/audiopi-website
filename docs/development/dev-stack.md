@@ -44,8 +44,8 @@ network and PID namespaces. On the device both run in the host namespace.
 - Docker Desktop's file sharing can keep serving the old
   content of a file that was *replaced* (by `sed -i`, or editors that write a
   new file and rename it) instead of written in place, so a build silently
-  compiles old code. `scripts/cargo.sh`, `scripts/npm.sh` and
-  `scripts/docs.sh` run `scripts/docker-sync.py` first, which rewrites every
+  compiles old code. `scripts/cargo.sh` and `scripts/npm.sh` (and the
+  website's `dev.sh`) run `scripts/docker-sync.py` first, which rewrites every
   file changed since its last run in place. Anything else that starts a
   container must do the same.
 

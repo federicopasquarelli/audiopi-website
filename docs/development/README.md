@@ -5,8 +5,9 @@
 You need Linux or macOS with Docker (Docker Desktop works), and nothing
 else. Don't install Rust, Node or other toolchains on the host: every tool
 runs in a container: `scripts/cargo.sh` (Rust, image
-`audiopi-dev-rust`), `scripts/npm.sh` (Node, for the web app) or
-`scripts/docs.sh` (Node, for this website). Caches live in Docker volumes.
+`audiopi-dev-rust`) and `scripts/npm.sh` (Node, for the web app); this
+website has its own repository and `dev.sh` ([This website](./website.md)).
+Caches live in Docker volumes.
 
 ## The repository
 
@@ -21,9 +22,8 @@ audiopi/
 │  └─ apps/web           the Vue app
 ├─ os/                   device OS: packages, overlays, systemd units, dev-Pi setup
 ├─ docker/               dev toolchain and dev-stack images (Rust, MPD)
-├─ scripts/              cargo.sh, npm.sh, docs.sh (Docker wrappers), helpers
+├─ scripts/              cargo.sh, npm.sh (Docker wrappers), helpers
 ├─ docs/                 DESIGN.md, plugins.md, api/ (REST, WebSocket, OpenAPI)
-├─ website/              this documentation website (VuePress)
 └─ dev.sh                the development helper
 ```
 
@@ -52,7 +52,6 @@ the setup wizard. Swagger UI over the spec is at
 ./dev.sh check            # everything CI checks: fmt, clippy, tests, lint, typecheck, build
 ./dev.sh shots            # headless Chrome screenshots (phone + desktop) → data/dev/shots
 ./dev.sh shots setup      # screenshots of the wizard's steps
-./dev.sh docs             # this website at http://localhost:8080 (docs build | logs | stop)
 ```
 
 Running the tools directly:

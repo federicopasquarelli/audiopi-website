@@ -1,28 +1,27 @@
 # This website
 
-The documentation website is a VuePress 2 site in `website/`, with the
-default theme. Like every other tool, it runs in Docker:
+The documentation website is a VuePress 2 site with the default theme, in
+its own repository, `federicopasquarelli/audiopi-website`, next to the
+AudioPi checkout. Like every other tool, it runs in Docker, through that
+repository's `dev.sh`:
 
 ```sh
-./dev.sh docs                  # dev server in the background: http://localhost:8080
-./dev.sh docs logs | stop      # follow its log, stop it
-./dev.sh docs build            # static site in website/docs/.vuepress/dist
+./dev.sh                       # dev server in the background: http://localhost:8080
+./dev.sh logs | stop           # follow its log, stop it
+./dev.sh run                   # the dev server in the foreground (to see why it stopped)
+./dev.sh build                 # static site in docs/.vuepress/dist
+./dev.sh install               # once, and after package.json changes
 ```
 
-The first `./dev.sh docs` installs the site's packages. `AUDIOPI_DOCS_PORT`
-picks another port. Underneath it's `scripts/docs.sh`, which you can also run
-directly (in the foreground):
+The first `./dev.sh` installs the site's packages. `DOCS_PORT=<port>` picks
+another port.
 
-```sh
-scripts/docs.sh install        # once, and after package.json changes
-scripts/docs.sh run dev        # http://localhost:8080, rebuilds on save
-scripts/docs.sh run build      # static site in website/docs/.vuepress/dist
-```
+The API pages need AudioPi's spec: `dev.sh` mounts the audiopi checkout's
+`docs/api/` read-only into the container. It expects the checkout at
+`../audiopi`; `AUDIOPI_REPO=<path>` points it elsewhere.
 
-`DOCS_PORT=<port>` picks another port for `run dev`.
-
-It runs in its own small image, `audiopi-dev-docs` (`docker/dev/docs.Dockerfile`:
-the pinned Node image plus `git`), built by `scripts/docs.sh` the first time.
+It runs in its own small image, `audiopi-dev-docs` (`docker/docs.Dockerfile`:
+the pinned Node image plus `git`), built by `dev.sh` the first time.
 `git` is there for VuePress's git plugin, which shows each page's "Last
 updated" date and contributors from its history. Contributors' e-mail
 addresses are stripped, and the plugin's changelog (every commit with its
@@ -32,7 +31,10 @@ that isn't committed yet shows neither.
 ## Layout
 
 ```
-website/
+audiopi-website/
+├─ dev.sh                       the Docker wrapper
+├─ docker/docs.Dockerfile
+├─ scripts/docker-sync.py       refreshes files Docker Desktop serves stale
 ├─ package.json
 └─ docs/
    ├─ README.md                 the home page (one component: Landing.vue)
@@ -49,7 +51,7 @@ website/
 ## Generated pages
 
 `openapi.ts` is a small VuePress plugin: when the site is prepared, it reads
-`docs/api/openapi.json` (the spec `cargo test` writes from the Rust handlers)
+the AudioPi repository's `docs/api/openapi.json` (the spec `cargo test` writes from the Rust handlers)
 and writes a compact data file into VuePress's temp folder. The
 `ApiOperations`, `ApiSchemas` and `WsCommands` components render it, so the
 [reference](../api/reference.md), [schemas](../api/schemas.md),
@@ -64,4 +66,5 @@ from the code. Restart `run dev` after regenerating the spec.
 - Keep `<placeholders>` inside backticks: bare angle brackets are read as
   HTML tags.
 - When a page explains something the code does, the source of truth is the
-  code and `docs/` in the repository; update both in the same change.
+  code and `docs/` in the AudioPi repository; update the website when
+  they change.
