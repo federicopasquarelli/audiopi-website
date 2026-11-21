@@ -174,7 +174,7 @@ mod tests;
 |---|---|---|
 | `browse(None, …)` | The app opens the source (`/library/sources/myradio`) | The root page |
 | `browse(Some(uri), …)` | The user opens a node with `children: true` | That node's page, by `offset` + `limit` (50 by default) |
-| `search(query, …)` | The Search page, with the `search` capability | A page of nodes, like `browse` |
+| `search(query, kind, …)` | The Search page, with the `search` capability | A page of nodes, like `browse`; with a `kind` from the manifest's `search_kinds`, only nodes of that kind |
 | `expand(uris)` | `queue.replace` / `queue.add` with this source's URIs | The items, in play order (an album URI expands to its tracks) |
 | `resolve(uri)` | Right before the item plays, every time | `Playable::Url` (an absolute path or `http(s)` URL; expiring URLs are fine), `Playable::Hls` (fragmented-MP4 HLS) or `Playable::Ranged` (a file fetched by byte ranges), both through the [stream proxy](../concepts/stream-proxy.md) |
 | `started(uri)` | The item started playing | Nothing |

@@ -11,6 +11,7 @@ and is a source like any other. The list is pushed on the `plugins` topic
 | 409 | `installed` / `not_installed` | Already installed / not installed |
 | 409 | `disabled` | Turned off: no actions |
 | 409 | `busy` | It, or another plugin, is being installed or uninstalled: one at a time (the message names it) |
+| 422 | `disclaimer_not_accepted` | Install of a plugin with a disclaimer without `"accept_disclaimer": true` |
 | 422 | `invalid_params` | An unknown setting or a bad value |
 | 502 | `plugin_failed` | The plugin failed an action |
 
@@ -47,7 +48,11 @@ plugin in `installing` / `uninstalling`; the outcome follows as
 `plugins.changed`. Installing runs its `install.sh` as root (through
 `audiopi-plugin-install@<id>.service`), then starts it. Uninstalling stops
 it, runs `uninstall.sh`, and deletes its settings, secrets and data folder.
-WebSocket: `plugins.install`, `plugins.uninstall` with the `id`.
+A plugin with `disclaimer: true` (Soulseek) is installed only with the body
+`{"accept_disclaimer": true}`, sent once the user accepted its disclaimer
+(`disclaimer.title` / `disclaimer.body` in its `strings`); otherwise `422
+disclaimer_not_accepted`. WebSocket: `plugins.install` with the `id` (and
+`accept_disclaimer`), `plugins.uninstall` with the `id`.
 
 ## On and off
 

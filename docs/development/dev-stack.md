@@ -52,5 +52,7 @@ network and PID namespaces. On the device both run in the host namespace.
 ## Screenshots
 
 `./dev.sh shots` takes headless Chrome screenshots of the main pages at phone
-and desktop widths into `data/dev/shots/`. Headless Chrome has very few fonts,
+and desktop widths into `data/dev/shots/`, plus Now playing over its cover
+background in the light and dark themes (`now-playing-*`; the app opens it for
+a link with `?now-playing`). Headless Chrome has very few fonts,
 so word spacing looks off in them. The app itself is fine.

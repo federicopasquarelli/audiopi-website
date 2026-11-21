@@ -69,6 +69,8 @@ In the plugin's card:
 - I2C bus: 1 is the header's pins 3 and 5. Leave it unless you've wired the
   display to another bus.
 - Upside down: for a display mounted the other way up.
+- Negative: a lit background with dark letters. More of the screen is lit,
+  so it wears a little faster.
 - Brightness: low, medium or high.
 - Turn the screen off: after 1, 5 (the default), 15 or 60 minutes with
   nothing playing, or never. It comes back on with the music. OLED screens
