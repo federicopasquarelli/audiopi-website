@@ -36,6 +36,7 @@ its catalogue browses, only of that kind:
 |---|---|
 | SoundCloud | Artists, Albums, Playlists, Tracks. Pasting a `https://soundcloud.com/…` link finds what it points to, in its section |
 | Bandcamp | Artists (artists and labels), Albums, Tracks; up to 50 of each. Pasting a link to an album, track or artist page finds what it points to |
+| Jellyfin | Artists, Albums, Tracks |
 | Radio | Stations. Pasting a stream link finds it |
 
 A source without `search_kinds` is searched as a whole: its results (tracks,
