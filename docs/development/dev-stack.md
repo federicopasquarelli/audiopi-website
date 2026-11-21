@@ -11,6 +11,7 @@ second container next to it. Hardware is simulated:
 | SoundCloud (plugin) | A fake SoundCloud with a real 20 s AAC tone | `AUDIOPI_SOUNDCLOUD=real` for the real service |
 | Bandcamp (plugin) | A fake Bandcamp whose tracks are 20 s of silent MP3; fan `fan1` has a collection and a wishlist | `AUDIOPI_BANDCAMP=real` for the real service |
 | Jellyfin (plugin) | A fake server whose tracks are 20 s of silent MP3, signed in whatever the settings say | `AUDIOPI_JELLYFIN=real` for the server in the plugin's settings |
+| AudioPi Anywhere (plugin) | A fake tailscaled, signed out; a sign-in completes by itself after 3 s | `AUDIOPI_ANYWHERE=real` for tailscaled's socket |
 | Plugin install | Only logs: there's no root in the container | – |
 | Music | `~/Music` mounted read-only as `/music` | `AUDIOPI_MUSIC=<dir>`, or empty for none |
 | Audio switch | Without PipeWire it waits and switches nothing | – |
@@ -47,7 +48,10 @@ MPD runs in its own container. To hear it on your PC:
 ```
 
 It lasts until you log out. The fallback is an MP3 stream at
-<http://localhost:8600>.
+<http://localhost:8600>. *Play on → This browser* in the UI works in the
+dev stack too: MPD's `AudioPi browser` output (127.0.0.1:6601 inside the
+container) is relayed as `/api/v1/player/stream`, and the PC-speakers
+output is off meanwhile; the 8600 stream stays on.
 
 ## Why MPD shares audiopid's PID namespace
 

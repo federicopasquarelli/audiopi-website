@@ -70,6 +70,7 @@ plugins/<id>/
    | `AUDIOPI_PLUGIN_SOCKET` | The socket to connect to |
    | `AUDIOPI_PLUGIN_DATA` | `/data/plugins/<id>`: persistent, deleted on uninstall |
    | `AUDIOPI_PLUGIN_RUN` | `/run/audiopi/plugins/<id>`: tmpfs, cleared at boot |
+   | `AUDIOPI_PLUGIN_API` | `audiopid`'s web app and API on the loopback, e.g. `http://127.0.0.1:80` (`Host::api_url()` in the SDK) |
    | `PIPEWIRE_PROPS` | `{ audiopi.source = "<id>" }`, so its audio is recognised |
 
 4. Configure: the first call is always `configure` (settings, secrets,
