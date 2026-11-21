@@ -1,14 +1,15 @@
 # Logs
 
-Read what AudioPi and the services it runs on have written to the system's
-log, from the web app: handy when something doesn't play, a drive isn't
-found or a plugin won't sign in, and to send along with a problem report.
+This plugin shows, in the web app, what AudioPi and the services it runs on
+have written to the system's log. It helps when something doesn't play, a
+drive isn't found or a plugin won't sign in, and you can send the lines with
+a problem report.
 
 ## Setting it up
 
-Open **Plugins** and install **Logs**. Then **restart AudioPi** once
-(Settings → General → Restart): it can read the system's log from its next
-start. Until then the page says so.
+Open **Plugins** and install Logs. Then restart AudioPi once
+(**Settings → General → Restart**): it can read the system's log from its
+next start. Until then the page says so.
 
 Open it from the menu (**Logs**; on a phone, in the Library page's list).
 
@@ -36,8 +37,8 @@ appear as they're written.
 **Download** (top right) saves the lines you see as a text file, oldest
 first.
 
-The log starts again at every restart: AudioPi doesn't keep it on the SD
-card, so read it before restarting when you're chasing a problem.
+AudioPi doesn't keep the log on the SD card, so it starts again at every
+restart. When you're chasing a problem, read it before restarting.
 
 ## Removing it
 

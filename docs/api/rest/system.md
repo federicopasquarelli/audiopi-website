@@ -11,7 +11,7 @@
 ## Settings
 
 `GET /settings` returns the full `Settings`. `PATCH /settings` takes a
-**JSON merge patch** (RFC 7396): only the keys given change, `null` resets a
+JSON merge patch (RFC 7396): only the keys given change, `null` resets a
 key to its default, arrays are replaced whole.
 
 ```sh
@@ -21,7 +21,7 @@ curl -X PATCH http://audiopi.local/api/v1/settings \
 ```
 
 It returns the new settings and pushes `settings.changed` to every client.
-**All or nothing:** on any error nothing changes. WebSocket: `settings.patch`.
+On any error nothing changes. WebSocket: `settings.patch`.
 
 | Status | `code` | When |
 |---|---|---|
@@ -30,12 +30,12 @@ It returns the new settings and pushes `settings.changed` to every client.
 | 422 | `invalid_setting` | A value that breaks a rule |
 | 500 | `internal` | The file couldn't be saved |
 
-Every key, default and rule: [Settings reference](../../guide/settings.md).
+Every key, default and rule is in the [settings reference](../../guide/settings.md).
 
 ## Device folders
 
-`GET /fs/dirs?path=` → `DirListing`: the subfolders of a folder **on the
-device** (not only the library), for the folder picker. Folders only, hidden
+`GET /fs/dirs?path=` → `DirListing`: the subfolders of a folder on the
+device (not only the library), for the folder picker. Folders only, hidden
 ones skipped, natural order. `path` defaults to `/` and must be absolute
 without `.`/`..` (`400`); `404` if it doesn't exist, `403` if it can't be
 read.

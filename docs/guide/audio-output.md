@@ -17,7 +17,7 @@ the only sound card.
 
 ### Restarting
 
-A new output works **after a reboot**. While one is needed, a banner with
+A new output works after a reboot. While one is needed, a banner with
 **Restart now** shows above every page and the Settings tab has a warning
 badge. Choosing the output the system booted with again clears it.
 
@@ -39,8 +39,8 @@ The card then shows the output's status:
 
 | Setting | Default | |
 |---|---|---|
-| **Sample rate** (`audio.sample_rate`) | Follow the source (`0`) | `0` lets the output follow each track's own rate, bit-perfect when the DAC supports it. A fixed rate (44.1–192 kHz) holds the output there and resamples everything to it: for DACs that click or drop out when the rate changes |
-| **Mono** (`audio.mono`) | Off | Mixes both channels into one, played on every speaker: for a single speaker, or a room with the speakers far apart. Not bit-perfect while on |
+| Sample rate (`audio.sample_rate`) | Follow the source (`0`) | `0` lets the output follow each track's own rate, bit-perfect when the DAC supports it. A fixed rate (44.1–192 kHz) holds the output there and resamples everything to it, for DACs that click or drop out when the rate changes |
+| Mono (`audio.mono`) | Off | Mixes both channels into one, played on every speaker, for a single speaker or a room with the speakers far apart. Not bit-perfect while on |
 
 ## Bit-perfect playback
 

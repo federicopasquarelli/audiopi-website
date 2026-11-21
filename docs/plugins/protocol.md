@@ -1,7 +1,7 @@
 # Reference: the Source Plugin Protocol
 
-**Version 1.** JSON, one object per line, both ways, over the Unix socket in
-`AUDIOPI_PLUGIN_SOCKET`. The Rust types live in `ap_plugin_sdk::protocol`;
+This is version 1. Messages are JSON, one object per line, in both
+directions, over the Unix socket in `AUDIOPI_PLUGIN_SOCKET`. The Rust types live in `ap_plugin_sdk::protocol`;
 the payload types are `ap-source`'s. A plugin in another language can speak
 this directly, though the tooling (`dev.sh`, `deploy`) builds Cargo crates, so
 Rust is the supported path today.
@@ -74,4 +74,4 @@ Sent at any time, without an `id`:
 | `live` | Its page's live values (manifest `live`), while watched: published on the WebSocket topic `plugin:<id>` |
 | `available` | Items that couldn't play may play now: a waiting queue tries again |
 
-**Logging:** write to stderr, and `audiopid` puts it in its log.
+For logging, write to stderr; `audiopid` puts it in its log.

@@ -1,7 +1,7 @@
 # Playlists
 
 User playlists, kept in the library database. A playlist is an ordered list
-of item URIs of **any source**, each kept with what its source said about it
+of item URIs of any source, each kept with what its source said about it
 when added (title, artist, album, length, cover), so it still shows when its
 source is gone. Library tracks are linked by id and show their current tags;
 when a scan deletes one, it stays, marked `missing`.

@@ -22,14 +22,14 @@
 | `/media/<label>` | USB drives (`/media` is a tmpfs) | |
 | `/run/audiopi/` | Runtime: MPD's socket, plugin sockets and run folders | tmpfs |
 
-`/data` is owned by root; each folder by whoever writes it, so no service can
-swap a folder another trusts.
+`/data` is owned by root and each folder by whoever writes it, so no service
+can swap out a folder another service trusts.
 
 ## Configuration
 
-One file, `/data/config/audiopi.toml`, written atomically (temp file, fsync,
-rename) on every change and published as `settings.changed`. Never an ad-hoc
-config file elsewhere.
+All settings are in one file, `/data/config/audiopi.toml`, written
+atomically (temp file, fsync, rename) on every change and published as
+`settings.changed`. AudioPi keeps no other config files.
 
 ## What AudioPi installs
 
@@ -47,10 +47,10 @@ Plugins add their own packages when installed (shairport-sync, BlueZ).
 
 ## Updates
 
-- **AudioPi:** run `install.sh` again. It replaces `/opt/audiopi` and
+- To update AudioPi, run `install.sh` again. It replaces `/opt/audiopi` and
   AudioPi's files in `/etc`, then restarts `audiopid`. Updating from
   Settings is planned.
 - `/data` is untouched; settings and database migrations run when the new
   `audiopid` starts.
-- **The system:** Raspberry Pi OS's own packages, through apt.
+- The system's own packages are updated by Raspberry Pi OS, through apt.
 - Soloist updates are separate (the Spotify plugin's own updater).

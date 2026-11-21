@@ -3,7 +3,7 @@
 Sources that are programs of their own, one folder each in the plugins
 folder (`/opt/audiopi/plugins` on the device). An installed plugin runs
 and is a source like any other. The list is pushed on the `plugins` topic
-(`plugins.changed`). Writing one: [Plugins](../../plugins/README.md).
+(`plugins.changed`). To write one, see [Plugins](../../plugins/README.md).
 
 | Status | `code` | When |
 |---|---|---|

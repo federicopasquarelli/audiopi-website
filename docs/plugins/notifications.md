@@ -4,9 +4,9 @@ A plugin can tell the user something happened (a download finished, a
 device connected) in the app's bell, beside the system's own notifications,
 and as a pop-up in every app that's open. Each notification is of a
 **kind** the manifest declares, and every kind is a switch in
-**Settings → Notifications**, under the plugin's name: the user turns kinds
-off there, and AudioPi drops those for you. The plugin never checks a
-setting of its own; it posts everything and lets the core decide.
+**Settings → Notifications** under the plugin's name. The user turns kinds
+off there and AudioPi drops those notifications, so the plugin posts
+everything and never checks a setting of its own.
 
 ## Declare the kinds
 
@@ -34,12 +34,12 @@ note.search_finished.body = "{files} files"
 ```
 
 - `kind`: lowercase letters, digits and `_`, each once. A switch covers one
-  thing the user cares about, not one text: several notifications (keys)
-  can share a kind.
+  thing the user cares about, and several notifications (keys) can share a
+  kind.
 - `default`: on (`true`, the default) or off until the user turns it on.
   Leave off what most users won't want (a search finishing).
 - Each kind's switch is labelled by `notifications.<kind>.label`, with
-  `.help` under it, in **every** language the plugin has strings in (a test
+  `.help` under it, in every language the plugin has strings in (a test
   checks the shipped plugins).
 
 ## Post one
@@ -56,7 +56,7 @@ host.notify(
 );
 ```
 
-A notification holds no text: its **key** names the text,
+A notification holds no text. Its key names the text,
 `note.<key>.title` and `note.<key>.body` in the manifest's strings, and its
 values fill the text's `{placeholders}`, so each viewer reads it in their
 own language. Several keys can share a kind: Bluetooth posts
@@ -73,19 +73,19 @@ both of kind `device_connected`.
 
 What the core does with it:
 
-- **Refused**, with a warning in audiopid's log, without the permission,
+- It's refused, with a warning in audiopid's log, without the permission,
   when its kind isn't in the manifest, or when it breaks a rule above.
-- **Dropped** when the user turned its kind off.
-- Otherwise **kept** (the newest 200, every poster together) and sent to
-  every client.
+- It's dropped when the user turned its kind off.
+- Otherwise it's kept (the newest 200, from every poster together) and sent
+  to every client.
 
 When the plugin is uninstalled, its notifications and kinds go with it (the
 user's choices for its kinds stay, for a reinstall).
 
 ## Good practice
 
-- Post when something **ends** or **changes**, not progress, and not one
-  per file of a batch: one for the folder.
+- Post when something ends or changes. Don't post progress, or one per file
+  of a batch: post one for the folder.
 - Don't post what the user just did and can see (they pressed Disconnect).
 - Something that can repeat (a supply that keeps dipping) needs a pause
   between notifications of the same kind: system-info waits an hour.

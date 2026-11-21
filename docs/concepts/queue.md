@@ -1,9 +1,8 @@
 # The queue
 
-**`ap-player` owns the queue, not MPD.** MPD is the audio engine only: it's
-given a window of the queue, the current item and the next one, which is all
-it needs for gapless playback (MPD in consume mode, files added by absolute
-path).
+`ap-player` owns the queue. MPD is only the audio engine: it gets a window
+of the queue, the current item and the next one, which is all it needs for
+gapless playback (MPD in consume mode, files added by absolute path).
 
 | Why | |
 |---|---|
@@ -15,7 +14,7 @@ path).
 
 ## Items
 
-The queue stores **URIs** and what to show for each (title, artist, album,
+The queue stores URIs and what to show for each (title, artist, album,
 track number, duration, cover, format), as their source expanded them. Each
 item also has its own `id`, so the same track can be queued twice.
 
@@ -24,12 +23,12 @@ was even if a source is missing; those items are skipped when they come up.
 
 ## Expand, then resolve
 
-- **Expand** happens when items are added: the client sends the node
+- Expand happens when items are added: the client sends the node
   (`local:album/3`), never thousands of URIs, and the source returns its
   items in play order.
-- **Resolve** happens right before an item plays, every time: the source
+- Resolve happens right before an item plays, every time: the source
   returns what MPD should open (a file path, a URL, or an HLS playlist for the
-  stream proxy). URLs that expire are fine.
+  stream proxy). Because this happens every time, URLs that expire are fine.
 
 An item its source can't resolve is marked `unplayable` and skipped, with
 one `player.skipped` event per run of skipped items. It's tried again when
@@ -40,7 +39,7 @@ its turn comes back.
 Turning shuffle on doesn't reorder the stored queue. The player keeps a
 separate **play order**: a random permutation of the remaining items, with
 the current item first. `GET /queue/items` returns items in play order, so
-what you see is what plays.
+the list shows what will actually play.
 
 - Turning shuffle off goes back to the stored order, continuing from the
   current item.
@@ -60,15 +59,15 @@ restores it, once, until the next replace.
 | `/data/state/queue.json` | The items and their order | Only when the queue changes |
 | `/data/state/playback.json` | Position, volume, modes, whether it was playing, the receiver that held the output | On other changes, and every 30 s while playing |
 
-After a restart the player comes back **paused** at the saved position, or
-**playing** with `playback.resume` on. Whether it should be playing is the
+After a restart the player comes back paused at the saved position, or
+playing with `playback.resume` on. Whether it should be playing is the
 player's own state (start, pause, stop, the queue ending), never MPD's
 reports: MPD says it stopped as it shuts down.
 
 An item that can't play *yet* (its USB drive still being mounted at boot,
 the network not up) isn't skipped: the player waits, for up to 2 minutes,
 for its source to say it's available (`SourceEvent::Available`), unless a
-command, a receiver or MPD going away ends the wait first. No polling: the
+command, a receiver or MPD going away ends the wait first. Nothing polls: the
 local source says so when a library folder's drive is mounted, a plugin when
 it becomes ready, and `audiopid` for every source when the device comes
 online.
@@ -78,8 +77,8 @@ online.
 Every change publishes the `QueueView` as `queue.changed`: the queue's
 version, size, current item and totals, never its items, which clients load
 a page at a time from `GET /queue/items` (and again when the version
-changes). The player state comes as `player.state`: **one per change,
-after it took place**
+changes). The player state comes as `player.state`: one per change,
+after it took place
 (the player reads MPD's status first), and none while nothing changes.
 There are no periodic events or position ticks: `position_ms` comes with
 `position_ts`, and clients interpolate.

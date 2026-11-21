@@ -1,6 +1,6 @@
 # Audio output
 
-Where the sound goes: the built-in audio, a USB DAC, or an I²S HAT. The
+The sound goes to the built-in audio, a USB DAC, or an I²S HAT. The
 choice is the `audio.output` setting (`PATCH /settings`). Changing it writes
 the boot configuration; the new output works after a reboot. State is pushed
 on the `audio` topic.

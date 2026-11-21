@@ -2,32 +2,32 @@
 
 ## Goals
 
-- **One command, ready to play.** Install on Raspberry Pi OS, join Wi-Fi
-  from a phone, play.
-- **Light.** Runs fully on a Raspberry Pi Zero 2 W (512 MB).
-- **Fast.** The app responds instantly on a phone; a 50,000-track library is
-  indexed in minutes the first time and in seconds afterwards.
-- **One API for everything.** The web app, a kiosk screen, plugins, home
-  automation and scripts all use the same public API.
-- **Library management built in.** Tag editing, MusicBrainz matching,
-  renaming, and an import pipeline for new music.
-- **Downloads built in.** Soulseek (through slsk-web's crates) and Bandcamp
+- Install on Raspberry Pi OS with one command, join Wi-Fi from a phone, and
+  play.
+- Run fully on a Raspberry Pi Zero 2 W (512 MB).
+- Respond at once on a phone, and index a 50,000-track library in minutes
+  the first time and in seconds afterwards.
+- One public API for the web app, a kiosk screen, plugins, home automation
+  and scripts.
+- Library management built in: tag editing, MusicBrainz matching, renaming,
+  and an import pipeline for new music.
+- Downloads built in: Soulseek (through slsk-web's crates) and Bandcamp
   purchases, feeding the import pipeline.
-- **Bluetooth both ways.** Phone → AudioPi and AudioPi → headphones.
-- **Safe updates.** Atomic A/B updates with automatic rollback; a power cut
-  never bricks the device.
-- **Customizable.** Themes, layouts, plugins, DSP.
+- Bluetooth in both directions: phone to AudioPi, and AudioPi to
+  headphones.
+- Atomic A/B updates with automatic rollback, so a power cut never bricks
+  the device.
+- Themes, layouts, plugins and DSP to customize it.
 
 ## Non-goals
 
-- **No compatibility layers** for other players: its own API and
+- Compatibility layers for other players. AudioPi has its own API and
   conventions.
-- **No Docker on the device.**
-- **No desktop environment.** The optional kiosk UI is one full-screen web
-  view.
-- **No librespot.**
-- **No audio fingerprinting.**
-- **No 32-bit userland.** arm64 only.
+- Docker on the device.
+- A desktop environment. The optional kiosk UI is one full-screen web view.
+- librespot.
+- Audio fingerprinting.
+- A 32-bit userland. AudioPi is arm64 only.
 
 ## Budgets
 

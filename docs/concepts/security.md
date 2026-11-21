@@ -2,9 +2,9 @@
 
 ## Privileges
 
-- `audiopid` runs as the unprivileged **`audiopi`** user. Privileged actions
+- `audiopid` runs as the unprivileged `audiopi` user. Privileged actions
   (network, reboot, the boot configuration, plugin installs) go through
-  D-Bus with **polkit rules limited to that user**, never `sudo`.
+  D-Bus with polkit rules limited to that user, never `sudo`.
 - The boot configuration is written by a root path unit that lets through
   only `dtparam=audio=on|off` and `dtoverlay=` lines naming an overlay that
   exists.
@@ -17,12 +17,12 @@
 
 ## The API
 
-- **Open on the LAN** by default, like comparable players.
-- **WebSocket `Origin` check:** a handshake whose `Origin` doesn't name the
+- The API is open on the LAN by default, like comparable players.
+- The WebSocket checks `Origin`: a handshake whose `Origin` doesn't name the
   same host gets `403 cross_origin`. Clients that send no `Origin` (apctl,
   scripts) are allowed.
-- **No CORS** by default.
-- **Path safety:** file paths from the API are normalized and must resolve
+- There's no CORS by default.
+- File paths from the API are normalized and must resolve
   inside a library root.
 - Planned: an optional password for the web app (session cookie), and API
   tokens with scopes (`player`, `library:read`, `system`…). Plugins will get
@@ -30,8 +30,9 @@
 
 ## Secrets
 
-- `/data/config/secrets.toml`, mode 0600, one section per plugin. Never
-  returned by any route or event; a plugin's `Config` never prints them.
+- Secrets are in `/data/config/secrets.toml`, mode 0600, one section per
+  plugin. No route or event returns them, and a plugin's `Config` never
+  prints them.
 - Wi-Fi passwords in a preseed (planned) will be moved off the FAT boot
   partition when AudioPi first starts.
 - Soloist's API key is passed on its command line (there's no other way), so
@@ -44,5 +45,5 @@ shairport-sync, Samba) run as separate processes.
 
 ## Remote access
 
-SSH and the login are Raspberry Pi OS's: set in Raspberry Pi Imager when
-the card is flashed. AudioPi doesn't change them.
+SSH and the login are Raspberry Pi OS's, set in Raspberry Pi Imager when the
+card is flashed. AudioPi doesn't change them.

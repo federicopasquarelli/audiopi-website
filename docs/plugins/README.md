@@ -2,16 +2,16 @@
 
 A **plugin** is a music source that runs as its own program. `audiopid`
 starts it, talks to it over a Unix socket, and treats it like any built-in
-source: the player, the API and the web app can't tell them apart. Spotify,
+source, so the player, the API and the web app can't tell them apart. Spotify,
 AirPlay, Bluetooth, SoundCloud and Bandcamp are all plugins.
 
 ## Before you start
 
-- **No source-specific code goes in the core or the web app.** A plugin uses
+- No source-specific code goes in the core or the web app. A plugin uses
   the contract as it is. If it needs something the contract lacks (a
   capability, a node kind, a `Playable` variant), extend the contract in
   `ap-source` so every source can use it.
-- **Pick the kind:**
+- Pick the kind:
 
   | Kind | Who picks the music | Audio path |
   |---|---|---|
@@ -20,14 +20,14 @@ AirPlay, Bluetooth, SoundCloud and Bandcamp are all plugins.
   | `live` | A signal on a physical input | Not supported by plugins yet |
   | `service` | Nobody: no music of its own | None: it adds to what any source plays (`lyrics`), or follows it (`now_playing`: a display) |
 
-- **Keep it light.** Every installed plugin costs a process (≈ 2–4 MB), and
+- Keep it light. Every installed plugin costs a process (≈ 2–4 MB), and
   AudioPi runs on a 512 MB Zero 2 W. Use
   `#[tokio::main(flavor = "current_thread")]` and only the dependencies you
   need.
-- **Licensing.** MIT OR Apache-2.0 like the rest of the workspace. GPL
+- License it MIT OR Apache-2.0, like the rest of the workspace. GPL
   programs may only run as separate processes.
-- **Unofficial integrations** (undocumented APIs, scraping) are always
-  plugins, never built-in sources.
+- Unofficial integrations (undocumented APIs, scraping) are always plugins,
+  never built-in sources.
 
 ## Anatomy
 
@@ -56,13 +56,13 @@ plugins/<id>/
 
 ## Lifecycle
 
-1. **Catalogue.** `audiopid` reads every `plugins/*/plugin.toml` at start. A
+1. Catalogue: `audiopid` reads every `plugins/*/plugin.toml` at start. A
    manifest that doesn't validate is logged and skipped. The Plugins page
    lists every valid one.
-2. **Install.** The user presses Install. `audiopid` starts
+2. Install: the user presses Install. `audiopid` starts
    `audiopi-plugin-install@<id>.service` over D-Bus, which runs `install.sh`
    as root. The state is saved in `/data/config/plugins.toml`.
-3. **Start.** `audiopid` listens on `/run/audiopi/plugins/<id>/plugin.sock`
+3. Start: `audiopid` listens on `/run/audiopi/plugins/<id>/plugin.sock`
    and starts the program with:
 
    | Variable | Value |
@@ -72,14 +72,14 @@ plugins/<id>/
    | `AUDIOPI_PLUGIN_RUN` | `/run/audiopi/plugins/<id>`: tmpfs, cleared at boot |
    | `PIPEWIRE_PROPS` | `{ audiopi.source = "<id>" }`, so its audio is recognised |
 
-4. **Configure.** The first call is always `configure` (settings, secrets,
+4. Configure: the first call is always `configure` (settings, secrets,
    device name), sent again on every change. The plugin reports its status.
-5. **Serve.** Calls arrive (`browse`, `expand`, `resolve`, `control`,
+5. Serve: calls arrive (`browse`, `expand`, `resolve`, `control`,
    `action`…), and the plugin sends events whenever it likes.
-6. **Supervision.** If the program exits, `audiopid` restarts it with
+6. Supervision: if the program exits, `audiopid` restarts it with
    backoff. It runs as its own process group: when it stops, everything it
    started is killed too.
-7. **Uninstall.** The program is stopped and `uninstall.sh` runs as root.
+7. Uninstall: the program is stopped and `uninstall.sh` runs as root.
    Its settings, secrets and `/data/plugins/<id>` are deleted, and its
    components leave the app's slots (also while it's turned off).
 
@@ -95,10 +95,11 @@ plugins/<id>/
 | `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
 | `plugins/system-info` | service | `live`: values measured only while its page is open (`watch`), read from /proc and /sys on the blocking pool, no settings; tested against a Pi 5's files in a folder |
 | `plugins/logs` | service | `pages`: a page of its own with requests and events, `watch` to follow only while it's open, a program it runs (journalctl) for each page, a group from `install.sh`, a fake for the dev stack |
+| `plugins/eq` | service | `pages`: a page with sliders, requests answering its state and a `changed` event for every open page; a helper process (`pipewire -c`) started without the stream tag, a PipeWire connection of its own on a thread, its state in a file in its data folder |
 | `plugins/network-shares` | service | `apply`: an `apply.sh` doing the work as root with its settings (Samba), a `folders` setting, a hook for USB drives, a program that only shows a notice |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
 
 ## Next
 
-Build one: [the tutorial](./tutorial.md).
+To build one, follow [the tutorial](./tutorial.md).

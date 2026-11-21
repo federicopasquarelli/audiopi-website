@@ -1,7 +1,7 @@
 # Project
 
-AudioPi is an open-source project, **in development**. These pages cover
-where it's going and why it's built the way it is.
+AudioPi is an open-source project in development. These pages cover where
+it's going and why it's built the way it is.
 
 | | |
 |---|---|

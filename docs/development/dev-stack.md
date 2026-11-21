@@ -41,7 +41,7 @@ network and PID namespaces. On the device both run in the host namespace.
   (apctl, Chrome) join its network with `--network container:audiopi-dev`.
 - Only `$HOME` is shared with Docker: keep bind mounts inside the project
   (for example `data/`), not `/tmp`.
-- **Stale files:** Docker Desktop's file sharing can keep serving the old
+- Docker Desktop's file sharing can keep serving the old
   content of a file that was *replaced* (by `sed -i`, or editors that write a
   new file and rename it) instead of written in place, so a build silently
   compiles old code. `scripts/cargo.sh`, `scripts/npm.sh` and
@@ -53,4 +53,4 @@ network and PID namespaces. On the device both run in the host namespace.
 
 `./dev.sh shots` takes headless Chrome screenshots of the main pages at phone
 and desktop widths into `data/dev/shots/`. Headless Chrome has very few fonts,
-so word spacing looks off in them: that's the image, not the app.
+so word spacing looks off in them. The app itself is fine.

@@ -5,12 +5,12 @@ needed.
 
 ## 1. Network
 
-- **With a cable** plugged in, AudioPi uses it.
-- **Otherwise**, if no saved Wi-Fi network comes up within 30 seconds,
-  AudioPi opens an open hotspot called **`AudioPi-Setup-XXXX`** (the last four
-  hex digits of its Wi-Fi MAC address) at `10.42.0.1`.
+If a cable is plugged in, AudioPi uses it. Otherwise, if no saved Wi-Fi
+network comes up within 30 seconds, AudioPi opens an open hotspot called
+`AudioPi-Setup-XXXX` (the last four hex digits of its Wi-Fi MAC address)
+at `10.42.0.1`.
 
-Join that hotspot from your phone. It's a **captive portal**: the phone shows
+Join that hotspot from your phone. It's a captive portal: the phone shows
 AudioPi's setup page as the "sign in to network" page, or you can open any
 web address and land there.
 
@@ -34,17 +34,17 @@ web address and land there.
 
 ## 2. The wizard
 
-The wizard shows instead of the app until it's finished. Each step has its
+Until the wizard is finished, it shows in place of the app. Each step has its
 own URL (`/setup#wifi`), so the browser's back button works.
 
 | Step | What you choose |
 |---|---|
-| **Language** | English, Danish, French, German, Italian, Portuguese (Brazilian), Spanish and Swedish. It's per browser, like the theme |
-| **Wi-Fi** | A network from the list and its password. Shown only when the device had no connection (it's on its hotspot). The device then joins it, and the phone follows to `http://audiopi.local`; on a wrong password the hotspot comes back with the reason |
-| **Name** | The device's name, also used for Spotify, AirPlay and Bluetooth |
-| **Audio output** | Built-in, USB DAC or a DAC HAT from the list. A HAT needs a reboot, which the wizard offers |
-| **Music** | Folders on the device to use as the library (a USB drive's folder, for example), or skip |
-| **Done** | The library scan starts in the background and the home screen appears at once |
+| Language | English, Danish, French, German, Italian, Portuguese (Brazilian), Spanish and Swedish. It's per browser, like the theme |
+| Wi-Fi | A network from the list and its password. Shown only when the device had no connection (it's on its hotspot). The device then joins it, and the phone follows to `http://audiopi.local`; on a wrong password the hotspot comes back with the reason |
+| Name | The device's name, also used for Spotify, AirPlay and Bluetooth |
+| Audio output | Built-in, USB DAC or a DAC HAT from the list. A HAT needs a reboot, which the wizard offers |
+| Music | Folders on the device to use as the library (a USB drive's folder, for example), or skip |
+| Done | The library scan starts in the background and the home screen appears at once |
 
 Planned steps: services (Spotify API key, Soulseek…), an optional UI
 password, HAT detection by EEPROM and a test tone.

@@ -1,6 +1,6 @@
 # Your library
 
-AudioPi indexes the music in its **library folders** into a SQLite database
+AudioPi indexes the music in its library folders into a SQLite database
 on the device (`/data/db/library.db`) and browses that, not the disk.
 
 ## Choosing the folders
@@ -14,16 +14,15 @@ The setting is `library.roots` (absolute paths, none inside another, at most
 
 ## Scanning
 
-- **Incremental by default.** A file whose size and modification time
-  haven't changed isn't read again, so a rescan of an unchanged library takes
-  seconds.
-- **Parallel.** Folders are walked and tags read on every core, with limits
-  chosen from the board's cores and RAM.
-- **Only tags are read**, never the audio itself.
-- **Unplugged drives are kept.** A folder that isn't there (a drive that's
-  unplugged) is reported as offline, and its tracks stay in the library.
-  Tracks under a folder removed from the settings are deleted.
-- **Progress** shows on the Music library card while a scan runs.
+Scans are incremental: a file whose size and modification time haven't
+changed isn't read again, so rescanning an unchanged library takes seconds.
+Folders are walked and tags read on every core, with limits chosen from the
+board's cores and RAM. The scanner reads only tags, never the audio.
+
+A folder that isn't there (an unplugged drive) is reported as offline, and
+its tracks stay in the library. Tracks under a folder removed from the
+settings are deleted. While a scan runs, its progress shows on the Music
+library card.
 
 Start a scan from the card, or with `POST /api/v1/library/scan`
 (`{"full": true}` re-reads every file).
@@ -32,12 +31,12 @@ Start a scan from the card, or with `POST /api/v1/library/scan`
 
 | Section | What's there |
 |---|---|
-| **Albums** | A cover grid, sorted by artist, title, year, recently added or recently played, loading as you scroll |
-| **Artists** | Album artists A–Z. An artist's page shows their albums, then every album in full |
-| **Folders** | The folders as they are on disk, in natural order (`CD2` before `CD10`), with breadcrumbs |
-| **Genres** | Genre → its albums |
-| **Playlists** | Your [playlists](./playlists.md) |
-| **Sources** | Every source's own catalogue, through the generic browser |
+| Albums | A cover grid, sorted by artist, title, year, recently added or recently played, loading as you scroll |
+| Artists | Album artists A–Z. An artist's page shows their albums, then every album in full |
+| Folders | The folders as they are on disk, in natural order (`CD2` before `CD10`), with breadcrumbs |
+| Genres | Genre → its albums |
+| Playlists | Your [playlists](./playlists.md) |
+| Sources | Every source's own catalogue, through the generic browser |
 
 Names sort by their letters without accents or case: `Øjne` sorts with O,
 `Édith` with E.
@@ -64,8 +63,8 @@ setting is on the Library card.
 AudioPi looks for a `cover`, `folder`, `front` or `album` image (jpg, png,
 webp) in the album's folder, then any image there, then the picture embedded
 in the first track. It makes square JPEG thumbnails, 300 and 800 px, cached
-in `/data/cache/art/`. **The images in your music folders are never
-modified.**
+in `/data/cache/art/`. The images in your music folders are never
+modified.
 
 **Settings → Library → Refresh covers** empties the thumbnail cache, for when
 you've replaced covers; they're made again in the background.

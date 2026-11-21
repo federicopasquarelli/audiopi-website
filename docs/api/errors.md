@@ -6,7 +6,7 @@ Every error is:
 { "error": { "code": "not_found", "message": "Album not found" } }
 ```
 
-with a matching HTTP status. **`code` is stable** and meant for programs;
+with a matching HTTP status. `code` is stable and meant for programs;
 `message` is for people and may change. Over the WebSocket the same `code`
 and `message` come in an `error` reply.
 

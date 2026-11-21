@@ -1,8 +1,8 @@
 # Notifications
 
-What the system and plugins posted for the user: one list on the device,
-the newest 200, shared by every client (read on one, read on all). Live on
-the `notifications` WebSocket topic: `notifications.state` (how many, how
+Notifications are what the system and plugins posted for the user: one list
+on the device, the newest 200, shared by every client (read on one, read on
+all). They're live on the `notifications` WebSocket topic: `notifications.state` (how many, how
 many unread), `notification.added` (each new one) and `notifications.kinds`
 (the kinds that can be posted, each on or off).
 

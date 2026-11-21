@@ -1,6 +1,6 @@
 # Queue
 
-`GET /queue` → `QueueView`: the queue **without its items**. `version`
+`GET /queue` → `QueueView`: the queue without its items. `version`
 (increases with every change), `total` (items), `current` (play-order
 position of the current item; the ones before it have played) and
 `current_item`, `shuffle`, `repeat`, `duration_ms` (every item),
@@ -9,7 +9,7 @@ position of the current item; the ones before it have played) and
 returns it, and `queue.changed` pushes it.
 
 `GET /queue/items?offset=0&limit=50` → `QueuePage`: `{items, total, offset,
-version}`, the items in **play order** (with shuffle on, the shuffled order).
+version}`, the items in play order (with shuffle on, the shuffled order).
 `offset` is a play-order position, `limit` 1–500 (default 50). Keep the pages
 you loaded while `queue.changed` brings their `version`; load them again when
 it brings another. Each `QueueItem` has its own `id` (the same track can be

@@ -25,12 +25,12 @@ self.host.playback(true, SourcePlayback {
 ## Active and playing
 
 - `active: true` (the first argument) means "this device is the one the app
-  plays on". When it's active **and starts playing**, the player hands the
+  plays on". When it's active and starts playing, the player hands the
   output over: MPD pauses, `PlayerState.external` shows the receiver's
   playback, and the app's controls are forwarded. Send `active: false` when
   the session ends.
 - Don't send position ticks: report `position_ms` with its `position_ts`.
-- `actions` says what's allowed **right now**; the app greys out the rest.
+- `actions` says what's allowed at the moment; the app greys out the rest.
 
 ## Controls
 
@@ -56,9 +56,9 @@ the output again. See [Hand-over](../concepts/arbitration.md).
 
 ## Volume is shared
 
-- **With `volume`:** the receiver gets AudioPi's level when it takes over,
+- With `volume`, the receiver gets AudioPi's level when it takes over,
   and its app's changes (reported in `volume`) become AudioPi's.
-- **Without `volume`:** the sender's level still becomes AudioPi's, but
+- Without `volume`, the sender's level still becomes AudioPi's, but
   AudioPi never pushes a level to it (AirPlay works this way).
 
 ## Whose audio is it?
@@ -82,5 +82,5 @@ device again, without the phone) declares `resume`. If it was playing when
 AudioPi restarted and `playback.resume` is on, it gets `{"type": "resume"}`
 once it's `Ready`: become active and play where it was; if it can't yet
 (still signing in), hold the request until it can. None of the bundled
-receivers can: receivers whose audio the phone sends (AirPlay, Bluetooth)
+receivers can. Receivers whose audio the phone sends (AirPlay, Bluetooth)
 don't declare it.

@@ -35,7 +35,7 @@ root.
 }
 ```
 
-A source that pages with cursors and can't count gives a **lower bound** as
+A source that pages with cursors and can't count gives a lower bound as
 `total`: one more than it has given so far while there are more, so a client
 asks for the next page until `total` stops growing.
 
@@ -56,7 +56,7 @@ a source that can't search (or not now). Reads only, so REST only.
 
 `POST /sources/{id}/login` with `{"api_key": "…"}`, `POST /sources/{id}/logout`,
 for a source whose `auth` is `api_key`. The key is saved in
-`/data/config/secrets.toml` and **never returned** by any route or event.
+`/data/config/secrets.toml` and never returned by any route or event.
 `400` for a source that doesn't sign in with a key, `422 invalid_secret` for
 an empty or multi-line key. WebSocket: `sources.login` / `sources.logout`
 with `id` in `params`.

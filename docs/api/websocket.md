@@ -1,7 +1,7 @@
 # WebSocket
 
-The WebSocket carries **events and snapshots**, and accepts **the same
-commands as REST**: same names, parameters, results and error codes, because
+The WebSocket carries events and snapshots, and accepts the same commands
+as REST, with the same names, parameters, results and error codes, because
 both run the same code. Reads stay on REST.
 
 ## Connecting
@@ -10,11 +10,11 @@ both run the same code. Reads stay on REST.
 GET /api/v1/ws   (Upgrade: websocket)
 ```
 
-- **Origin check:** a handshake whose `Origin` doesn't name the same host as
+- Origin check: a handshake whose `Origin` doesn't name the same host as
   `Host` gets HTTP 403 (`cross_origin`). Clients that send no `Origin`
   (apctl, scripts) are allowed.
-- **Auth:** none yet (open on the LAN).
-- **Framing:** one JSON object per text frame, UTF-8.
+- Auth: none yet (open on the LAN).
+- Framing: one JSON object per text frame, UTF-8.
 
 ## The envelope
 
@@ -26,7 +26,7 @@ Every message from the server:
 
 | Field | Meaning |
 |---|---|
-| `seq` | Per-connection counter, starting at 1 with `hello`, +1 per message, **no gaps**. A gap means the client missed something |
+| `seq` | Per-connection counter, starting at 1 with `hello`, +1 per message, no gaps. A gap means the client missed something |
 | `ts` | When the event was produced (Unix epoch ms) |
 | `type` | `<topic>.<event>`, or `hello` / `ack` / `error` / `resync` |
 | `data` | The payload; its shape depends on `type` |
@@ -60,14 +60,14 @@ The first message:
 | `code` | Meaning |
 |---|---|
 | `bad_request` | Not JSON, unknown `op`, missing fields, or an unknown command. `id` is `null` if the message couldn't be parsed at all |
-| `unknown_topic` | A topic in `subscribe` doesn't exist. **None** of that request's topics are subscribed |
+| `unknown_topic` | A topic in `subscribe` doesn't exist. None of that request's topics are subscribed |
 | any REST code | A command's own errors, as its REST route reports them |
 
 ## Subscriptions and snapshots
 
 - Until it subscribes, a connection receives only `hello` and `system`
   events (`settings.changed`).
-- On `subscribe`, the server sends the `ack`, then a **snapshot** of each newly
+- On `subscribe`, the server sends the `ack`, then a snapshot of each newly
   subscribed topic (the events that describe its current state), then live
   events.
 - Subscribing to a topic already subscribed sends only the `ack`.

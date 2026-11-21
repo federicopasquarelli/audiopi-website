@@ -1,11 +1,11 @@
 # Settings reference
 
 All settings live in one file on the device, `/data/config/audiopi.toml`.
-They're typed and validated in `audiopid`, and each one has its own control in
-**Settings** (sections: General, Network, Audio, Library, Notifications;
-each one its own page, `/settings/audio`).
+`audiopid` types and validates them, and each one has its own control in
+**Settings**, which has a page per section (General, Network, Audio,
+Library, Notifications; for example `/settings/audio`).
 
-From the API: read them with `GET /api/v1/settings`, change them with a JSON
+Through the API, read them with `GET /api/v1/settings` and change them with a JSON
 merge patch (`PATCH /api/v1/settings`; `null` resets a key). Every change is
 pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md).
 
@@ -29,21 +29,23 @@ curl -X PATCH http://audiopi.local/api/v1/settings \
   -d '{"device": {"name": "Kitchen"}, "playback": {"fade_ms": 400}}'
 ```
 
-A typo in a key is an error (`unknown_setting`), not silently ignored; a value
-that breaks a rule is `invalid_setting`. On any error nothing changes.
+A misspelled key is an error (`unknown_setting`), and a value that breaks a
+rule is `invalid_setting`. On any error nothing changes.
 
 ## Plugin settings
 
-The Plugins page lists every plugin: **Install** for the ones not
-installed, and for each installed one a switch to turn it off (its program
+The Plugins page lists every plugin, with **Install** for the ones not
+installed. An installed plugin has a switch to turn it off (its program
 stops and it's gone from AudioPi until you turn it on again; its settings
-stay) and its own page, with its status, its settings (generated from its
+stay) and its own page with its status, its settings (generated from its
 manifest) and **Uninstall**. Settings are stored in
-`/data/config/plugins.toml`. Secret ones (an API key) go in `/data/config/secrets.toml`, readable only by the service, and are
-never returned by the API. Change them with
+`/data/config/plugins.toml`. Secret ones, such as an API key, go in
+`/data/config/secrets.toml`, which only the service can read, and the API
+never returns them. Change them with
 `PATCH /api/v1/plugins/{id}/settings`.
 
-## Per browser, not per device
+## Per-browser choices
 
-The theme (light, dark, system) and the language (English, Italian) are
-remembered by each browser.
+The theme (light, dark, system) and the language (English, Danish, French,
+German, Italian, Portuguese (Brazilian), Spanish and Swedish) are remembered
+by each browser.

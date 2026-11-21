@@ -32,25 +32,25 @@ onMounted(() => {
 onBeforeUnmount(() => clearInterval(timer))
 
 const sources = [
-  { icon: 'library', name: 'Your library', text: 'A parallel, incremental scanner and a SQLite index, built to read 50,000 tracks in minutes the first time and in seconds after. Albums, artists, genres, folders, search.' },
-  { icon: 'spotify', name: 'Spotify Connect', text: 'Spotify Soloist, Spotify’s own headless client. Pick AudioPi in the Spotify app; one volume, controls both ways.' },
+  { icon: 'library', name: 'Your library', text: 'A parallel, incremental scanner and a SQLite index, meant to read 50,000 tracks in minutes the first time and in seconds after that. Albums, artists, genres, folders and search.' },
+  { icon: 'spotify', name: 'Spotify Connect', text: 'Through Spotify Soloist, Spotify’s own headless client. Pick AudioPi in the Spotify app; the volume is shared and the controls work from both sides.' },
   { icon: 'airplay', name: 'AirPlay', text: 'AudioPi shows up in the AirPlay menu of iPhones, iPads and Macs, with the track, the cover and the sender’s volume.' },
-  { icon: 'bluetooth', name: 'Bluetooth, both ways', text: 'A speaker for your phone, with AVRCP controls and absolute volume. Or the other way: play to Bluetooth headphones.' },
+  { icon: 'bluetooth', name: 'Bluetooth, both ways', text: 'A speaker for your phone, with AVRCP controls and absolute volume, or a player that sends to Bluetooth headphones.' },
   { icon: 'cloud', name: 'SoundCloud', text: 'Charts, artists, playlists and search, with no account. Streams play through a seekable local proxy.' },
   { icon: 'disc', name: 'Bandcamp', text: 'Best-selling, new arrivals and genres, artists, albums and search, with no account. Add your username for your collection.' },
-  { icon: 'usb', name: 'USB drives', text: 'Plug a drive in: mounted, scanned, and shared over SMB so you can copy music onto it from your computer.' },
+  { icon: 'usb', name: 'USB drives', text: 'Plug a drive in and it’s mounted, scanned, and shared over SMB, so you can copy music onto it from your computer.' },
 ]
 
 const features = [
-  { title: 'Set up from your phone', text: 'No network? AudioPi opens a hotspot with a captive portal. Your phone shows the wizard: language, Wi-Fi, name, output, music.' },
-  { title: 'A queue that’s yours', text: 'One queue mixes every source. Shuffle shows the real play order, Undo restores a replaced queue, and it all survives a reboot.' },
-  { title: 'Bit-perfect when it can be', text: 'PipeWire follows each track’s sample rate. Or fix the rate for a picky DAC, or mix to mono for one speaker.' },
-  { title: 'Hand-over without surprises', text: 'Only the source holding the output is heard. A receiver taking over pauses the queue; volume never jumps at the switch.' },
-  { title: 'Tags, edited safely', text: 'Edit an album or a track. Each file is written to a hidden copy, synced and renamed over: a power cut leaves the original whole.' },
+  { title: 'Set up from your phone', text: 'With no network, AudioPi opens a hotspot with a captive portal, and your phone shows the wizard: language, Wi-Fi, name, output and music.' },
+  { title: 'One queue', text: 'One queue mixes every source. Shuffle shows the real play order, Undo restores a replaced queue, and the queue survives a reboot.' },
+  { title: 'Bit-perfect when it can be', text: 'PipeWire follows each track’s sample rate. You can fix the rate for a picky DAC, or mix to mono for one speaker.' },
+  { title: 'Hand-over between sources', text: 'Only the source holding the output is heard. A receiver taking over pauses the queue, and the volume stays the same at the switch.' },
+  { title: 'Tags, edited safely', text: 'Edit an album or a track. Each file is written to a hidden copy, synced and renamed over the original, so a power cut leaves the original whole.' },
   { title: 'Playlists of anything', text: 'A library track next to a SoundCloud one. Items keep what their source said, so they still show when it’s gone.' },
   { title: 'Lock-screen controls', text: 'Title, artist, cover, play/pause and skip on your phone’s lock screen through the Media Session API.' },
-  { title: 'A Now playing that moves', text: 'A fluid background in the colours of whatever cover is playing, from any source, taken on the device.' },
-  { title: 'Offline and bilingual', text: 'The web app is served by the device itself: no CDNs, no web fonts, no analytics. English and Italian.' },
+  { title: 'Now playing colours', text: 'A moving background in the colours of the cover that’s playing, from any source, worked out on the device.' },
+  { title: 'Offline, in eight languages', text: 'The device serves the web app itself, with no CDNs, web fonts or analytics. English, Danish, French, German, Italian, Portuguese, Spanish and Swedish.' },
 ]
 
 const stats = [
@@ -123,8 +123,8 @@ const boards = [
           </h1>
           <p class="hero-tagline">
             AudioPi is a small Linux distribution that turns a Raspberry Pi into a network music player.
-            Flash it, set it up from your phone, and play your library, Spotify Connect, AirPlay,
-            Bluetooth, SoundCloud and Bandcamp from one beautiful web app.
+            Install it on Raspberry Pi OS with one command, set it up from your phone, and play your library, Spotify Connect, AirPlay,
+            Bluetooth, SoundCloud and Bandcamp from one web app.
           </p>
           <div class="cta">
             <RouteLink to="/guide/" class="btn primary">Get started</RouteLink>
@@ -179,7 +179,7 @@ const boards = [
         <div class="stat-label">{{ s.label }}</div>
       </div>
       <p class="stats-note">
-        Budgets every release is held to, set by the smallest board.
+        Every release is held to these budgets, which the smallest board sets.
         <RouteLink to="/project/goals">Design goals →</RouteLink>
       </p>
     </section>
@@ -188,10 +188,10 @@ const boards = [
     <section class="section">
       <div class="section-head">
         <div class="eyebrow">Sources</div>
-        <h2 class="section-title">Everything you listen to. <span class="muted">One player.</span></h2>
+        <h2 class="section-title">Every source in one player.</h2>
         <p class="section-text">
           Every input is a source behind one contract. The player only knows URIs like
-          <code>local:album/3</code> or <code>soundcloud:tracks:42</code>, so one queue mixes them freely.
+          <code>local:album/3</code> or <code>soundcloud:tracks:42</code>, so one queue can mix them.
         </p>
       </div>
       <div class="grid three">
@@ -219,7 +219,7 @@ const boards = [
     <section class="section alt">
       <div class="section-head">
         <div class="eyebrow">Built in</div>
-        <h2 class="section-title">The things music players usually leave out.</h2>
+        <h2 class="section-title">What else is built in</h2>
       </div>
       <div class="grid three">
         <div v-for="f in features" :key="f.title" class="feature">
@@ -233,17 +233,17 @@ const boards = [
     <section class="section split">
       <div class="split-copy">
         <div class="eyebrow">API</div>
-        <h2 class="section-title">One API for everything.</h2>
+        <h2 class="section-title">One public API</h2>
         <p class="section-text">
-          The web app uses nothing but the public API, so anything it does, a script can do too.
-          Every command works over REST <em>and</em> the WebSocket through the same code: same names,
-          parameters, results and error codes.
+          The web app uses only the public API, so a script can do anything the app does.
+          Every command works over both REST and the WebSocket through the same code, with the same
+          names, parameters, results and error codes.
         </p>
         <ul class="checks">
           <li>An OpenAPI 3.1 spec generated from the Rust handlers</li>
           <li>Snapshots on subscribe, then one event per change</li>
           <li>No per-second ticks: clients interpolate the position</li>
-          <li>Gapless <code>seq</code> numbers, so a missed event is never silent</li>
+          <li>Gapless <code>seq</code> numbers, so a client can tell when it missed an event</li>
         </ul>
         <div class="cta">
           <RouteLink to="/api/quickstart" class="btn primary">API quickstart</RouteLink>
@@ -271,7 +271,7 @@ const boards = [
     <section class="section alt">
       <div class="section-head">
         <div class="eyebrow">Under the hood</div>
-        <h2 class="section-title">One small Rust daemon. <span class="muted">Proven programs around it.</span></h2>
+        <h2 class="section-title">One small Rust daemon, with established programs beside it</h2>
         <p class="section-text">
           <code>audiopid</code> holds every AudioPi feature in one process: the API, the queue, the library, the
           plugins. MPD, PipeWire, BlueZ and NetworkManager run beside it, as separate processes.
@@ -285,7 +285,7 @@ const boards = [
     <section class="section">
       <div class="section-head">
         <div class="eyebrow">Hardware</div>
-        <h2 class="section-title">From a Zero 2 W to a Pi 5.</h2>
+        <h2 class="section-title">From a Zero 2 W to a Pi 5</h2>
         <p class="section-text">
           Every board runs the same arm64 system, and the smallest sets the budgets. Sound goes out through the
           built-in audio, a USB DAC or an I²S DAC HAT.
@@ -310,10 +310,10 @@ const boards = [
       <div class="fluid soft" aria-hidden="true">
         <span class="blob b1" /><span class="blob b2" /><span class="blob b3" />
       </div>
-      <h2 class="closing-title">Lightweight above all.</h2>
+      <h2 class="closing-title">Built to stay light</h2>
       <p class="closing-text">
-        No Node, Python or Docker on the device. No GPL linked into the daemon. No polling in the app.
-        Just music, from a board that costs less than a dinner out.
+        There's no Node, Python or Docker on the device, no GPL code linked into the daemon, and no
+        polling in the app, so it runs fully on a 512 MB Raspberry Pi Zero 2 W.
       </p>
       <div class="cta center">
         <RouteLink to="/guide/" class="btn primary">Read the guide</RouteLink>

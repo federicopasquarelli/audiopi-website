@@ -1,6 +1,6 @@
 # A dev Pi
 
-A stock **Raspberry Pi OS Lite (Trixie, arm64)** is made into a dev AudioPi
+A stock Raspberry Pi OS Lite (Trixie, arm64) is made into a dev AudioPi
 by `os/setup.sh --dev`, the same setup a release runs
 ([Releases and the installer](./releases.md)).
 
@@ -27,8 +27,8 @@ by `os/setup.sh --dev`, the same setup a release runs
   stays up. `count` behaves like a real device.
 - Re-run the Wi-Fi setup with `nmcli connection delete <ssid>` (no sudo: the
   `audiopi-dev` group may).
-- Sharing folders over SMB is the Network shares plugin's: install it from
-  the Plugins page and set its password there.
+- The Network shares plugin shares folders over SMB: install it from the
+  Plugins page and set its password there.
 
 ## Where things are
 
@@ -48,12 +48,13 @@ they differ.
 
 `deploy` builds for arm64 against the Pi's glibc. When the Pi runs 32-bit
 Raspberry Pi OS (a Zero W), it builds for ARMv6
-(`arm-unknown-linux-gnueabihf`, against a Raspbian sysroot in the dev Docker image):
-for development only, not a supported board.
+(`arm-unknown-linux-gnueabihf`, against a Raspbian sysroot in the dev Docker
+image). That build is for development only; the Zero W isn't a supported
+board.
 
-## The rule
+## Recording changes in `os/`
 
-**Every change to the device system goes in `os/`.** Packages and setup
+Every change to the device system goes in `os/`. Packages and setup
 steps in `os/setup.sh` (and `os/packages.txt`), config files in `os/files`.
 What only one plugin needs goes in its `install.sh` / `uninstall.sh`.
 Nothing done by hand on a Pi counts until it's there.

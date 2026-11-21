@@ -1,7 +1,7 @@
 # Bandcamp
 
 Search Bandcamp and play what's selling and what's new, by genre, artist and
-album, **with no account**. Give your Bandcamp username and your collection
+album, with no account. If you give your Bandcamp username, your collection
 and wishlist show up too.
 
 ## Install
@@ -19,13 +19,13 @@ Bandcamp profile. If there's no fan by that name, the card says so.
 
 Open **Library → Sources → Bandcamp**:
 
-- **Best-selling** and **New arrivals**, as on Bandcamp's discover page (up
-  to 1000 releases each).
-- **Genres:** each one's best-selling releases.
-- **Collection** and **Wishlist**, with a username set: newest first.
-- **Artists and labels:** every release, newest first. Playing one queues
+- Best-selling and New arrivals, as on Bandcamp's discover page (up to 1000
+  releases each).
+- Genres, each with its best-selling releases.
+- Collection and Wishlist, newest first, when a username is set.
+- Artists and labels, with every release newest first. Playing one queues
   them all (up to 500 tracks).
-- **Albums:** all their tracks.
+- Albums, with all their tracks.
 
 Play, Shuffle, Play next, Add to queue and Add to playlist work as for the
 library, and Bandcamp tracks mix with your own in one queue.
@@ -49,7 +49,7 @@ own domain work too.
 ::: warning Unofficial
 Bandcamp has no public API for streaming, so the plugin uses the APIs
 bandcamp.com and Bandcamp's app use, the way your browser does. It may stop
-working for a while when Bandcamp changes them. That's why it's a plugin
+working for a while when Bandcamp changes them, which is why it's a plugin
 and not part of the core.
 :::
 
@@ -57,4 +57,4 @@ and not part of the core.
 
 Purchases: signing in, downloading what you bought in FLAC into the
 library, and playing purchased releases in full when their page doesn't
-stream them. A run on a Pi.
+stream them. It hasn't been run on a Pi yet.

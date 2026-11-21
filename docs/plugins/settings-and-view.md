@@ -1,7 +1,7 @@
 # Settings, actions and the view
 
-A plugin's settings card is **generated from its manifest**. You write no UI
-code; the texts come from `[strings.<lang>]`.
+A plugin's settings card is generated from its manifest. You write no UI
+code, and the texts come from `[strings.<lang>]`.
 
 ## Settings
 
@@ -45,7 +45,7 @@ fn configure(&self, config: Config) -> BoxFuture<'_, ()> {
 
 - `config.settings` has every non-secret setting, with defaults filled in.
 - `config.secrets` has only the secrets that are set. `Config`'s `Debug`
-  never prints them. **Never log a secret.**
+  never prints them. Never log a secret.
 - `configure` is called again on every change. Apply the change in place
   where you can, or restart the wrapped program.
 
@@ -66,7 +66,7 @@ is that item's `id`. The returned JSON is the API's answer
 
 ## The view
 
-Besides settings and status, the card shows a **notice** and a **list** that
+Besides settings and status, the card shows a notice and a list that
 the plugin sends whenever they change:
 
 ```rust
@@ -93,9 +93,9 @@ last_seen = "Seen today"
 
 Two more parts, for sign-ins and the like:
 
-- **`links`**: pages shown as buttons that open in a new tab, such as a
+- `links`: pages shown as buttons that open in a new tab, such as a
   service's sign-in page: `ViewLink { label: Text::new("open_sign_in"), url }`.
-- **`input`**: a text field with a button, for a code the service shows after
+- `input`: a text field with a button, for a code the service shows after
   signing in: `ViewInput { action: "sign_in".into(), label, help }`. What's
   typed arrives as the `action` call `sign_in` with `params.value`. The action
   must be one of the manifest's `actions`; leave it out of the view's
@@ -107,15 +107,15 @@ every one.
 
 `Text` is a key from the manifest's `strings` plus values for its
 `{placeholders}`. The web app merges each plugin's strings into vue-i18n under
-`plugin.<id>`. **Give every key in every language the app has** (`en`,
-`it`).
+`plugin.<id>`. Give every key in every language the app has (`en`,
+`da`, `de`, `es`, `fr`, `it`, `pt`, `sv`).
 
 ## Live values
 
 The view goes out with the whole plugin list to every client whenever it
 changes, so it's for things that change now and then. For values that change
 all the time (a temperature, a speed), declare `live = true` and send them
-as `Live`, **only while someone has the plugin's page open**:
+as `Live`, and only while someone has the plugin's page open:
 
 ```rust
 use ap_plugin_sdk::{FactValue, Live, Text, ViewFact, ViewSection};
@@ -149,8 +149,8 @@ shows a value as a warning. Each section is a card below the plugin's own.
 
 ## Components in the app
 
-When the generic card and live values aren't enough, a plugin can put **its
-own Vue components** in places the app sets aside for them, called slots. Each
+When the generic card and live values aren't enough, a plugin can put its
+own Vue components in places the app sets aside for them, called slots. Each
 one is a `.vue` file in the plugin's `ui/` folder, named in the manifest:
 
 ```toml
@@ -173,8 +173,8 @@ shows something: it emits `active` (`defineEmits<{ active: [boolean] }>()`,
 true or false, and again whenever it changes), and the place makes room only
 while one is active.
 
-- The files are **compiled into the web app** with it: there's no loading of
-  plugin code at run time. Each is its own lazy chunk, loaded only while the
+- The files are compiled into the web app, so no plugin code is loaded at
+  run time. Each is its own lazy chunk, loaded only while the
   plugin is installed and turned on and its slot is on screen.
 - Each component gets one prop, `plugin` (`PluginInfo`: its status, its
   settings' values, its view), and is written like the app's own: TypeScript

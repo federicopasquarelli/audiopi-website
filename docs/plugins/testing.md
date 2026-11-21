@@ -26,20 +26,20 @@ async fn stations_resolve_to_their_stream() {
 }
 ```
 
-- **Wrapped programs:** replace them with a fake (a shell script, or a small
+- Replace wrapped programs with a fake (a shell script, or a small
   server in the test) that behaves like the real one. Spotify is tested
   against a fake Soloist, AirPlay against a fake shairport-sync sending
   metadata over UDP.
-- **Web services:** SoundCloud has `fake::FakeSoundCloud`, a small axum server
+- For web services, SoundCloud has `fake::FakeSoundCloud`, a small axum server
   with a real 20-second AAC tone, which the dev stack runs too
   (`AUDIOPI_SOUNDCLOUD=fake`).
-- **System services:** Bluetooth has a `FakeBackend` behind its `Backend`
+- For system services, Bluetooth has a `FakeBackend` behind its `Backend`
   trait; `./dev.sh run` sets `AUDIOPI_BLUETOOTH=fake` (a phone pairs 3 s
   after the window opens, and plays).
-- **Over the real socket:** `ap-plugins`' own tests run the `ap-plugin-echo`
+- Over the real socket, `ap-plugins`' own tests run the `ap-plugin-echo`
   program through the full host. Use them as a model when changing the
   protocol.
-- **Folders:** use `tempfile` for the data and run folders.
+- Use `tempfile` for the data and run folders.
 
 Run `./dev.sh check` (fmt, clippy, tests, lint, typecheck, build) before
 calling it done.

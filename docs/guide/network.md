@@ -5,16 +5,18 @@ lists Wi-Fi networks.
 
 ## Wi-Fi
 
-- **Join** a network from the list with its password (left out for an open
-  or saved one). The device answers at once and joins in the background; if
-  you were on its hotspot, your phone loses the connection right after.
-  - On success, the network is **saved** (only then).
-  - On failure (wrong password, not found), the reason is shown and the
-    hotspot reopens if it was open.
-- **Forget** a network: everything saved for it is deleted. If it's the
-  network in use, the device leaves it at once.
-- **Scan** again for networks. While the hotspot is open the radio can't
-  scan, so the list is the one from before it opened.
+To join a network, pick it from the list and type its password (not asked
+for an open or saved one). The device answers at once and joins in the
+background; if you were on its hotspot, your phone loses the connection
+right after. The network is saved only once the join succeeds. If it fails
+(wrong password, not found), the reason is shown and the hotspot reopens if
+it was open.
+
+**Forget** deletes everything saved for a network. If it's the network in
+use, the device leaves it at once.
+
+**Scan** looks for networks again. The radio can't scan while the hotspot is
+open, so the list then is the one from before it opened.
 
 ## The setup hotspot
 

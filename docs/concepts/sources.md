@@ -8,11 +8,15 @@ and the web app know nothing about any particular one.
 
 | Kind | Who picks the music | Audio path | Examples |
 |---|---|---|---|
-| **Catalogue** | The AudioPi app: browse, search, queue | AudioPi fetches the audio and MPD plays it | The library, SoundCloud, Bandcamp; later radio, Subsonic, podcasts, CD |
-| **Receiver** | An app on another device | The receiver's program plays into PipeWire | Spotify Connect, AirPlay, Bluetooth; later UPnP/OpenHome |
-| **Live** | A signal on a physical input | PipeWire capture → output | Line in, S/PDIF in <Badge text="planned" type="warning" /> |
+| Catalogue | The AudioPi app: browse, search, queue | AudioPi fetches the audio and MPD plays it | The library, SoundCloud, Bandcamp; later radio, Subsonic, podcasts, CD |
+| Receiver | An app on another device | The receiver's program plays into PipeWire | Spotify Connect, AirPlay, Bluetooth; later UPnP/OpenHome |
+| Live | A signal on a physical input | PipeWire capture → output | Line in, S/PDIF in <Badge text="planned" type="warning" /> |
 
-A plugin can also be a **service** (`kind = "service"`): no music of its own, not listed under Library → Sources, only something added to what plays. [Lyrics](../guide/lyrics.md) are one, the [OLED display](../guide/oled-display.md) another, [System information](../guide/system-info.md) a third.
+A plugin can also be a **service** (`kind = "service"`). It has no music of
+its own and isn't listed under Library → Sources; it adds something to what
+plays. [Lyrics](../guide/lyrics.md), the
+[OLED display](../guide/oled-display.md) and
+[System information](../guide/system-info.md) are services.
 
 ## Capabilities
 
@@ -49,7 +53,7 @@ Everything a source offers has a URI, `<source>[@instance]:<opaque part>`:
 | `radio:station:9617a958-0601-11e8-ae97-52543be04c81` | A radio station (its id in radio-browser.info) |
 | `bluetooth:AA:BB:CC:DD:EE:FF` | The connected phone's playback |
 
-The core routes by the prefix, so **one queue mixes sources**. The part after
+The core routes by the prefix, so one queue can mix sources. The part after
 the colon belongs to the source. Sources configured several times (two
 Subsonic servers) will have an instance in the prefix: `subsonic@home:…`.
 
@@ -64,11 +68,11 @@ Subsonic servers) will have an instance in the prefix: `subsonic@home:…`.
 | `started(uri)` | An item started playing | – |
 | `control(…)` | A receiver holding the output gets the app's controls | – |
 
-And the source tells the core, whenever it likes: its **status** (`starting`,
-`ready`, `needs_auth`, `unavailable`, `error`), its **playback** (a
+The source also tells the core, whenever it likes, its status (`starting`,
+`ready`, `needs_auth`, `unavailable`, `error`), its playback (a
 receiver's track, position, volume and allowed actions), that items were
-**removed** (so the player drops them from the queue), or that it's
-**available** again (so a queue waiting to resume tries again).
+removed (so the player drops them from the queue), or that it's
+available again (so a queue waiting to resume tries again).
 
 ## Nodes: one browser for every source
 
@@ -82,8 +86,8 @@ same components:
 ```
 
 `kind` is `folder`, `artist`, `album`, `track`, `playlist`, `station` or
-`input`. `children`: it can be browsed (its `id` is the next `node`);
-`playable`: its `id` can be queued. Pages are `offset` + `limit` like every
+`input`. `children` means it can be browsed (its `id` is the next `node`),
+and `playable` that its `id` can be queued. Pages are `offset` + `limit` like every
 list in the API. A custom panel per source is a last resort.
 
 ## Built in, or a plugin
@@ -97,12 +101,13 @@ list in the API. A custom panel per source is a last resort.
 
 Inside `audiopid`, a plugin *is* a `Source` (`ExternalSource`), so the player
 can't tell them apart. Unofficial integrations (undocumented APIs, scraping)
-are always plugins, never built in. → [Plugins](../plugins/README.md)
+are always plugins. See [Plugins](../plugins/README.md).
 
 ## What the core provides
 
-So sources stay small: settings and secrets storage, the generated settings
-card, the stream proxy, process supervision, PipeWire routing (the audio
-switch), cover art serving, mount and network availability events. Planned:
+The core provides these services so sources stay small: settings and
+secrets storage, the generated settings card, the stream proxy, process
+supervision, PipeWire routing (the audio switch), cover art serving, and
+mount and network availability events. Planned:
 sign-in flows (OAuth), an HTTP client with rate limiting, scrobbling, and a
 conformance suite every source must pass.

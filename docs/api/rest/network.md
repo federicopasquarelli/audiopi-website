@@ -27,7 +27,7 @@ before it opened.
 | Call | Body | Answers | WebSocket |
 |---|---|---|---|
 | `POST /network/wifi/scan` | – | The state with the new list | `network.wifi_scan` |
-| `POST /network/wifi/connect` | `{"ssid", "password"}` (`password` left out for open or saved networks) | **At once**, `202` with `connecting` set. The outcome is a later `network.state`: `wifi_ssid` on success, `error` (`{ssid, code, message}`: `wrong_password`, `not_found`, `failed`) on failure | `network.wifi_connect` |
+| `POST /network/wifi/connect` | `{"ssid", "password"}` (`password` left out for open or saved networks) | At once, `202` with `connecting` set. The outcome is a later `network.state`: `wifi_ssid` on success, `error` (`{ssid, code, message}`: `wrong_password`, `not_found`, `failed`) on failure | `network.wifi_connect` |
 | `POST /network/wifi/forget` | `{"ssid"}` | The new state; leaves the network at once if it's in use | `network.wifi_forget` |
 
 | Status | `code` | When |

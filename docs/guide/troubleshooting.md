@@ -32,7 +32,7 @@ keeps an unplugged drive's tracks; they play again once it's mounted.
 
 ## Spotify doesn't show up
 
-- Is the plugin **Ready** on its card? *Needs sign-in* means no API key yet.
+- Does the plugin's card say *Ready*? *Needs sign-in* means no API key yet.
 - After a restart, pick AudioPi again in the Spotify app's device list: a
   Connect session doesn't survive a restart.
 
@@ -43,7 +43,8 @@ seconds and open the AirPlay menu again, or toggle the phone's Wi-Fi.
 
 ## Reading the logs
 
-From the web app: install the [Logs](./logs.md) plugin. On a dev Pi: `./dev.sh pi-logs <user>@<host>`, or over SSH:
+In the web app, install the [Logs](./logs.md) plugin. On a dev Pi, run
+`./dev.sh pi-logs <user>@<host>`, or over SSH:
 
 ```sh
 journalctl -u audiopid -b --no-pager

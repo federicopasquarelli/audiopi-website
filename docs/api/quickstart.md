@@ -1,6 +1,6 @@
 # API quickstart
 
-Five minutes from nothing to a client that plays an album and follows the
+This page goes from nothing to a client that plays an album and follows the
 player live. Replace `audiopi.local` with your device (or `localhost:7680`
 in the dev stack).
 
@@ -32,7 +32,7 @@ curl 'http://audiopi.local/api/v1/library/albums?sort=added&limit=3'
 }
 ```
 
-Everything in the library has a `uri`. That's what the queue takes.
+Everything in the library has a `uri`, and the queue takes URIs.
 
 ## 3. Play it
 
@@ -129,7 +129,7 @@ apctl watch player queue
 
 :::
 
-You'll get `hello`, then the `ack` of your subscribe, then a **snapshot** of
+You'll get `hello`, then the `ack` of your subscribe, then a snapshot of
 each topic (a `player.state` and a `queue.changed`), then one event per
 change.
 

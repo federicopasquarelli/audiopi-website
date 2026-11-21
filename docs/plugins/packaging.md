@@ -2,7 +2,7 @@
 
 ## The scripts
 
-Both run **as root** through `audiopi-plugin-install@<id>.service` /
+Both run as root through `audiopi-plugin-install@<id>.service` /
 `-uninstall@`. `/opt/audiopi/libexec/plugin-script` only runs them if the
 plugins folder, the plugin's folder and the script are root-owned and not
 writable by others.
@@ -14,17 +14,17 @@ set -eu
 DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends <packages>
 ```
 
-- **`set -eu`.** If the script fails, the plugin stays not installed and its
+- Use `set -eu`. If the script fails, the plugin stays not installed and its
   `error` (shown on the Plugins page) says why. The script's output is in the
   journal of its unit.
-- **Only what this plugin needs.** Anything the whole system needs belongs in
-  `os/`.
-- **Mask services first.** If a package brings its own systemd service, mask
-  it *before* installing it, so it never starts (see
-  `plugins/airplay/install.sh`). The plugin runs the program itself.
-- **`uninstall.sh` undoes `install.sh`**, except shared, harmless
+- Install only what this plugin needs. Anything the whole system needs
+  belongs in `os/`.
+- If a package brings its own systemd service, mask it *before* installing
+  the package, so it never starts (see `plugins/airplay/install.sh`). The
+  plugin runs the program itself.
+- `uninstall.sh` undoes `install.sh`, except for shared, harmless
   dependencies.
-- **Idempotent:** running a script twice must work.
+- Running a script twice must work.
 - An empty script (`set -eu` and nothing else) is fine when nothing is
   needed.
 
@@ -50,14 +50,14 @@ each its value and a newline:
 
 `$AUDIOPI_SERVICE_USER` is the unprivileged user audiopid runs as.
 
-- **Check every value.** They were checked against the manifest, but they
-  come from that user, and the script runs as root: a path must be one
-  you mean to touch, a name must be plain, and nothing goes into a config
-  file without being checked.
-- **Read them as that user** (`runuser -u "$AUDIOPI_SERVICE_USER" -- head -c 65536 -- "$AUDIOPI_APPLY_DIR/<file>"`),
+- Check every value. They were checked against the manifest, but they come
+  from that user and the script runs as root: a path must be one you mean
+  to touch, a name must be plain, and nothing goes into a config file
+  without being checked.
+- Read them as that user (`runuser -u "$AUDIOPI_SERVICE_USER" -- head -c 65536 -- "$AUDIOPI_APPLY_DIR/<file>"`),
   so a link in the folder gets the script nothing that user couldn't read.
-- **Keep what you need later** (a hook that runs without audiopid) in your
-  own root-owned place, as checked.
+- Keep what you need later (a hook that runs without audiopid) in your own
+  root-owned place, already checked.
 - If it fails, the card shows `apply_error` until a run succeeds; the
   output is in the journal of its unit.
 
@@ -65,12 +65,12 @@ each its value and a newline:
 
 ## Trying it
 
-**Dev stack** (`./dev.sh run`): plugins come straight from `plugins/` and
+In the dev stack (`./dev.sh run`), plugins come straight from `plugins/` and
 their programs from the debug build. Installing only logs, because there's no
 root in the container, so a plugin that depends on packages won't find them
 there: fake the program, or try it on a Pi.
 
-**Dev Pi:**
+On a dev Pi:
 
 ```sh
 ./dev.sh pi-setup <user>@<host>   # copies manifests + scripts to /opt/audiopi/plugins
@@ -97,7 +97,7 @@ plugin from the Plugins page: `install.sh` really runs as root there, and
 - [ ] `plugins/<id>/` with `plugin.toml`, `install.sh`, `uninstall.sh`, a
       crate named `audiopi-plugin-<id>`.
 - [ ] The right `kind`, only the capabilities it really supports, strings in
-      **English** for every key, and in the UI's other
+      English for every key, and in the UI's other
       languages (da, de, es, fr, it, pt, sv).
 - [ ] `configure` reports a status every time and handles every change.
 - [ ] No secret in logs, and no source-specific code outside

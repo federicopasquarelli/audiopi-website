@@ -24,7 +24,7 @@ track, album, artist, genre and folder has a `uri` the queue takes:
   merge into one follow-up. WebSocket: `library.scan`.
 
 A root that doesn't exist (an unplugged disk) is reported in
-`offline_roots`, and its tracks are **kept**.
+`offline_roots`, and its tracks are kept.
 
 ## Browsing
 
@@ -62,7 +62,7 @@ ETag, so browsers fetch the new thumbnails. WebSocket: `library.refresh_art`.
 ## Tags
 
 - `GET /library/albums/{id}/tags`, `GET /library/tracks/{id}/tags` →
-  `TrackTags` read **from the files** (nothing filled in: an untagged title is
+  `TrackTags` read from the files (nothing filled in: an untagged title is
   `null`). `422 unreadable` if a file can't be read.
 - `POST /library/tags` with `{"tracks": [ids…], "changes": {…}}` (1–1000
   tracks, the same changes to each). In `changes`, a field left out stays,
@@ -76,7 +76,7 @@ ETag, so browsers fetch the new thumbnails. WebSocket: `library.refresh_art`.
 The result (`TagEditResult`) has `tracks` as the index has them now, and
 `failed` (`{id, code, message}`; `read_only`, `unreadable`, `failed`) for
 files that couldn't be written. Changing an album's title or album artist
-gives its tracks **a new album id**. WebSocket: `library.edit_tags`.
+gives its tracks a new album id. WebSocket: `library.edit_tags`.
 
 ## Endpoints
 

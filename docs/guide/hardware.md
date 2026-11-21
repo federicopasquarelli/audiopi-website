@@ -9,7 +9,7 @@
 | Raspberry Pi 3B+ | 1 GB | Full | |
 | Raspberry Pi Zero 2 W | 512 MB | Full | Sets the resource budgets. The kiosk screen UI won't be offered on it |
 
-Every board runs the same **arm64** release, on Raspberry Pi OS Lite
+Every board runs the same arm64 release, on Raspberry Pi OS Lite
 (64-bit).
 
 ::: details The original Zero and Zero W
@@ -51,12 +51,12 @@ Sound goes out through one of:
 
 ## Storage
 
-- **SD card:** the system and `/data` (settings, the library index, caches).
+- SD card: the system and `/data` (settings, the library index, caches).
   Music can live in `/data/music` too.
-- **USB drives:** ext4, exFAT, FAT32 and NTFS, mounted at `/media/<label>`.
+- USB drives: ext4, exFAT, FAT32 and NTFS, mounted at `/media/<label>`.
   Bus-powered hard drives may need a powered hub on the smaller boards.
   See [USB drives](./usb-drives.md).
-- **Network shares** (SMB/NFS) <Badge text="planned" type="warning" />.
+- Network shares (SMB/NFS) <Badge text="planned" type="warning" />.
 
 ## Bluetooth and Wi-Fi
 

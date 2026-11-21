@@ -1,8 +1,8 @@
 # audiopid and its crates
 
 `audiopid` is a Rust workspace (`core/`) built into one binary. Each area is
-its own crate; crates communicate through typed channels and `ap-events`,
-never shared mutable state.
+its own crate, and crates communicate through typed channels and
+`ap-events` instead of shared mutable state.
 
 | Crate | Responsibility |
 |---|---|
@@ -40,11 +40,12 @@ never shared mutable state.
 ## Rules the code follows
 
 - Edition 2024, `unsafe_code = "forbid"`, clippy with `-D warnings`.
-- **Panics unwind** in every profile: a panic in a tag parser on a malformed
-  file must not take down playback.
+- Panics unwind in every profile, so a tag parser panicking on a malformed
+  file doesn't take down playback.
 - Blocking work (tag I/O, large SQLite batches) runs in `spawn_blocking` or a
   dedicated thread, never on the async runtime.
-- **No GPL or LGPL linked in.** Every dependency gets a license check.
+- No GPL or LGPL code is linked in, and every dependency gets a license
+  check.
 - Release builds: `opt-level = "s"`, fat LTO, one codegen unit, stripped.
 
 ## The web app inside

@@ -1,17 +1,16 @@
 # Search
 
 The **Search** page searches the library first, then every ready source that
-can search (SoundCloud and Bandcamp, for example), showing each one's results under its
-name.
+can search (SoundCloud and Bandcamp, for example), and shows each source's
+results under its name.
 
 ## The library
 
-- **Artists, albums and tracks**, a few of each. Tabs show one type in full
-  (and hide the other sources).
-- **Every word must match** a word, or the start of one: `bea` finds *The
-  Beatles*. Case and accents are ignored.
-- **Best match first.** A match in a title counts most, then the artist.
-- Untagged tracks are found by their file name.
+Library results show a few artists, albums and tracks. A tab shows one type
+in full and hides the other sources. Every word you type must match a word,
+or the start of one: `bea` finds *The Beatles*. Case and accents are
+ignored. Results come best match first; a match in a title counts most, then
+the artist. Untagged tracks are found by their file name.
 
 It's an FTS5 full-text index inside the library database, kept up to date as
 scans and tag edits change tracks.

@@ -1,7 +1,7 @@
 # Releases and the installer
 
 AudioPi has no SD card image of its own. It's installed onto stock
-**Raspberry Pi OS Lite (Trixie, 64-bit)** by `install.sh`, which downloads a
+Raspberry Pi OS Lite (Trixie, 64-bit) by `install.sh`, which downloads a
 release from GitHub and runs the `setup.sh` inside it. Raspberry Pi OS keeps
 its partitions, first boot, Raspberry Pi Imager's settings and SSH.
 
@@ -20,7 +20,7 @@ and installs it on the Pi the same way (`AUDIOPI_TARBALL`).
 
 ## What goes where
 
-AudioPi's own files are all in **`/opt/audiopi`**, so nothing Debian's
+AudioPi's own files are all in `/opt/audiopi`, so nothing Debian's
 packages own is touched:
 
 | Path | Content |
@@ -29,7 +29,7 @@ packages own is touched:
 | `/opt/audiopi/plugins/<id>/` | Each plugin: `plugin.toml`, its root scripts, `bin/<program>` |
 | `/opt/audiopi/libexec/` | Helper scripts root runs (`plugin-script`, `usb-mount`, `apply-boot-config`) |
 
-What the system gets: Debian packages (PipeWire, WirePlumber, MPD,
+The system gets Debian packages (PipeWire, WirePlumber, MPD,
 NetworkManager's helpers, polkit, avahi, ntfs-3g), the `audiopi` system
 user, `/data`, config files and units in `/etc`, and `include audiopi.txt`
 at the end of `/boot/firmware/config.txt`.
@@ -47,7 +47,7 @@ install.sh        # what a Pi runs: download, check, setup.sh
 
 ## Building a release
 
-Push a `v*` tag: the **Release** workflow builds `audiopi-arm64.tar.gz` and
+Push a `v*` tag and the Release workflow builds `audiopi-arm64.tar.gz` and
 its `.sha256` and attaches them to the tag's GitHub release (or run it by
 hand for an existing tag). Locally:
 

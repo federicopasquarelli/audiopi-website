@@ -1,7 +1,7 @@
 # REST by area
 
 All paths are under `/api/v1`. Each page explains an area and ends with its
-endpoints, **generated from the OpenAPI spec** (click one to expand its
+endpoints, generated from the OpenAPI spec (click one to expand its
 parameters and responses).
 
 | Area | What |
@@ -17,4 +17,4 @@ parameters and responses).
 | [Network](./network.md) | Wi-Fi, Ethernet, the setup hotspot |
 | [Audio output](./audio.md) | Outputs, the boot configuration, sound cards |
 
-Every endpoint in one place: [Reference](../reference.md).
+Every endpoint on one page: [Reference](../reference.md).

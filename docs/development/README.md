@@ -2,11 +2,11 @@
 
 ## Requirements
 
-- Linux or macOS with **Docker** (Docker Desktop works).
-- Nothing else. **Don't install Rust, Node or other toolchains on the host.**
-  Every tool runs in a container: `scripts/cargo.sh` (Rust, image
-  `audiopi-dev-rust`), `scripts/npm.sh` (Node, for the web app) and
-  `scripts/docs.sh` (Node, for this website). Caches live in Docker volumes.
+You need Linux or macOS with Docker (Docker Desktop works), and nothing
+else. Don't install Rust, Node or other toolchains on the host: every tool
+runs in a container: `scripts/cargo.sh` (Rust, image
+`audiopi-dev-rust`), `scripts/npm.sh` (Node, for the web app) or
+`scripts/docs.sh` (Node, for this website). Caches live in Docker volumes.
 
 ## The repository
 
@@ -75,6 +75,6 @@ only the bundler.
 ## Next
 
 - [The dev stack](./dev-stack.md): what's simulated and how.
-- [A dev Pi](./dev-pi.md): running on real hardware.
+- [A dev Pi](./dev-pi.md): running it on real hardware.
 - [Conventions](./conventions.md): the rules the code follows.
 - [Changing the API](./api-changes.md).

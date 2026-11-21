@@ -4,17 +4,17 @@ AudioPi has its own tag editor, built on lofty.
 
 ## From the album page
 
-- **The album's ⋯ menu → Edit tags**: the album, album artist, genre and year
-  of all its tracks, plus every track's own fields. Where tracks differ, the
+- **Edit tags** in the album's ⋯ menu edits the album, album artist, genre
+  and year of all its tracks, plus every track's own fields. Where tracks differ, the
   field shows "Multiple values" and changes only if you type in it.
-- **A track's ⋯ menu → Edit tags**: every field of that track.
+- **Edit tags** in a track's ⋯ menu edits every field of that track.
 
-The fields are **title, artist, album, album artist, genre, year, track and
-disc** — the same ones the library indexes.
+The fields are title, artist, album, album artist, genre, year, track and
+disc, the same ones the library indexes.
 
 ## Safe writes
 
-Each file is written to a **hidden copy in its own folder**, synced to disk,
+Each file is written to a hidden copy in its own folder, synced to disk,
 then renamed over the original. A failure or a power cut leaves the original
 whole.
 
@@ -35,5 +35,5 @@ takes a moment.
 ## Not yet
 
 Undo, in-place saves for FLAC and AIFF (no copy), cover art, patterns
-(rename files from tags, fill tags from paths), MusicBrainz matching, editing
-outside the album page.
+(rename files from tags, fill tags from paths), MusicBrainz matching, and
+editing outside the album page.

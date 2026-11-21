@@ -3,7 +3,7 @@
 Some services deliver audio MPD can't play well by itself. `ap-stream` runs a
 local **stream proxy**: MPD is given `http://127.0.0.1:<port>/stream/<n>.mp4` (or `/stream/<n>`),
 and the proxy fetches, follows playlists and refreshes URLs. It never
-transcodes: the audio passes through untouched.
+transcodes, so the audio passes through untouched.
 
 ## HLS of fragmented MP4
 
@@ -15,7 +15,7 @@ gets the proxy's URL.
 
 Measured with SoundCloud on MPD 0.24:
 
-- Seeking in a short track **ended it** (ffmpeg misread the fragment after
+- Seeking in a short track ended it (ffmpeg misread the fragment after
   the seek: 22 of 23 seeks), and seeking far into a long one downloaded every
   segment before the target while MPD didn't answer (43 MB for 10 minutes).
 - The playlist's signed URL lasts about the track's length plus 2 minutes
@@ -24,13 +24,13 @@ Measured with SoundCloud on MPD 0.24:
 
 ### How it's served
 
-As **one MP4 file with byte ranges**:
+As one MP4 file with byte ranges:
 
 1. The init section.
 2. One `sidx` indexing the whole file, reaching its end (ffmpeg only trusts
    an index that does; with a `sidx` per segment it walks every fragment at
    open).
-3. Each segment in a **fixed-size slot**, padded with a `free` box (its own
+3. Each segment in a fixed-size slot, padded with a `free` box (its own
    `styp`/`sidx` dropped), so byte offsets map to segments from the playlist
    alone.
 4. A small `free` box at the end.
@@ -41,7 +41,7 @@ together, the next segments two ahead, a few kept. A refused URL (401, 403,
 
 ## Files fetched by byte ranges
 
-Some servers send a whole file barely faster than it plays, and byte ranges
+Some servers send a whole file barely faster than it plays, but byte ranges
 fast: YouTube's googlevideo gives ~29 KB/s without a range (a 149 kbps Opus
 stream needs ~19 KB/s) and ~1.6 MB/s with one. A source resolves such an
 item to `Playable::Ranged` (the file's URL). The proxy serves MPD the file

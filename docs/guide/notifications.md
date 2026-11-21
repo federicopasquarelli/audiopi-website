@@ -6,24 +6,23 @@ the power supply is too weak, a Bluetooth phone connected.
 
 ## Where they show
 
-- **The bell**: in the sidebar on a tablet or computer, at the top of Home
-  on a phone. It counts the unread ones; open it to read them, mark them all
-  read or clear them. Tapping one takes you where it's about (the queue, a
-  plugin's page, the library settings).
-- **A pop-up** in every app that's open as it arrives, with a button to the
-  same place.
+The bell icon sits in the sidebar on a tablet or computer, and at the top of
+Home on a phone. It counts the unread notifications; open it to read them,
+mark them all read or clear them. Tapping one takes you to what it's about
+(the queue, a plugin's page, the library settings). A new notification also
+pops up in every open app, with a button to the same place.
 
 They're kept on the device (the newest 200), so every phone and computer
-sees the same list: read them on one, they're read on all of them. Nothing
-reaches a phone whose AudioPi tab is closed: there are no push
-notifications.
+sees the same list, and reading them on one marks them read on all. There
+are no push notifications, so nothing reaches a phone whose AudioPi tab is
+closed.
 
 ## Choosing which
 
 **Settings → Notifications** (`/settings/notifications`) has a switch for
 each kind, the system's first, then one card for each installed plugin that
-has any. A kind you turn off isn't posted at all: it doesn't reach the bell
-or any pop-up. Your choices are kept with the other settings, and a
+has any. A kind you turn off isn't posted at all, so it reaches neither the
+bell nor any pop-up. Your choices are kept with the other settings, and a
 plugin's are kept when you uninstall it, for when you install it again.
 
 ### The system's
@@ -47,4 +46,4 @@ plugin's are kept when you uninstall it, for when you install it again.
 | [Spotify](./spotify.md) | Spotify Soloist expiring; Spotify Soloist updated (off) |
 | Soulseek | Downloads finished or failed, folders finished, new messages, the connection lost or back; someone downloaded from you and searches finished (both off) |
 
-Plugins add their own: writing one, see [Notifications](../plugins/notifications.md).
+Plugins add their own. To write one, see [Notifications](../plugins/notifications.md).

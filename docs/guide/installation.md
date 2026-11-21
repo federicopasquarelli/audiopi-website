@@ -1,6 +1,6 @@
 # Installation
 
-AudioPi is installed onto **Raspberry Pi OS Lite (Trixie, 64-bit)** with one
+AudioPi is installed onto Raspberry Pi OS Lite (Trixie, 64-bit) with one
 command. Raspberry Pi OS stays as it is; AudioPi keeps its own programs in
 `/opt/audiopi` and its data in `/data`.
 
@@ -11,12 +11,12 @@ then, use a [dev AudioPi](#a-dev-audiopi) below.
 
 ## Install
 
-1. **Flash Raspberry Pi OS Lite (64-bit, Trixie)** with Raspberry Pi Imager.
+1. Flash Raspberry Pi OS Lite (64-bit, Trixie) with Raspberry Pi Imager.
    In its settings, set a user name and password, enable SSH, and set the
    Wi-Fi if you like.
-2. **Boot the Pi** and log in (`ssh <user>@<host>.local`, or a screen and
+2. Boot the Pi and log in (`ssh <user>@<host>.local`, or a screen and
    keyboard).
-3. **Install AudioPi:**
+3. Install AudioPi:
 
    ```sh
    curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/latest/download/install.sh | sudo bash
@@ -25,7 +25,7 @@ then, use a [dev AudioPi](#a-dev-audiopi) below.
 4. Open `http://<host>.local` on a phone or PC. The [setup wizard](./first-boot.md)
    starts.
 
-Run the same command again to **update**. Your settings, library and plugins
+To update, run the same command again. Your settings, library and plugins
 stay.
 
 ## Uninstall
@@ -46,7 +46,7 @@ You need a PC with Docker (Linux or macOS) and the AudioPi repository.
 Nothing else is installed on the PC: every toolchain runs in a container.
 
 1. Flash and boot Raspberry Pi OS Lite as above.
-2. **Turn it into a dev AudioPi** (once per Pi; it asks for the sudo
+2. Turn it into a dev AudioPi (once per Pi; it asks for the sudo
    password):
 
    ```sh
@@ -57,7 +57,7 @@ Nothing else is installed on the PC: every toolchain runs in a container.
    packages, the configuration files, the systemd units and `/data`, plus
    the plugins' manifests and scripts.
 
-3. **Build and deploy `audiopid`** (cross-built for arm64 with the web app
+3. Build and deploy `audiopid` (cross-built for arm64 with the web app
    embedded, copied to `/opt/audiopi-dev`, restarted):
 
    ```sh

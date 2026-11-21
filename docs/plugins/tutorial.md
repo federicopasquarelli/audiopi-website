@@ -1,6 +1,6 @@
 # Tutorial: a catalogue plugin
 
-This builds **`myradio`**, a plugin listing a few internet radio stations
+This tutorial builds `myradio`, a plugin listing a few internet radio stations
 that play through MPD: manifest, program, browsing, queueing and playing.
 
 ## 1. The crate
@@ -34,7 +34,7 @@ workspace = true
 ```
 
 The workspace already includes `../plugins/*`, and `dev.sh` builds every
-plugin crate it finds: nothing else to register.
+plugin crate it finds, so there's nothing else to register.
 
 ## 2. The manifest
 
@@ -182,7 +182,7 @@ mod tests;
 - The queue saves expanded items, so a restored queue shows without the
   plugin.
 - If `resolve` fails, the item is marked `unplayable` and skipped.
-- When items no longer exist, call `host.removed(uris)`: the player drops
+- When items no longer exist, call `host.removed(uris)` and the player drops
   them from the queue.
 - When items that couldn't play may play again (the service is back), call
   `host.available()`. Becoming `Ready` and the device coming online already
@@ -199,4 +199,4 @@ only logs the install). Its card appears, and the source shows under
 **Library → Sources**. Play a station. The plugin's stderr goes to
 `audiopid`'s log (`./dev.sh logs`).
 
-Next: [tests](./testing.md), or a [receiver](./receivers.md).
+Next, write [tests](./testing.md), or read about [receivers](./receivers.md).
