@@ -4,7 +4,7 @@ Use the lowest layer that proves a change:
 
 | Change | Verify with |
 |---|---|
-| Logic in a crate | `cargo test` with fakes: fake MPD engine, fake Soloist WebSocket, fake shairport-sync, fake NetworkManager / BlueZ backends, a fake SoundCloud, a fake Bandcamp |
+| Logic in a crate | `cargo test` with fakes: fake MPD engine, fake Soloist WebSocket, fake shairport-sync, fake NetworkManager / BlueZ backends, a fake SoundCloud, a fake Bandcamp, a fake Jellyfin |
 | API or UI | `./dev.sh run`, then `./dev.sh shots`; check both the phone and desktop layouts |
 | systemd units, `os/setup.sh`, updates | A Pi with stock Raspberry Pi OS Lite (`./dev.sh pi-setup`) |
 | Audio, Bluetooth, DAC, Wi-Fi, USB, performance | A real Pi: a Pi 5 for function, the Zero 2 W for budgets |

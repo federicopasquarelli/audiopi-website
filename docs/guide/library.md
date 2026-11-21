@@ -19,8 +19,11 @@ changed isn't read again, so rescanning an unchanged library takes seconds.
 Folders are walked and tags read on every core, with limits chosen from the
 board's cores and RAM. The scanner reads only tags, never the audio.
 
-A folder that isn't there (an unplugged drive) is reported as offline, and
-its tracks stay in the library. Tracks under a folder removed from the
+A folder that isn't there (an unplugged drive), or a folder under `/media`
+with no drive mounted in it, is reported as offline, and its tracks stay in
+the library, with their play counts and playlist entries. So do the tracks
+of a folder that can't be read (a failing drive). Tracks under a folder
+removed from the
 settings are deleted. While a scan runs, its progress shows on the Music
 library card.
 

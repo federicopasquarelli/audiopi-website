@@ -12,7 +12,7 @@ Rust is the supported path today.
 {"id": 1, "call": "configure", "config": {"device_name": "Kitchen", "settings": {"quality": "high"}, "secrets": {"api_key": "…"}}}
 {"id": 2, "call": "browse", "node": null, "offset": 0, "limit": 50}
 {"id": 3, "call": "expand", "uris": ["myradio:jazz"]}
-{"id": 7, "call": "search", "query": "jazz", "offset": 0, "limit": 50}
+{"id": 7, "call": "search", "query": "jazz", "kind": "station", "offset": 0, "limit": 50}
 {"id": 4, "call": "resolve", "uri": "myradio:jazz"}
 {"id": 0, "call": "started", "uri": "myradio:jazz"}
 {"id": 8, "call": "lyrics", "query": {"uri": "local:track/7", "title": "Song", "artist": "Someone", "album": null, "duration_ms": 200000}}
@@ -26,7 +26,7 @@ Rust is the supported path today.
 |---|---|
 | `configure` | `null`. Always the first call, repeated on every change |
 | `browse` | `NodePage` `{title, playable, items: Node[], total, offset}`. `total` may be a lower bound (one more than given so far while there are more) |
-| `search` | `NodePage`, as `browse` (capability `search`) |
+| `search` | `NodePage`, as `browse` (capability `search`); with `kind` (left out: none), only nodes of that kind |
 | `expand` | `Item[]` |
 | `resolve` | `Playable`: `{"type": "url", "value": "<path or http(s) URL>"}`, or `{"type": "hls", "value": "<playlist URL>"}` (fragmented MP4, not encrypted), or `{"type": "ranged", "value": "<file URL>"}` (fetched by byte ranges) |
 | `started` | No reply expected |

@@ -10,6 +10,7 @@ Unknown keys are rejected.
 | `api` | ✓ | Source Plugin Protocol version: `1` |
 | `kind` | ✓ | `catalogue` \| `receiver` \| `live` \| `service` |
 | `capabilities` | | Any of `browse`, `search`, `queue`, `transport`, `seek`, `metadata`, `volume`, `auto_start`, `record`, `resume`, `lyrics`, `now_playing` ([meanings](../concepts/sources.md#capabilities)) |
+| `search_kinds` | | The kinds of node its search finds one at a time, any of `artist`, `album`, `track`, `playlist`, `station`, `folder`, `input` (needs `search`). Its results go in the Search page's sections of those kinds, each with its icon; left out, it's searched only as a whole, its results under its name in All |
 | `exec` | ✓ | Program name in the plugin's `bin/`. `[a-z][a-z0-9-]*` |
 | `actions` | | Card button names. `[a-z][a-z0-9_]*` |
 | `item_actions` | | View-item button names |
@@ -17,6 +18,7 @@ Unknown keys are rejected.
 | `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
 | `apply` | | `true`: it has an `apply.sh`, run as root with its settings whenever they change ([apply.sh](./packaging.md#apply-sh)) |
 | `permissions` | | What it may do beyond answering the core: `pages` (pages of its own), `notifications` (in the app's bell). Listed on the Plugins page before Install |
+| `disclaimer` | | `true`: the user must accept its disclaimer before it's installed (a dialog on Install; `plugins.install` refuses it without `accept_disclaimer`). It's also shown at the bottom of its page. Needs the `disclaimer.title` and `disclaimer.body` strings |
 | `[[notifications]]` | | The kinds of notification it posts, each a switch in Settings → Notifications: `kind` (`[a-z][a-z0-9_]*`, unique), `default` (`true` unless given). Needs `notifications`, which needs at least one ([Notifications](./notifications.md)) |
 | `[[ui]]` | | Its own components in the app: `slot` (`home.after_player` \| `home.player_side` \| `now_playing.main` \| `now_playing.actions` \| `plugin.page`), `component` (`ui/<component>.vue`, PascalCase), `order` (default 0) ([Components in the app](./settings-and-view.md#components-in-the-app)) |
 | `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice` \| `folders`), `default` (not for `secret`), `choices` (required for `choice`) |
@@ -35,6 +37,7 @@ each once.
 | `choices.<key>.<value>` | A choice's labels (otherwise the raw value) |
 | `actions.<name>` | A button's label (card and item buttons) |
 | `notifications.<kind>.label`, `.help` | A notification kind's switch in Settings → Notifications (required for each kind, in every language) |
+| `disclaimer.title`, `disclaimer.body` | Its disclaimer (manifest `disclaimer`): the title, and the text, paragraphs apart by a blank line (`\n\n`). Required in `en`; give them in every language |
 | `note.<key>.title`, `note.<key>.body` | A notification's text, with its `{placeholders}` |
 | anything else | Keys the plugin's `View` and `Live` use (`ready_help`…), with `{placeholders}` |
 

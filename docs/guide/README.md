@@ -26,6 +26,7 @@ into a development AudioPi (see [Installation](./installation.md)). The
 | One queue | Play, Shuffle, Play next and Add to queue on anything. One queue mixes sources, shuffle shows the real play order, and Undo restores a replaced queue. [Playback](./playback.md) |
 | Receivers | Spotify Connect (Spotify's own Soloist client), AirPlay and Bluetooth. A receiver that starts playing takes the output, and AudioPi shows and controls it. [Spotify](./spotify.md) |
 | Services | SoundCloud's charts, artists, playlists and search; Bandcamp's discover, genres, artists, albums, search and your collection, with no account; internet radio by country, genre and language. [SoundCloud](./soundcloud.md) · [Bandcamp](./bandcamp.md) · [Radio](./radio.md) |
+| Media servers | A Jellyfin server's artists, albums, playlists and favourites, streamed as they are, with plays reported back. [Jellyfin](./jellyfin.md) |
 | Playlists | Items from any source, stored with what each source said about them. [Playlists](./playlists.md) |
 | Tags | Edit a track's or an album's tags from the album page. [Tags](./tags.md) |
 | Setup from a phone | With no network, AudioPi opens a hotspot with a captive portal and the phone shows the setup wizard. [First boot](./first-boot.md) |
