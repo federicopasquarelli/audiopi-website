@@ -62,6 +62,25 @@ If the queue's next item isn't reachable yet at boot (its USB drive is still
 being checked and mounted), the player waits for its source to say it's
 available, for up to 2 minutes, instead of skipping it.
 
+## Listening in a browser
+
+The speaker button next to the volume (in the player bar on a computer, in
+Now playing's bottom row on a phone) opens **Play on**: your AudioPi, or
+**This browser**. Pick This browser and what AudioPi plays comes out of
+your phone or computer instead of the device's speakers. The queue, the
+controls and the volume stay the same; the volume now sets the browser's
+level. Now playing shows *Playing in this browser* meanwhile.
+
+- The sound is uncompressed (48 kHz/24-bit, about 2.3 Mbit/s), so it's
+  meant for your home network.
+- It lags the controls by a second or so (the browser's buffer).
+- Only what AudioPi's player plays reaches the browser: the queue and
+  casts. Spotify, AirPlay and Bluetooth stay on the speakers.
+- Pick your AudioPi again, close the tab, or unplug your headphones, and
+  the speakers come back after about 3 s.
+- Several browsers can listen at once; the speakers stay silent until the
+  last one stops.
+
 ## When a receiver plays
 
 When Spotify Connect, AirPlay or Bluetooth starts playing, it takes the

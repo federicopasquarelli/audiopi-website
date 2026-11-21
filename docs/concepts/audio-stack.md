@@ -21,6 +21,13 @@ BT A2DP in ───┘          └──────────────�
   `/run/audiopi/mpd.sock`; Debian's system-wide `mpd.service` is masked.
 - WirePlumber ranks the Pi's own cards below any DAC and starts outputs at
   full level: volume is per stream.
+- MPD has a second output, `AudioPi browser`: an `httpd` output sending
+  uncompressed WAV (48 kHz/24-bit) on the loopback only, off by default.
+  While a browser listens (`GET /api/v1/player/stream`, which `audiopid`
+  relays), `audiopid` turns it on and MPD's PipeWire output off, so the
+  speakers are silent; it switches back 3 s after the last listener leaves.
+  Receivers (Spotify, AirPlay, Bluetooth) don't go through MPD, so they
+  stay on the speakers.
 
 ## Choosing the output
 

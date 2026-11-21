@@ -59,6 +59,27 @@ doesn't. See [Hand-over](../../concepts/arbitration.md).
 | `airplay` | Pause only (pauses the sender, or ends the session); the rest are `503 source_unavailable`. The sender's level becomes AudioPi's `volume` |
 | `bluetooth` | Play, pause, next, previous (AVRCP); absolute volume both ways; no seek, shuffle or repeat. `current.uri` is `bluetooth:<address>` |
 
+## Listening in a browser
+
+`GET /player/stream` is what the device plays, as one endless WAV stream
+(uncompressed PCM, 48 kHz/24-bit stereo, about 2.3 Mbit/s), for an
+`<audio>` element:
+
+```html
+<audio src="http://audiopi.local:7680/api/v1/player/stream" autoplay></audio>
+```
+
+- While any stream is open the device's speakers are silent, and
+  `volume` / `mute` apply to the stream. They come back 3 s after the last
+  one closes.
+- The response starts at once. Audio follows once MPD has played something
+  since it started. The stream ends if its format changes; open a new one.
+- Only what MPD plays is in it: the queue, and casts played through
+  AudioPi's player. Spotify, AirPlay and Bluetooth stay on the speakers.
+- The browser buffers a second or more, so the sound lags the controls.
+- `503 stream_unavailable`: the audio engine has no browser stream. There's
+  no WebSocket command for it.
+
 ## Endpoints
 
 <ApiOperations tag="player" />
