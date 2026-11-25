@@ -157,8 +157,13 @@ To the phone (tokens are fetched at `GET /api/v1/player/media/{token}`):
 ```
 
 Dropping the socket doesn't stop the phone: it plays on and connects again
-with `take: false` and its `state`. The device answers `go_on` when that's
-still right, or sends the state it should have (`play`, then `pause` when
-it was paused meanwhile from another client). A phone that closes the
+with `take: false` and its `state` (`status: stop` once a track ended with
+nothing after it). The device takes what the phone did meanwhile (moved
+on, paused itself, finished), then answers `go_on` on the same item,
+followed by anything the phone missed (`set_next`, `seek`, `volume`), or
+sends the state it should have (`play`, then `pause` when it was paused
+meanwhile from another client). The device pings every 10 s and drops a
+socket it hasn't heard from in 25 s, so a phone that left the network is
+noticed; the phone should ping too. A phone that closes the
 socket cleanly, or isn't back within 30 s, is gone: the queue waits on the
 device, and a phone coming back later gets `release`.

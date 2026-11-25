@@ -81,7 +81,8 @@ seek pressed on the phone are heard at once.
 
 The phone fetches each track from the device, at
 `GET /api/v1/player/media/{token}`, with a token from the engine socket
-(the last four are kept). A file is served with HTTP Range. A service's
+(the last four are kept, and always the current and next track's). A
+file is served with HTTP Range, and only from inside a library root. A service's
 stream is fetched by the device and passed through: the phone's `Range` is
 forwarded, and the source's status and lengths come back as they are.
 
