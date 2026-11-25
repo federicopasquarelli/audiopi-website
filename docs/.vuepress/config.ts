@@ -86,6 +86,7 @@ export default defineUserConfig({
             '/guide/lyrics',
             '/guide/usb-drives',
             '/guide/oled-display',
+            '/guide/rotary-encoder',
           ],
         },
         {
