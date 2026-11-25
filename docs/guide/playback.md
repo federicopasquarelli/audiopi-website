@@ -92,9 +92,11 @@ with two choices: the AudioPi, by its name, and **This phone**.
   Play on.
 - **Taking over the AudioPi.** If someone else's queue is playing on the
   AudioPi when you send yours there, yours replaces it and a notification
-  says who took over ("Anna's phone took over Living room"). The phone the
-  other queue came from still has its own copy. The notification can be
-  turned off in Settings → Notifications (*Phone took over*).
+  says who took over ("Anna's phone took over Living room"). Anyone
+  looking at the AudioPi's queue then gets **Undo**, which brings the
+  other queue back; the phone it came from still has its own copy
+  anyway. The notification can be turned off in Settings → Notifications
+  (*Phone took over*).
 - **It's kept on the AudioPi.** A phone's queue is saved on the device, so
   it's still there the next time the phone connects, even after a restart.
   Tracks that left your library meanwhile drop out, and moved files are
