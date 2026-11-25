@@ -71,6 +71,34 @@ anything from AudioPi takes the output back. The volume is shared, so the
 level stays the same at the switch. See
 [Concepts → Hand-over](../concepts/arbitration.md).
 
+## Playing on your phone
+
+In the phone app, the speaker button next to the volume opens **Play on**.
+Pick **This phone** to play the queue on the phone instead of the device's
+speakers; pick the device to bring it back. The music goes on where it was
+both ways, and only one of them plays at a time.
+
+- It's the same queue: every other app and browser shows *Playing on* and
+  the phone's name, and their controls still work.
+- Pause, seek and volume on the phone act at once. The phone's volume
+  buttons are the phone's own volume meanwhile.
+- It keeps playing with the screen locked, and through short gaps in the
+  connection. If the phone is closed, or out of reach for more than 30
+  seconds, the queue waits on the device, paused where it was, so nothing
+  starts playing at home by itself.
+- Tracks from your library and from SoundCloud, Bandcamp, YouTube,
+  Jellyfin and radio play on the phone. The phone always fetches them from
+  the device, also over [AudioPi Anywhere](./web-app.md). A track whose
+  format the phone can't play (WMA, APE, DSD, ALAC on some phones) is
+  skipped, with a notification.
+- Spotify, AirPlay and Bluetooth play on the device's speakers, as always.
+  When one of them starts, the phone stops.
+- Crossfade, volume levelling and the equalizer don't apply on the phone.
+
+::: warning
+Built, but not yet tried on a phone.
+:::
+
 ## Not yet
 
 "Stop after current" in the app (it's in the API), album shuffle and

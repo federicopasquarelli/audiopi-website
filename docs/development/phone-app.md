@@ -89,7 +89,7 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   UI's calls stay relative to the page. In the app they go to the device
   chosen on the first screen, which is kept in the WebView's storage. That
   covers the REST client's `baseUrl`, the WebSocket URL and `apiUrl()`. Any
-  URL to the device built by hand (covers, the listening stream, a path the
+  URL to the device built by hand (covers, a path the
   server returned) goes through `apiUrl()`. Settings → General (*This app*)
   and the connection banner switch to another device.
 - **Origins:** the app's pages are at `http://localhost` on Android
@@ -116,8 +116,8 @@ match.
 
 While the app is open, the phone's volume buttons change the AudioPi's
 volume by 5, and a toast shows the new level instead of Android's volume
-panel. While the phone is listening to the device's music itself, the
-buttons are the phone's own volume again.
+panel. While the phone plays the queue itself, the buttons are the
+phone's own volume again.
 
 `VolumeKeysPlugin.java` takes the keys (`MainActivity.dispatchKeyEvent`
 hands them to it) only while the web UI has turned it on, and turns each
@@ -147,8 +147,8 @@ proxy.
 
 With the screen locked or the app in the background, the volume buttons
 still change the AudioPi's volume while it plays, and Android's volume
-panel shows the AudioPi's level. When it's paused, or the phone is
-listening itself, they're the phone's own volume.
+panel shows the AudioPi's level. When it's paused, or the phone plays the
+queue itself, they're the phone's own volume.
 
 The media session declares remote playback with the device's volume
 (`setPlaybackToRemote` and a `VolumeProvider`), so Android sends it the
@@ -158,9 +158,37 @@ foreground service (`PlaybackService`, type `mediaPlayback`) keeps the app
 running, because Android freezes background apps, and the WebView sending
 the commands with them.
 
+## Playing on the phone
+
+*This phone* plays the queue on the phone ([Playback](../guide/playback.md#playing-on-your-phone)).
+The device's player stays in charge: the phone is a second engine next to
+MPD, told what to play over the engine socket
+([WebSocket](../api/websocket.md#the-engine-socket)).
+
+- `PhonePlayer.java` holds ExoPlayer (Media3) and its own OkHttp socket to
+  the device, so it doesn't depend on the WebView. It's a main-thread
+  singleton that `PhonePlayerPlugin` and `PlaybackService` share.
+- The web UI only starts and stops it: `lib/phonePlayer.ts`, loaded by
+  `usePhone` in the app only. Pause, play, seek and volume pressed on the
+  phone go to ExoPlayer first, then to the device as usual.
+- Each track is fetched from the device (`/api/v1/player/media/{token}`).
+  The current and the next one are in ExoPlayer's playlist, so tracks join
+  gaplessly.
+- Tailnet addresses (`*.ts.net`, `100.64.0.0/10`) go through the tailnet
+  node's loopback proxy. The WebView's proxy setting doesn't cover native
+  code, so OkHttp has its own proxy selector.
+- Audio focus pauses it for a call; unplugging headphones pauses it;
+  `WAKE_MODE_NETWORK` keeps Wi-Fi up with the screen off.
+- A dropped socket doesn't stop it: it plays on and connects again (1 s,
+  doubling to 10 s). Swiping the app away closes the socket cleanly, so the
+  device has the queue, paused.
+- While it plays, the media session's volume is local, and the volume
+  buttons are the phone's.
+
 ## Not done yet
 
-- Listening with the screen off or the app in the background.
+- Playing on the phone has been built, not run on a phone yet.
+- Crossfade and volume levelling on the phone; live HLS radio on the phone.
 - The splash screen: Capacitor's placeholder for now.
 - A signed release build, and iOS.
 - The loopback proxy can be used by other apps on the phone, as with

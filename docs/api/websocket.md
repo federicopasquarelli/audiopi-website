@@ -120,3 +120,45 @@ someone seeks), a new `player.state` brings clients back in step.
 Every command, its parameters, and its REST route: [Commands](./commands.md).
 The web app sends player, queue and network commands over the socket, for
 lower latency while dragging the volume or seek bar.
+
+## The engine socket
+
+`GET /api/v1/player/engine` is a second WebSocket, for a phone playing the
+queue ([Player → Playing on a phone](./rest/player.md#playing-on-a-phone)),
+not for clients. There's no envelope: one JSON object per text frame, each
+with a `type`. The schemas are `FromPhone`, `ToPhone` and `PhoneReport`.
+
+From the phone:
+
+| `type` | Fields | Meaning |
+|---|---|---|
+| `hello` | `id` (the same for an install), `name`, `take`, `state` | First message. `take: true` plays the queue here (another phone playing it gets `release`). `take: false` is coming back after the socket dropped, with what it's doing |
+| `status` | `current`, `status`, `position_ms`, `volume` | What it does now, on each change, not periodically |
+| `advanced` | `current` | The preloaded next track started |
+| `ended` | `current` | The track ended with nothing preloaded |
+| `error` | `item`, `reason` | It can't play `item`: the current one is skipped, a preloaded one dropped |
+
+To the phone (tokens are fetched at `GET /api/v1/player/media/{token}`):
+
+| `type` | Fields | Meaning |
+|---|---|---|
+| `play` | `current`, `next`, `start_ms`, `volume` | Load and play, preloading `next`. `start_ms` is `null` for the start, or live |
+| `set_next` | `next` | Replace the preloaded track (`null`: stop after this one) |
+| `pause`, `resume`, `stop` | `fade_ms` | Fade, then do it |
+| `seek` | `position_ms` | |
+| `volume` | `volume` | 0–100: the player's volume, not the phone's media volume |
+| `go_on` | – | After a `hello` without `take`: what it plays is right |
+| `release` | – | It no longer plays the queue: stop and let go |
+
+```json
+{ "type": "hello", "id": "5f0c…", "name": "Pixel 8", "take": true, "state": null }
+{ "type": "play", "current": "9ad2…", "next": "11fe…", "start_ms": 93000, "volume": 40 }
+{ "type": "status", "current": "9ad2…", "status": "pause", "position_ms": 95120, "volume": 40 }
+```
+
+Dropping the socket doesn't stop the phone: it plays on and connects again
+with `take: false` and its `state`. The device answers `go_on` when that's
+still right, or sends the state it should have (`play`, then `pause` when
+it was paused meanwhile from another client). A phone that closes the
+socket cleanly, or isn't back within 30 s, is gone: the queue waits on the
+device, and a phone coming back later gets `release`.
