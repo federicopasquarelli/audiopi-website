@@ -93,6 +93,8 @@ both ways, and only one of them plays at a time.
   skipped, with a notification.
 - Spotify, AirPlay and Bluetooth play on the device's speakers, as always.
   When one of them starts, the phone stops.
+- If the phone can't reach the AudioPi, or the connection drops, a
+  message says so, and another when it's connected again.
 - Crossfade, volume levelling and the equalizer don't apply on the phone.
 
 ::: warning

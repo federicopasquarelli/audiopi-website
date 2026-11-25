@@ -66,7 +66,9 @@ the phone:
    page opens in the browser: sign in to the same account and connect the
    phone, then come back to the app.
 3. The AudioPis on the network are listed. **Connect** to one. Its address
-   (`http://<name>.<network>.ts.net`) works at home and away.
+   (`http://<name>.<network>.ts.net`) works at home and away. The address
+   screen still offers the last address you typed, so going back to the
+   Pi's home address doesn't mean typing it again.
 
 The phone stays signed in: the node starts with the app. **Sign out** on the
 address screen (Settings → General → *Change device*) removes the phone
@@ -184,6 +186,11 @@ MPD, told what to play over the engine socket
   device has the queue, paused.
 - While it plays, the media session's volume is local, and the volume
   buttons are the phone's.
+- Problems come to the web UI as `problem` events and show as one toast:
+  an AudioPi too old for this (it stops), the device unreachable or the
+  connection lost (it retries, and says when it's back), the queue moved
+  elsewhere, or paused because it's out of audio while offline. A track
+  the phone can't play gets the device's skip notification instead.
 
 ## Not done yet
 
