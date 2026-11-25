@@ -167,20 +167,29 @@ order = 0                    # lower first, among the slot's components
 | `now_playing.main` | Now playing, in the cover's place ✱ |
 | `now_playing.actions` | Now playing's bottom row of buttons |
 | `plugin.page` | The plugin's own page, under its card |
+| `tags.album` | The album tag editor, beside its buttons † |
 
 ✱ These change their place's layout, so a component there says when it
 shows something: it emits `active` (`defineEmits<{ active: [boolean] }>()`,
 true or false, and again whenever it changes), and the place makes room only
 while one is active.
 
+† This place gives its components a second prop, `context`, `{ album_id }`
+(the album being edited), and listens to their `changed` event: a component
+that wrote the album's tags emits it with the `TagEditResult`, and the tag
+editor closes as after its own save (the MusicBrainz plugin's button).
+
 - The files are compiled into the web app, so no plugin code is loaded at
   run time. Each is its own lazy chunk, loaded only while the
   plugin is installed and turned on and its slot is on screen.
-- Each component gets one prop, `plugin` (`PluginInfo`: its status, its
-  settings' values, its view), and is written like the app's own: TypeScript
+- Each component gets the prop `plugin` (`PluginInfo`: its status, its
+  settings' values, its view), plus `context` where its place gives one (†), and is written like the app's own: TypeScript
   without `any`, shadcn-vue components from `@/components/ui`, the app's
   composables (`usePluginLive`, `usePlayer`…), texts through vue-i18n from
-  the manifest's strings (`t('plugin.<id>.<key>')`).
+  the manifest's strings (`t('plugin.<id>.<key>')`, or
+  `usePluginText('<id>')`: `s(key, params)`, `n(key, count)` for plurals,
+  `has(key)`, and `error(e)`, which says a `PluginRequestError` with the
+  plugin's `error.<code>` text when it has one, dots in the code as `_`).
 - `npm run typecheck`, `lint` and `build` cover `plugins/*/ui` too; a test
   checks that the manifest's components and the `ui/*.vue` files match.
 - Only `ui/*.vue` are slot components; put what they share in a subfolder
@@ -249,7 +258,8 @@ packages, resolved to the app's copy so there's one of each.
 | `@lucide/vue` | Icons |
 | `@audiopi/api` | `api` (REST), `Schema<'…'>` types |
 | `@/components/ui/…` | shadcn-vue components, with their default look |
-| `@/composables/…`, `@/lib/…`, `@/components/app/…` | The app's own: `usePluginLive`, `usePlayer`, `lib/format`… |
+| `@/composables/…`, `@/lib/…`, `@/components/app/…` | The app's own: `usePluginLive`, `usePluginEvents`, `usePlugins` (`request`), `usePlayer`, `lib/format`… |
+| `vue-sonner` | `toast`, as the app uses it |
 | `./lib/…` | The plugin's own helpers |
 
 Anything else fails the typecheck and the build. To make another package

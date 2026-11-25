@@ -23,7 +23,7 @@ Open **Library → Sources → Radio**:
 Stations whose stream didn't work at the directory's last check are left
 out. Each station shows its country, codec and bitrate.
 
-Tapping a station plays it, and the stations listed after it follow in the
+A station's ▶ plays it, and the stations listed after it follow in the
 queue: **Next** moves to the next station, like a tuner. Play next, Add to
 queue and Add to playlist work as for anything else, and stations mix with
 your own music in one queue.

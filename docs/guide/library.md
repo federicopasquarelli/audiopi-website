@@ -7,7 +7,9 @@ on the device (`/data/db/library.db`) and browses that, not the disk.
 
 **Settings → Library → Music library** has a folder picker that browses the
 device itself: `/data/music` (internal storage), USB drives under `/media`,
-and so on. Changing the folders starts a scan by itself.
+and so on. Changing the folders starts a scan by itself. Removing one asks
+first: its tracks leave the library with their play history, and playlists
+show them as missing. The files on disk aren't touched.
 
 The setting is `library.roots` (absolute paths, none inside another, at most
 32).

@@ -12,6 +12,38 @@ AudioPi has its own tag editor, built on lofty.
 The fields are title, artist, album, album artist, genre, year, track and
 disc, the same ones the library indexes.
 
+## From MusicBrainz
+
+With the **MusicBrainz** plugin installed (Plugins), the album's tag editor
+has a **MusicBrainz** button: handy for downloads whose tags are a mess.
+
+1. Search for the album's release by name and artist (filled in from the
+   album), or paste a musicbrainz.org release link. The results show each
+   release's date, country, format and track count; the count is marked
+   when it's the album's.
+2. **Use** the right one. Each track's changes are listed (old → new),
+   matched by title, file name, track and disc number and length. Untick a
+   field (genre starts unticked) or a track to leave it as it is. The
+   release's tracks missing from the album, and the album's tracks matching
+   none, are listed too.
+3. **Write** the changes, and confirm. Nothing is written before.
+
+It writes title, artist, album, album artist, year, track, disc and genre,
+and the release's front cover from the [Cover Art Archive](https://coverartarchive.org),
+shown before you write. The cover goes into the tracks that have none;
+tick **Replace covers the files already have** to put it in every track.
+It's embedded in the files: an image file in the album's folder (such as
+`cover.jpg`) is never changed, and still comes first as the album's cover
+in AudioPi.
+
+::: tip What leaves the device
+The album's name and artist are sent to [MusicBrainz](https://musicbrainz.org)
+by the device (not by your browser), at most one request a second; the
+cover is downloaded by the device too. The
+plugin's **Contact** setting (an email or a web page) is sent with them so
+MusicBrainz can reach you; left empty, AudioPi's project page is.
+:::
+
 ## Safe writes
 
 Each file is written to a hidden copy in its own folder, synced to disk,
@@ -35,5 +67,5 @@ takes a moment.
 ## Not yet
 
 Undo, in-place saves for FLAC and AIFF (no copy), cover art, patterns
-(rename files from tags, fill tags from paths), MusicBrainz matching, and
-editing outside the album page.
+(rename files from tags, fill tags from paths), setting a cover from a
+file of your own, and editing outside the album page.

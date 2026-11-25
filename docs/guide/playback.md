@@ -12,7 +12,7 @@ of items cheaply, show the real shuffle order and survive restarts. More in [Con
 | Shuffle | Replaced, with shuffle on | Yes, from a random track |
 | Play next | Inserted right after the current item | Only if nothing was playing |
 | Add to queue | Appended | Only if nothing was playing |
-| Tap a track in a list | Replaced with the whole list (*Play from here*) | Yes, from that track |
+| ▶ on a track in a list | Replaced with the whole list (*Play from here*) | Yes, from that track |
 
 Folders play recursively: subfolders in natural order, each by disc and
 track number, then file name. An artist plays all their albums, oldest first,
@@ -22,7 +22,7 @@ queue, a toast offers **Undo** to bring the previous queue back.
 ## The queue page
 
 The page lists what's up next in the real play order (with shuffle on, the
-shuffled order). Tap an item to play it, drag to reorder, or remove items.
+shuffled order). Use an item's ▶ to play it, drag to reorder, or remove items.
 **Save as playlist** makes a playlist of every item, in play order. Items
 from different sources sit side by side, each labelled with its source.
 

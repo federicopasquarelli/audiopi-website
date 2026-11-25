@@ -12,7 +12,9 @@ GET /api/v1/ws   (Upgrade: websocket)
 
 - Origin check: a handshake whose `Origin` doesn't name the same host as
   `Host` gets HTTP 403 (`cross_origin`). Clients that send no `Origin`
-  (apctl, scripts) are allowed.
+  (apctl, scripts) are allowed, and so are the
+  [phone app](../development/phone-app.md)'s pages (`http://localhost`,
+  `https://localhost`, `capacitor://localhost`).
 - Auth: none yet (open on the LAN).
 - Framing: one JSON object per text frame, UTF-8.
 

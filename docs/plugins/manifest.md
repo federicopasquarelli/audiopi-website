@@ -10,16 +10,20 @@ Unknown keys are rejected.
 | `api` | ✓ | Source Plugin Protocol version: `1` |
 | `kind` | ✓ | `catalogue` \| `receiver` \| `live` \| `service` |
 | `capabilities` | | Any of `browse`, `search`, `queue`, `transport`, `seek`, `metadata`, `volume`, `auto_start`, `record`, `resume`, `lyrics`, `now_playing` ([meanings](../concepts/sources.md#capabilities)) |
+| `search_kinds` | | The kinds of node its search finds one at a time, any of `artist`, `album`, `track`, `playlist`, `station`, `folder`, `input` (needs `search`). Its results go in the Search page's sections of those kinds (Artists, Albums…), each with its icon; left out, it's searched only as a whole, its results under its name in All |
 | `exec` | ✓ | Program name in the plugin's `bin/`. `[a-z][a-z0-9-]*` |
+| `arch` | | The CPUs it runs on, any of `arm64`, `armv7`, `armv6` (Pi Zero / Zero W, 32-bit), `x86_64` (the dev stack); left out: every one. For a plugin whose program needs something with no build for some CPUs (Spotify's Soloist has none for ARMv6). Elsewhere the Plugins page says it isn't available, `install` answers `unsupported`, and an installed one isn't started |
 | `actions` | | Card button names. `[a-z][a-z0-9_]*` |
 | `item_actions` | | View-item button names |
-| `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` |
+| `streams` | | Its audio that its programs don't make, as PipeWire properties a stream must all have, e.g. `[{ "device.api" = "bluez5" }]` ([Writing a receiver](./receivers.md)) |
 | `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
 | `apply` | | `true`: it has an `apply.sh`, run as root with its settings whenever they change ([apply.sh](./packaging.md#apply-sh)) |
-| `permissions` | | What it may do beyond answering the core: `pages` (pages of its own), `notifications` (in the app's bell). Listed on the Plugins page before Install |
+| `permissions` | | What it may do beyond answering the core: `pages` (pages of its own), `notifications` (in the app's bell), `player` (AudioPi's player plays its audio; receivers only), `library.read` and `library.write` (it reads the library, or moves its files, through audiopid's API on the loopback, `Host::api_url`: not enforced yet). Listed on the Plugins page before Install |
 | `[[notifications]]` | | The kinds of notification it posts, each a switch in Settings → Notifications: `kind` (`[a-z][a-z0-9_]*`, unique), `default` (`true` unless given). Needs `notifications`, which needs at least one ([Notifications](./notifications.md)) |
-| `[[ui]]` | | Its own components in the app: `slot` (`home.after_player` \| `home.player_side` \| `now_playing.main` \| `now_playing.actions` \| `plugin.page`), `component` (`ui/<component>.vue`, PascalCase), `order` (default 0) ([Components in the app](./settings-and-view.md#components-in-the-app)) |
-| `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice` \| `folders`), `default` (not for `secret`), `choices` (required for `choice`) |
+| `icon` | | Its icon: its row on the Plugins page and in Library → Sources, its pages' menu entry ([Pages of its own](./pages.md)) and its button in Now playing for `now_playing.main`. One of the app's names (`airplay`, `bluetooth`, `cast`, `cloud`, `cpu`, `disc`, `display`, `download`, `flask`, `globe`, `folders`, `library`, `logs`, `lyrics`, `message`, `music`, `network`, `radio`, `search`, `share`; in `ui/apps/web/src/lib/pluginApps.ts`); another name, or none, shows the plugins' icon |
+| `[[pages]]` | | Pages of its own at `/apps/<id>/<path>`: `path` (`""` for the main one, required; else `[a-z][a-z0-9-]*`, each once), `component` (`ui/<component>.vue`). Needs `pages` ([Pages of its own](./pages.md)) |
+| `[[ui]]` | | Its own components in the app: `slot` (`home.after_player` \| `home.player_side` \| `now_playing.main` \| `now_playing.actions` \| `plugin.page` \| `tags.album`), `component` (`ui/<component>.vue`, PascalCase), `order` (default 0) ([Components in the app](./settings-and-view.md#components-in-the-app)) |
+| `[[settings]]` | | `key` (`[a-z][a-z0-9_]*`, unique), `type` (`switch` \| `text` \| `secret` \| `choice` \| `folder`: one path \| `folders`: paths, both picked with the device's folder picker), `default` (not for `secret`), `choices` (required for `choice`), `group` (`[a-z][a-z0-9_]*`: shown in that group's card), `when` (a `switch` setting listed before it: shown only while it's on) |
 | `[strings.<lang>]` | | Texts per language, below |
 
 Text values are at most 1024 characters with no control characters. A
@@ -33,6 +37,7 @@ each once.
 | `description` | The plugin's line on the Plugins page and its card |
 | `settings.<key>.label`, `settings.<key>.help` | A setting's label and help |
 | `choices.<key>.<value>` | A choice's labels (otherwise the raw value) |
+| `groups.<group>.title`, `groups.<group>.help` | A group of settings' card: its title (required) and help |
 | `actions.<name>` | A button's label (card and item buttons) |
 | `notifications.<kind>.label`, `.help` | A notification kind's switch in Settings → Notifications (required for each kind, in every language) |
 | `note.<key>.title`, `note.<key>.body` | A notification's text, with its `{placeholders}` |

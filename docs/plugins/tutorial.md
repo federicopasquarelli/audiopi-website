@@ -152,6 +152,8 @@ impl Plugin for Radio {
                 duration_ms: 0, // endless
                 art: None,
                 format: None,
+                artist_uri: None, // its artist's node, if it has one: the artist's name links to it
+                album_uri: None,  // its album's node, likewise
             })
             .collect();
         Box::pin(async move { Ok(items) })

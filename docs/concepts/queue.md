@@ -56,8 +56,13 @@ restores it, once, until the next replace.
 
 | File | What | Written |
 |---|---|---|
-| `/data/state/queue.json` | The items and their order | Only when the queue changes |
+| `/data/state/queue.json` | The items and their order: library tracks by their id alone, other sources' items with what their source said of them when queued | Only when the queue changes |
 | `/data/state/playback.json` | Position, volume, modes, whether it was playing, the receiver that held the output | On other changes, and every 30 s while playing |
+
+A library track in the queue always shows its tags as they are now: its
+title, artist, album and cover are read from the library at start and again
+after every change (a tag edit, a rescan), never kept from when it was
+queued. A track deleted while AudioPi was off leaves the queue at start.
 
 After a restart the player comes back paused at the saved position, or
 playing with `playback.resume` on. Whether it should be playing is the

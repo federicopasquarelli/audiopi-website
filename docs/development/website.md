@@ -60,6 +60,10 @@ from the code. Restart `run dev` after regenerating the spec.
 
 ## Writing pages
 
+- Every doc meant for readers lives here: the guide, concepts, the API by
+  area, writing plugins, development. The AudioPi repository keeps only
+  `docs/DESIGN.md`, the API contracts (`docs/api/`), `TODO.md`, and plans and
+  reviews; its `README.md` links here.
 - One topic per page; the sidebar is in `config.ts`.
 - Mark what isn't built yet: `<Badge text="planned" type="warning" />`, or a
   `::: warning` block.

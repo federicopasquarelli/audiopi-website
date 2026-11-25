@@ -38,7 +38,9 @@ The Plugins page lists every plugin, with **Install** for the ones not
 installed. An installed plugin has a switch to turn it off (its program
 stops and it's gone from AudioPi until you turn it on again; its settings
 stay) and its own page with its status, its settings (generated from its
-manifest) and **Uninstall**. Settings are stored in
+manifest) and **Uninstall**, which asks first: uninstalling deletes the
+plugin's settings, sign-ins and data (`/data/plugins/<id>`), so installing it
+again starts from scratch. Settings are stored in
 `/data/config/plugins.toml`. Secret ones, such as an API key, go in
 `/data/config/secrets.toml`, which only the service can read, and the API
 never returns them. Change them with
