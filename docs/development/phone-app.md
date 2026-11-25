@@ -196,7 +196,6 @@ MPD, told what to play over the engine socket
 
 - Playing on the phone has been built, not run on a phone yet.
 - Crossfade and volume levelling on the phone; live HLS radio on the phone.
-- The splash screen: Capacitor's placeholder for now.
 - A signed release build, and iOS.
 - The loopback proxy can be used by other apps on the phone, as with
   Tailscale's own app. It will be limited to the app's WebView.
