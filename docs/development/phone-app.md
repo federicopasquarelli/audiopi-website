@@ -118,7 +118,7 @@ match.
 
 While the app is open, the phone's volume buttons change the AudioPi's
 volume by 5, and a toast shows the new level instead of Android's volume
-panel. While the phone plays the queue itself, the buttons are the
+panel. While the phone plays on itself, the buttons are the
 phone's own volume again.
 
 `VolumeKeysPlugin.java` takes the keys (`MainActivity.dispatchKeyEvent`
@@ -149,8 +149,8 @@ proxy.
 
 With the screen locked or the app in the background, the volume buttons
 still change the AudioPi's volume while it plays, and Android's volume
-panel shows the AudioPi's level. When it's paused, or the phone plays the
-queue itself, they're the phone's own volume.
+panel shows the AudioPi's level. When it's paused, or the phone plays on
+itself, they're the phone's own volume.
 
 The media session declares remote playback with the device's volume
 (`setPlaybackToRemote` and a `VolumeProvider`), so Android sends it the
@@ -162,10 +162,34 @@ the commands with them.
 
 ## Playing on the phone
 
-*This phone* plays the queue on the phone ([Playback](../guide/playback.md#playing-on-your-phone)).
-The device's player stays in charge: the phone is a second engine next to
-MPD, told what to play over the engine socket
-([WebSocket](../api/websocket.md#the-engine-socket)).
+*This phone* plays on the phone ([Playback](../guide/playback.md#playing-on-your-phone)).
+The device keeps a player for each phone, next to its own: the phone's own
+queue, play order, position, modes and volume, saved on the device. That
+player stays in charge and tells the phone what to play over the engine
+socket ([WebSocket](../api/websocket.md#the-engine-socket)); the phone is
+its engine, as MPD is the device player's.
+
+- **The phone's id** (`phone_id`, a random id `PhonePlayer.java` makes once
+  and keeps in the app's preferences) names its player on the device. It's
+  the key to that player, so the API never shows it. The web UI gets it
+  from `phoneId()` in `lib/phonePlayer.ts`, as `usePhone().id`.
+- **The player in view:** `usePlayer` controls one player at a time
+  (`target`): the phone's own while it plays on itself (the app remembers
+  that, so it reopens on it), else the device's. It subscribes to that
+  player's topics, `player:<id>` and `queue:<id>` or `player` and `queue`,
+  and adds `player` to every command it sends
+  ([Commands](../api/commands.md)). Now playing says *On this phone*
+  meanwhile.
+- **Play on** (`OutputPicker.vue`) lists the device, by its name, and
+  *This phone*, never other phones. *This phone* starts `PhonePlayer`,
+  whose `hello` with `take` makes the device send its queue to the phone's
+  player. The device sends `player.transfer` with `to: "device"` and the
+  phone's id as `player` first, so the music doesn't stop meanwhile, then
+  stops `PhonePlayer`. See
+  [Sending the queue](../api/rest/player.md#sending-the-queue).
+- **Settings → Audio → Phones** (`PhonesCard.vue`) lists the phones by a
+  handle the device makes (`GET /phones`, the `phones` topic) and forgets
+  one (`phone.forget`).
 
 - `PhonePlayer.java` holds ExoPlayer (Media3) and its own OkHttp socket to
   the device, so it doesn't depend on the WebView. It's a main-thread
@@ -183,18 +207,26 @@ MPD, told what to play over the engine socket
   `WAKE_MODE_NETWORK` keeps Wi-Fi up with the screen off.
 - A dropped socket doesn't stop it: it plays on and connects again (1 s,
   doubling to 10 s). Swiping the app away closes the socket cleanly, so the
-  device has the queue, paused.
+  phone's player on the device pauses where it was.
 - While it plays, the media session's volume is local, and the volume
   buttons are the phone's.
 - Problems come to the web UI as `problem` events and show as one toast:
   an AudioPi too old for this (it stops), the device unreachable or the
-  connection lost (it retries, and says when it's back), the queue moved
-  elsewhere, or paused because it's out of audio while offline. A track
-  the phone can't play gets the device's skip notification instead.
+  connection lost (it retries, and says when it's back), released (another
+  socket of the same phone took over, or the phone was forgotten), or
+  paused because it's out of audio while offline. A track the phone can't
+  play is a toast too (`player.skipped` on its own player's topic): the
+  device's notifications are about the device's player only.
 
 ## Not done yet
 
-- Playing on the phone has been built, not run on a phone yet.
+- Playing on the phone has been built, not run on a phone yet, nor two
+  phones on one device.
+- A ninth phone is refused by the device (the engine socket closed with
+  `too_many_phones`), but the app reads that as the device being
+  unreachable and keeps retrying.
+- Lyrics and the cover's colours follow the device's player only, and a
+  phone's own player has no notifications.
 - Crossfade and volume levelling on the phone; live HLS radio on the phone.
 - A signed release build, and iOS.
 - The loopback proxy can be used by other apps on the phone, as with

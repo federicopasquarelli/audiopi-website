@@ -33,6 +33,7 @@ plugin's are kept when you uninstall it, for when you install it again.
 | Queue finished | ✓ | The queue played to its end by itself (not when you press stop) |
 | Queue changed | | Tracks were added, removed or moved, from any app; once a burst of changes is over, so adding an album is one notification |
 | Tracks skipped | ✓ | Tracks in the queue couldn't be played (a missing file, a stream that failed) and were skipped |
+| Phone took over | ✓ | A phone sent its queue to the AudioPi while another queue was playing there ([Playing on your phone](./playback.md#playing-on-your-phone)) |
 | Plugin installed | ✓ | A plugin you installed is ready |
 | Plugin problems | ✓ | A plugin couldn't be installed, uninstalled or set up, or stopped working |
 | Settings reset | ✓ | At start, the settings file couldn't be read: AudioPi started with its defaults and kept the old file aside |
@@ -45,5 +46,9 @@ plugin's are kept when you uninstall it, for when you install it again.
 | [System information](./system-info.md) | Power supply too weak, Processor too hot, Storage almost full |
 | [Spotify](./spotify.md) | Spotify Soloist expiring; Spotify Soloist updated (off) |
 | Soulseek | Downloads finished or failed, folders finished, new messages, the connection lost or back; someone downloaded from you and searches finished (both off) |
+
+The queue's notifications are about the AudioPi's own queue: a phone
+playing its own queue gets none of them (a track it skips is a message on
+that phone).
 
 Plugins add their own. To write one, see [Notifications](../plugins/notifications.md).

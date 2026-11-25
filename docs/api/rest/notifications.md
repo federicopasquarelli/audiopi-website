@@ -47,6 +47,7 @@ didn't declare is refused.
 | `queue_finished` | on | `queue_finished` (`tracks`): the queue played to its end by itself (`queue.ended`) |
 | `queue_changed` | off | `queue_changed` (`tracks`): items or their order changed, 3 s after a burst of changes ends |
 | `tracks_skipped` | on | `track_skipped`, `tracks_skipped` (`title` of the first, `reason`, `count`) |
+| `player_taken_over` | on | `player_taken_over` (`name`, the phone's; `device`, the device's name): a phone sent its queue onto the device while it played another sender's (`player.taken_over`) |
 | `plugin_installed` | on | `plugin_installed` (`plugin`, its name) |
 | `plugin_failed` | on | `plugin_install_failed`, `plugin_uninstall_failed`, `plugin_apply_failed`, `plugin_stopped` (`plugin`, `error`) |
 | `settings_reset` | on | `settings_reset` (`file`, where the unreadable settings file was moved; `reason`) |

@@ -8,7 +8,7 @@ parameters and responses).
 |---|---|
 | [System and settings](./system.md) | Device info, settings, device folders, reboot and shutdown |
 | [Library](./library.md) | Scans, albums, artists, genres, folders, search, history, covers, tags |
-| [Player](./player.md) | Transport, seek, shuffle, repeat, volume, receivers |
+| [Player](./player.md) | Transport, seek, shuffle, repeat, volume, receivers, playing on a phone, sending the queue, phones |
 | [Queue](./queue.md) | Replace, add, undo, jump, move, remove, clear, save |
 | [Playlists](./playlists.md) | User playlists of any source |
 | [Sources](./sources.md) | Every source, browsing, search, sign-in, source art |

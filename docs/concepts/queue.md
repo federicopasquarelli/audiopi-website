@@ -12,6 +12,12 @@ gapless playback (MPD in consume mode, files added by absolute path).
 | Persistence | Queue, position and modes survive restarts |
 | Undo | A replaced queue can be restored |
 
+That's the device's own player. Each phone that plays on itself gets a
+player of its own on the device, with its own queue, and its phone is
+its engine instead of MPD. Switching between the device and a phone copies
+the queue across. See [Playing on your phone](../guide/playback.md#playing-on-your-phone)
+and [Sending the queue](../api/rest/player.md#sending-the-queue).
+
 ## Items
 
 The queue stores URIs and what to show for each (title, artist, album,

@@ -92,8 +92,10 @@ followed by fresh snapshots of those topics. Replace your state for them.
 | Topic | Events | Snapshot |
 |---|---|---|
 | `system` | `settings.changed` (the full `Settings`) | – (always delivered) |
-| `player` | `player.state` (`PlayerState`): once per change, after it took place, with MPD's position; nothing while nothing changes. A position within 1 s of the interpolated one isn't a change; a seek always is. `player.skipped` (`Skipped`): items their sources couldn't play | `player.state` |
-| `queue` | `queue.changed` (`QueueView`: the queue without its items; they're paged from `GET /queue/items`, reloaded when the `version` changes), `queue.ended` (`QueueEnded`: `total`; it played to its end by itself, not on stop) | `queue.changed` |
+| `player` | The device's player. `player.state` (`PlayerState`): once per change, after it took place, with the position of what plays; nothing while nothing changes. A position within 1 s of the interpolated one isn't a change; a seek always is. `player.skipped` (`Skipped`): items their sources couldn't play. `player.taken_over` (`TakenOver`: `name`): a phone sent its queue onto the device while it played another sender's; `queue.undo` brings that one back | `player.state` |
+| `queue` | The device's queue. `queue.changed` (`QueueView`: the queue without its items; they're paged from `GET /queue/items`, reloaded when the `version` changes), `queue.ended` (`QueueEnded`: `total`; it played to its end by itself, not on stop) | `queue.changed` |
+| `player:<id>`, `queue:<id>` | A phone's own player and queue (`<id>`: the phone's own id, used by that phone only): the same events as `player` (but `player.taken_over`) and `queue`. Empty until the phone has connected since the device started | `player.state`, `queue.changed` |
+| `phones` | `phones.changed` (`PhonesState`: each phone's `handle`, `name`, `connected`, `last_seen_ms`; never a phone's own id), when a phone is added, forgotten, connects or goes | `phones.changed` |
 | `library` | `library.scan` (`ScanStatus`, at most every 250 ms while scanning, and at the end), `library.changed` (`LibraryStats`, after a scan or tag edit changed tracks), `library.played` (`Played`), `library.history` (`HistoryPruned`), `library.playlist` (`PlaylistChanged`; `playlist` is `null` once deleted) | `library.scan` |
 | `cover` | `cover.palette` (`CoverPalette`: `art` and six `#rrggbb` `colors`, or `null`), when the playing track's cover URL changes, any source | the latest |
 | `lyrics` | `lyrics.changed` (`TrackLyrics`: `uri`, `status` (`off`, `found`, `not_found`, `failed`), `provider`, `synced` (`{time_ms, text}[]`), `plain`), once per track with its answer, again only if the answer changes, any source | the latest |
@@ -105,7 +107,8 @@ followed by fresh snapshots of those topics. Replace your state for them.
 | `plugin:<id>` | `plugin.live` (`PluginLive`: a plugin's live values, `sections` of labelled, typed `facts`), only for plugins with `live` in their manifest. The plugin measures only while some client is subscribed: subscribe while its page is open | the latest |
 
 Planned topics (`downloads`, `import`, `search:<id>`…) register when their
-modules land. Topic families take a suffix, such as `plugin:<id>`.
+modules land. Topic families take a suffix, such as `plugin:<id>` or
+`player:<id>`.
 
 ## Why there are no position ticks
 
@@ -123,16 +126,20 @@ lower latency while dragging the volume or seek bar.
 
 ## The engine socket
 
-`GET /api/v1/player/engine` is a second WebSocket, for a phone playing the
-queue ([Player → Playing on a phone](./rest/player.md#playing-on-a-phone)),
+`GET /api/v1/player/engine` is a second WebSocket, for a phone playing its
+own player ([Player → Playing on a phone](./rest/player.md#playing-on-a-phone)),
 not for clients. There's no envelope: one JSON object per text frame, each
 with a `type`. The schemas are `FromPhone`, `ToPhone` and `PhoneReport`.
+The first frame must be `hello`. Anything else closes the socket (close
+code 1008, reason `hello_first`), and so do an `id` that can't be a
+phone's (letters, digits and `-`, at most 64: `bad_id`) and a new phone
+past the 8 a device keeps (`too_many_phones`).
 
 From the phone:
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `hello` | `id` (the same for an install), `name`, `take`, `state` | First message. `take: true` plays the queue here (another phone playing it gets `release`). `take: false` is coming back after the socket dropped, with what it's doing |
+| `hello` | `id` (the same for an install), `name`, `take`, `state` | First message. Loads (or creates) the phone's own player, by `id`, and attaches the socket to it (another socket of the same phone still open gets `release`). `take: true`: send me the device's queue (`player.transfer` from the device to this phone, once the socket is attached). `take: false`: play on with my own player's queue, e.g. coming back after the socket dropped, with what it's doing |
 | `status` | `current`, `status`, `position_ms`, `volume` | What it does now, on each change, not periodically |
 | `advanced` | `current` | The preloaded next track started |
 | `ended` | `current` | The track ended with nothing preloaded |
@@ -148,7 +155,7 @@ To the phone (tokens are fetched at `GET /api/v1/player/media/{token}`):
 | `seek` | `position_ms` | |
 | `volume` | `volume` | 0–100: the player's volume, not the phone's media volume |
 | `go_on` | – | After a `hello` without `take`: what it plays is right |
-| `release` | – | It no longer plays the queue: stop and let go |
+| `release` | – | Stop and let go: another socket of the same phone took over, or the phone was forgotten |
 
 ```json
 { "type": "hello", "id": "5f0c…", "name": "Pixel 8", "take": true, "state": null }
@@ -165,5 +172,6 @@ sends the state it should have (`play`, then `pause` when it was paused
 meanwhile from another client). The device pings every 10 s and drops a
 socket it hasn't heard from in 25 s, so a phone that left the network is
 noticed; the phone should ping too. A phone that closes the
-socket cleanly, or isn't back within 30 s, is gone: the queue waits on the
-device, and a phone coming back later gets `release`.
+socket cleanly, or isn't back within 30 s, is gone: its player pauses where
+it was and waits on the device for the phone's next `hello`, which gets the
+track loaded and paused (or, with a `state`, what it missed).

@@ -1,5 +1,9 @@
 # Queue
 
+Every queue route, reads included, takes `?player=` as the
+[player's](./player.md) do: left out, the device's queue; a phone's own id,
+that phone's own queue (pushed on `queue:<id>`).
+
 `GET /queue` → `QueueView`: the queue without its items. `version`
 (increases with every change), `total` (items), `current` (play-order
 position of the current item; the ones before it have played) and
@@ -62,6 +66,11 @@ queue.
 The queue is saved to `/data/state/queue.json` when it changes; position and
 volume to `/data/state/playback.json`. After a restart the player is paused
 at the saved position (playing, with `playback.resume`).
+
+A phone's own queue is saved the same way, in `/data/state/phones/<id>/`,
+until the phone is forgotten. It's described again when the phone connects:
+items that left the library are dropped, the rest show their tags now. A
+reset of the library index empties the phones' saved queues.
 
 ## Endpoints
 
