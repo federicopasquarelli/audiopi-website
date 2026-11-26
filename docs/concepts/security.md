@@ -35,8 +35,12 @@
   prints them.
 - Wi-Fi passwords in a preseed (planned) will be moved off the FAT boot
   partition when AudioPi first starts.
-- Soloist's API key is passed on its command line (there's no other way), so
-  it's visible in `ps` to users of the device.
+- Soloist's API key is passed on its command line (Soloist takes it no
+  other way), so it's visible in `ps` to every local user, system daemons
+  included. This is accepted: processes running as `audiopi` can read
+  `secrets.toml` anyway, and the SSH user has sudo. Hiding other users'
+  processes (`hidepid` on `/proc`) was rejected for now; it's revisited if
+  Soloist adds another way to pass the key.
 
 ## Licensing as a boundary
 

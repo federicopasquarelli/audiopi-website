@@ -47,9 +47,13 @@ asks for the next page until `total` stops growing.
 
 ## Search
 
-`GET /sources/{id}/search?q=&offset=&limit=` → `NodePage`, for a source whose
-`capabilities` include `search`. Nodes with children (an artist, "every
-playlist matching…") are browsed with `/browse`. `400` without `q`, `503` for
+`GET /sources/{id}/search?q=&kind=&offset=&limit=` → `NodePage`, for a source
+whose `capabilities` include `search`. Nodes with children (an artist, "every
+playlist matching…") are browsed with `/browse`. With `kind` (`artist`,
+`album`, `track`, `playlist`, `station`…), only nodes of that kind, no
+folders: what the Search page's sections list. A source answers it for the
+kinds in its manifest's `search_kinds` (in `GET /sources`); for any other
+kind the page is empty (`total` 0). `400` without `q`, `503` for
 a source that can't search (or not now). Reads only, so REST only.
 
 ## Sign-in

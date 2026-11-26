@@ -19,6 +19,7 @@ Unknown keys are rejected.
 | `live` | | `true`: its page shows live values, measured while someone has it open ([Live values](./settings-and-view.md#live-values)) |
 | `apply` | | `true`: it has an `apply.sh`, run as root with its settings whenever they change ([apply.sh](./packaging.md#apply-sh)) |
 | `permissions` | | What it may do beyond answering the core: `pages` (pages of its own), `notifications` (in the app's bell), `player` (AudioPi's player plays its audio; receivers only), `library.read` and `library.write` (it reads the library, or moves its files, through audiopid's API on the loopback, `Host::api_url`), `player.control` (it controls the player, e.g. the volume, the same way): these three not enforced yet. Listed on the Plugins page before Install |
+| `disclaimer` | | `true`: the user must accept its disclaimer before it's installed (a dialog on Install; `plugins.install` refuses it without `accept_disclaimer`). It's also shown at the bottom of its page. Needs the `disclaimer.title` and `disclaimer.body` strings |
 | `[[notifications]]` | | The kinds of notification it posts, each a switch in Settings → Notifications: `kind` (`[a-z][a-z0-9_]*`, unique), `default` (`true` unless given). Needs `notifications`, which needs at least one ([Notifications](./notifications.md)) |
 | `icon` | | Its icon: its row on the Plugins page and in Library → Sources, its pages' menu entry ([Pages of its own](./pages.md)) and its button in Now playing for `now_playing.main`. One of the app's names (`airplay`, `bluetooth`, `cast`, `cloud`, `cpu`, `disc`, `display`, `download`, `flask`, `globe`, `folders`, `library`, `logs`, `lyrics`, `message`, `music`, `network`, `radio`, `search`, `share`; in `ui/apps/web/src/lib/pluginApps.ts`); another name, or none, shows the plugins' icon |
 | `[[pages]]` | | Pages of its own at `/apps/<id>/<path>`: `path` (`""` for the main one, required; else `[a-z][a-z0-9-]*`, each once), `component` (`ui/<component>.vue`). Needs `pages` ([Pages of its own](./pages.md)) |
@@ -40,6 +41,7 @@ each once.
 | `groups.<group>.title`, `groups.<group>.help` | A group of settings' card: its title (required) and help |
 | `actions.<name>` | A button's label (card and item buttons) |
 | `notifications.<kind>.label`, `.help` | A notification kind's switch in Settings → Notifications (required for each kind, in every language) |
+| `disclaimer.title`, `disclaimer.body` | Its disclaimer (manifest `disclaimer`): the title, and the text, paragraphs apart by a blank line (`\n\n`). Required in `en`; give them in every language |
 | `note.<key>.title`, `note.<key>.body` | A notification's text, with its `{placeholders}` |
 | anything else | Keys the plugin's `View` and `Live` use (`ready_help`…), with `{placeholders}` |
 

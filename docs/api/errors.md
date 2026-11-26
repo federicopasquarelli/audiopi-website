@@ -26,6 +26,7 @@ and `message` come in an `error` reply.
 | 409 | `installed` / `not_installed` | Plugin install / uninstall in the wrong state |
 | 422 | `unknown_setting` | A settings key that doesn't exist (a typo) |
 | 422 | `invalid_setting` | A settings value that breaks a rule |
+| 422 | `disclaimer_not_accepted` | Installing a plugin with a disclaimer without `accept_disclaimer: true` |
 | 422 | `invalid_params` | A parameter that breaks a rule (SSID length, playlist name, plugin setting, a `player.transfer` between two phones) |
 | 422 | `invalid_tags` | A tag value that breaks a rule |
 | 422 | `invalid_secret` | An empty or multi-line API key |

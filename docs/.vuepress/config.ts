@@ -92,7 +92,7 @@ export default defineUserConfig({
         },
         {
           text: 'Streaming and receivers',
-          children: ['/guide/spotify', '/guide/airplay', '/guide/bluetooth', '/guide/soundcloud', '/guide/bandcamp', '/guide/radio'],
+          children: ['/guide/spotify', '/guide/airplay', '/guide/bluetooth', '/guide/soundcloud', '/guide/bandcamp', '/guide/jellyfin', '/guide/radio'],
         },
         {
           text: 'System',

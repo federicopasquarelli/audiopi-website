@@ -74,6 +74,8 @@ In the plugin's card:
 - I2C bus: 1 is the header's pins 3 and 5. Leave it unless you've wired the
   display to another bus.
 - Upside down: for a display mounted the other way up.
+- Negative: a lit background with dark letters. More of the screen is lit,
+  so it wears a little faster.
 - Brightness: low, medium or high.
 - Announce the next song: on by default; turn it off to keep the album on
   screen.
