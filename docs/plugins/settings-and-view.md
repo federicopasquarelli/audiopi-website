@@ -78,10 +78,12 @@ self.host.view(View {
         id: "phone-1".into(),
         title: "Ana's phone".into(),               // shown as it is
         subtitle: Some(Text::new("last_seen")),
-        icon: Some("phone".into()),                // phone, computer, speaker…
-        actions: vec!["forget".into()],
+        icon: Some("phone".into()),                // phone, computer, speaker, remote
+        actions: vec!["forget".into()],            // in the row's ⋮ menu
+        button: None,                              // or one of them as a button on the row
     }],
     actions: None,
+    ..View::default()
 });
 ```
 
@@ -102,8 +104,38 @@ Two more parts, for sign-ins and the like:
   `actions` so it doesn't also show as a button.
 
 `actions` picks which of the card's buttons show now, for buttons that only
-make sense at times (Bluetooth shows `pair` or `stop_pairing`). `None` shows
+make sense at times (Bluetooth shows `search` or `stop_search`). `None` shows
 every one.
+
+For more than one list, or buttons that belong under a list, send `lists`:
+titled lists shown after the rest of the view, in order, each with a text
+for when it's empty and its own buttons under it. Send `actions: Some(vec![])`
+then, so no buttons show above them. Bluetooth's card is Paired devices with
+Search devices under it, then Available while it searches, each found device
+with a Pair button on its row:
+
+```rust
+use ap_plugin_sdk::{Text, View, ViewItem, ViewList};
+
+self.host.view(View {
+    actions: Some(vec![]),
+    lists: vec![
+        ViewList {
+            title: Some(Text::new("paired_devices")),
+            items: paired,                         // Vec<ViewItem>
+            empty: Some(Text::new("no_devices")),
+            actions: vec!["search".into()],        // buttons under the list
+        },
+        ViewList {
+            title: Some(Text::new("available")),
+            items: found,                          // each with button: Some("pair".into())
+            empty: Some(Text::new("nothing_found")),
+            actions: vec![],
+        },
+    ],
+    ..View::default()
+});
+```
 
 `Text` is a key from the manifest's `strings` plus values for its
 `{placeholders}`. The web app merges each plugin's strings into vue-i18n under

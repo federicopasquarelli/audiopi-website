@@ -53,27 +53,37 @@ api = 1
 kind = "receiver"
 capabilities = ["transport", "volume", "metadata"]
 exec = "audiopi-plugin-bluetooth"
-# The view shows whichever applies: `pair` or `stop_pairing` (receiving),
-# `scan` or `stop_scan` (sending).
-actions = ["pair", "stop_pairing", "scan", "stop_scan"]
-item_actions = ["connect", "disconnect", "forget"]
+# Under Paired devices, whichever applies.
+actions = ["search", "stop_search"]
+# A found device's Pair; a paired one's Connect, Disconnect, Forget.
+item_actions = ["pair", "connect", "disconnect", "forget"]
 # A phone's audio is made by PipeWire's Bluetooth plugin, not by this
 # plugin's program: it's claimed for the audio switch by its properties.
 streams = [{ "device.api" = "bluez5" }]
+
+[[settings]]
+key = "audio"
+type = "switch"
+default = true
+group = "audio"            # a card of its own: groups.audio.title
 
 [[settings]]
 key = "mode"
 type = "choice"
 choices = ["receive", "send"]
 default = "receive"
+group = "audio"
+when = "audio"             # shown while the `audio` switch is on
 
 [strings.en]
 description = "Play from a phone, tablet or computer over Bluetooth…"
-settings.mode.label = "Bluetooth audio"
+groups.audio.title = "Bluetooth audio"
+settings.audio.label = "Bluetooth audio"
+settings.mode.label = "Mode"
 choices.mode.receive = "Receive: play from a phone to AudioPi"
 choices.mode.send = "Send: play from AudioPi to a speaker or headphones"
-actions.pair = "Pair a new device"
-pairing = "Visible as “{name}” for 2 minutes: …"
+actions.search = "Search devices"
+searching_visible = "Searching for 2 minutes. Phones and computers: … pick “{name}”. …"
 # …
 
 [strings.it]
