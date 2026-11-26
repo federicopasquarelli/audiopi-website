@@ -28,6 +28,18 @@ then, use a [dev AudioPi](#a-dev-audiopi) below.
 To update, run the same command again. Your settings, library and plugins
 stay.
 
+## Turning the Pi off
+
+On a Pi 4 or Pi 5, the installer changes one setting of the Pi's bootloader
+(`POWER_OFF_ON_HALT=1` in its EEPROM, from the next reboot). After you shut
+AudioPi down, the Pi then turns everything off: an LED, a display or a HAT
+on its pins goes dark, and it draws almost no power. To turn a Pi 5 back
+on, press its power button. A Pi 4 has none: unplug its power and plug it
+in again.
+
+A Pi 5's light still turns red while it's off: that's the Pi's own, and it
+can't be turned off.
+
 ## Uninstall
 
 ```sh
@@ -37,7 +49,8 @@ sudo /opt/audiopi/uninstall.sh --purge   # deletes /data too, and the packages A
 
 It uninstalls the plugins first (BlueZ, shairport-sync, Samba…), puts your
 saved Wi-Fi networks back where Raspberry Pi OS keeps them, removes
-AudioPi's files and restores the ones it had replaced. `--purge` asks before
+AudioPi's files and restores the ones it had replaced, and the bootloader's
+setting as it was. `--purge` asks before
 deleting `/data`, which may hold music you copied in. Reboot afterwards.
 
 ## A dev AudioPi

@@ -16,7 +16,8 @@ A plugin can also be a **service** (`kind = "service"`). It has no music of
 its own and isn't listed under Library → Sources; it adds something to what
 plays. [Lyrics](../guide/lyrics.md), the
 [OLED display](../guide/oled-display.md), the
-[rotary encoder](../guide/rotary-encoder.md) and
+[rotary encoder](../guide/rotary-encoder.md), the
+[power LED](../guide/power-led.md) and
 [System information](../guide/system-info.md) are services.
 
 ## Capabilities
