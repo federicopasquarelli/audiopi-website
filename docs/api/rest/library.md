@@ -63,7 +63,7 @@ ETag, so browsers fetch the new thumbnails. WebSocket: `library.refresh_art`.
 
 - `GET /library/albums/{id}/tags`, `GET /library/tracks/{id}/tags` →
   `TrackTags` read from the files (nothing filled in: an untagged title is
-  `null`). `422 unreadable` if a file can't be read.
+  `null`; `has_cover`: the tag holds a picture). `422 unreadable` if a file can't be read.
 - `POST /library/tags` with `{"tracks": [ids…], "changes": {…}}` (1–1000
   tracks, the same changes to each). In `changes`, a field left out stays,
   `null` or `""` removes it, a value replaces it. Text is trimmed, one line,
@@ -77,6 +77,34 @@ The result (`TagEditResult`) has `tracks` as the index has them now, and
 `failed` (`{id, code, message}`; `read_only`, `unreadable`, `failed`) for
 files that couldn't be written. Changing an album's title or album artist
 gives its tracks a new album id. WebSocket: `library.edit_tags`.
+- `POST /library/tags/batch` with `{"edits": [{"track": id, "changes": {…}}, …]}`
+  (1–1000 edits, each track once): each track its own changes, e.g. a
+  MusicBrainz release's titles and numbers. Every file is written once and
+  the index updated once for all of them, so an album regroups once. The
+  same `TagEditResult`, its `tracks` in the edits' order. An edit's
+  `"cover": {"source": "<id>", "key": "<key>"}` (an image that source
+  serves at `/sources/{source}/art/{key}`, JPEG or PNG) replaces the file's
+  embedded front cover. WebSocket: `library.edit_tags_batch`.
+
+## Moving files
+
+- `GET /library/tracks?dir=&offset=&limit=` → `Page<TrackFile>`: the tracks
+  under a folder (inside a library folder), by path, with their tags as the
+  index has them and nothing filled in. For tools that file music by tags.
+- `POST /library/move` with `{"moves": [{"from", "to", "copy"?}…], "stop_at"?: [folders]}`
+  (1–500 files, in that order). Paths are absolute, inside a library
+  folder; nothing is ever overwritten. `copy: true` leaves `from` in place.
+
+```json
+{ "moves": [{ "from": "/data/music/dl/01.flac", "to": "/data/music/Low/2001 - Things We Lost/01 Monkey.flac" }], "stop_at": ["/data/music"] }
+```
+
+A moved track keeps its id: its plays, playlists and queue entries follow
+it. Folders a move leaves empty are removed, up to a library folder or one
+in `stop_at`. The result (`MoveResult`) has `moved`, `failed` (`{from, to,
+code, message}`; `exists`, `not_found`, `outside_library`, `invalid`,
+`read_only`, `io`) and `removed_dirs`. It waits for a running scan.
+WebSocket: `library.move`.
 
 ## Endpoints
 

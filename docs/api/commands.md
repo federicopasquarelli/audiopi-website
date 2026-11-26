@@ -24,10 +24,19 @@ apctl cmd player.volume '{"volume": 40}'
 :::
 
 The WebSocket reply is an `ack` whose `result` is what the REST route
-returns (`PlayerState`, `QueueView`, `Settings`, `NetworkState`,
+returns (`PlayerState`, `QueueView`, `Settings`, `NetworkState`, `PhonesState`,
 `PluginInfo`, `PlaylistSummary`…), or an `error` with the REST route's
 `code`. Commands without parameters leave `params` out. Commands on one
 resource (`playlists.rename`, `plugins.install`) take its `id` in `params`.
+
+Player and queue commands act on the device's player. A `player` next to
+`command` picks another: a phone's own id, for that phone's own player
+(only the phone app sends it, see [Player](./rest/player.md#playing-on-a-phone)).
+Other commands ignore it.
+
+```json
+{ "id": 9, "op": "command", "player": "5f0c…", "command": { "name": "player.transfer", "params": { "to": "device" } } }
+```
 
 ## Every command
 
@@ -41,11 +50,14 @@ Generated from the spec's `Command` schema:
 |---|---|
 | `bad_request` | Parameters of the wrong shape, or an unknown command |
 | `not_found` | An unknown queue item, album, folder, track, source, plugin or playlist |
-| `queue_empty`, `nothing_playable`, `player_unavailable` | Player and queue commands |
+| `queue_empty`, `nothing_playable`, `player_unavailable` | Player and queue commands (`not_found`: an unknown `player` too) |
+| `invalid_params`, `not_found`, `phone_not_connected` | `player.transfer` (`invalid_params`: between two phones; `not_found`: an unknown `to`) |
+| `not_found` | `phone.forget` (an unknown handle) |
 | `unknown_setting`, `invalid_setting`, `internal` | `settings.patch` |
 | `no_wifi`, `busy`, `invalid_params`, `network_error` | Network commands |
 | `busy`, `reboot_failed` / `shutdown_failed` | `system.reboot`, `system.shutdown` |
 | `invalid_secret`, `source_failed`, `source_unavailable` | `sources.login`, `sources.logout` |
 | `busy`, `installed`, `not_installed`, `invalid_params`, `plugin_failed` | Plugin commands |
-| `invalid_tags` | `library.edit_tags` (files that can't be written are in its result's `failed`) |
+| `invalid_tags` | `library.edit_tags`, `.edit_tags_batch` (files that can't be written are in its result's `failed`) |
+| `bad_request` | `library.move` with no moves or more than 500 (moves that can't be made are in its result's `failed`) |
 | `invalid_params`, `queue_empty` | Playlist commands, `queue.save` |

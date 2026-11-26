@@ -21,7 +21,7 @@ back button, bookmarks and shared links work.
 | Home | The player (cover, track, artist, album and year, seek bar, controls), recently played and recently added albums |
 | Library | The sections (albums, artists, folders, genres, playlists, sources), recently played tracks and recently added albums. See [Library](./library.md) |
 | Search | The library and every source that can search, in sections (artists, albums, tracks, playlists, stations), each result with its source's icon. See [Search](./search.md) |
-| Now playing | The cover, track, source, seek bar, volume, shuffle and repeat, over a fluid background in the cover's colours |
+| Now playing | The cover, track, source, the audio quality with the source's icon, seek bar, volume, shuffle and repeat, over a fluid background in the cover's colours |
 | Queue | Up next in the real play order: drag to reorder, remove, jump, Save as playlist |
 | Settings | Typed cards in tabs: General, Network, Audio, Library |
 | Plugins | Every plugin with Install / Uninstall, and the installed ones' status and settings |

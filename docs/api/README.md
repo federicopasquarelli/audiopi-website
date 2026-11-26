@@ -38,6 +38,7 @@ debug builds also serve Swagger UI at `/api/docs`.
 | Position | No per-second ticks: `position_ms` was true at `position_ts`; clients add the time since while playing |
 | Versioning | `/api/v1`; changes within v1 are additive only. Clients ignore unknown fields and event types. Breaking changes need `/api/v2` |
 | Auth | None yet: open on the LAN, with a WebSocket `Origin` check. Optional password and scoped tokens are planned |
+| CORS | Only for the [phone app](../development/phone-app.md)'s pages (`http://localhost`, `https://localhost`, `capacitor://localhost`), on the REST API and the WebSocket; other sites' pages get no CORS headers |
 
 ## Areas
 

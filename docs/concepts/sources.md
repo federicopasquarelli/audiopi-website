@@ -15,7 +15,9 @@ and the web app know nothing about any particular one.
 A plugin can also be a **service** (`kind = "service"`). It has no music of
 its own and isn't listed under Library → Sources; it adds something to what
 plays. [Lyrics](../guide/lyrics.md), the
-[OLED display](../guide/oled-display.md) and
+[OLED display](../guide/oled-display.md), the
+[rotary encoder](../guide/rotary-encoder.md), the
+[power LED](../guide/power-led.md) and
 [System information](../guide/system-info.md) are services.
 
 ## Capabilities
@@ -37,6 +39,7 @@ source doesn't support are disabled (not hidden, so the layout doesn't jump).
 | `resume` | Can take its playback back by itself after a restart |
 | `lyrics` | Finds the lyrics of its own tracks, or of any source's if it's a service |
 | `now_playing` | Is told what the player plays, whatever its source: a display, a scrobbler |
+| `indexed` | Describes its items from an index of its own on the device: the queue keeps only their URIs and asks it again for what to show. The library has it; not for plugins |
 
 ## URIs
 

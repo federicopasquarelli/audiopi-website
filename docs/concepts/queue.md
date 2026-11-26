@@ -12,6 +12,12 @@ gapless playback (MPD in consume mode, files added by absolute path).
 | Persistence | Queue, position and modes survive restarts |
 | Undo | A replaced queue can be restored |
 
+That's the device's own player. Each phone that plays on itself gets a
+player of its own on the device, with its own queue, and its phone is
+its engine instead of MPD. Switching between the device and a phone copies
+the queue across. See [Playing on your phone](../guide/playback.md#playing-on-your-phone)
+and [Sending the queue](../api/rest/player.md#sending-the-queue).
+
 ## Items
 
 The queue stores URIs and what to show for each (title, artist, album,
@@ -56,8 +62,13 @@ restores it, once, until the next replace.
 
 | File | What | Written |
 |---|---|---|
-| `/data/state/queue.json` | The items and their order | Only when the queue changes |
+| `/data/state/queue.json` | The items and their order: library tracks by their id alone, other sources' items with what their source said of them when queued | Only when the queue changes |
 | `/data/state/playback.json` | Position, volume, modes, whether it was playing, the receiver that held the output | On other changes, and every 30 s while playing |
+
+A library track in the queue always shows its tags as they are now: its
+title, artist, album and cover are read from the library at start and again
+after every change (a tag edit, a rescan), never kept from when it was
+queued. A track deleted while AudioPi was off leaves the queue at start.
 
 After a restart the player comes back paused at the saved position, or
 playing with `playback.resume` on. Whether it should be playing is the

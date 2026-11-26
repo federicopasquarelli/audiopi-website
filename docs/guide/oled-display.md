@@ -39,19 +39,24 @@ and the DAC's chip sit on the same bus at different addresses.
 ## What it shows
 
 ```text
-▶ [#3]          1:23/4:05
+▶ [#3] ♫        1:23/4:05
 Title of the song
 Artist
 Album · 1999
 [██████░░░░░░░░░░░░░░░░░]
 ```
 
-- The top line: playing or paused, the track number in a white box, and the
-  position. Radio streams have no length, so only the time played shows, with
+- The top line: playing or paused, the track number in a white box, a small
+  icon of the source playing (the library, the radio, Spotify, Bluetooth,
+  AirPlay…, the same as in the app), and the position. Radio streams have no length, so only the time played shows, with
   no bar.
 - A line too long for the screen waits a moment, then scrolls.
 - Shuffle and repeat show as small icons at the right of the progress bar
   when they're on (repeat one adds a `1`).
+- What plays next takes the album's place, after a ⏭ icon (`#4 Title ·
+  Artist`, with its track number when it has one), for the first 10 seconds of each song and its last 20. Only for
+  AudioPi's own queue: Spotify, AirPlay and Bluetooth don't say what's next.
+  Nothing shows at the end of the queue or with repeat one.
 - When the volume changes, from the app or a phone playing to AudioPi, a
   volume bar (`VOL`) takes the progress bar's place, until 5 seconds after
   the last change.
@@ -72,6 +77,8 @@ In the plugin's card:
 - Negative: a lit background with dark letters. More of the screen is lit,
   so it wears a little faster.
 - Brightness: low, medium or high.
+- Announce the next song: on by default; turn it off to keep the album on
+  screen.
 - Turn the screen off: after 1, 5 (the default), 15 or 60 minutes with
   nothing playing, or never. It comes back on with the music. OLED screens
   wear where they're lit, so leaving the same picture on for days marks them.

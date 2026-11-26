@@ -7,7 +7,11 @@ else. Don't install Rust, Node or other toolchains on the host: every tool
 runs in a container: `scripts/cargo.sh` (Rust, image
 `audiopi-dev-rust`) and `scripts/npm.sh` (Node, for the web app); this
 website has its own repository and `dev.sh` ([This website](./website.md)).
-Caches live in Docker volumes.
+Caches live in Docker volumes. Builds are incremental: the Rust build folder
+(volume `audiopi-cargo-target`) is kept between runs, and after each build
+`scripts/cargo.sh` deletes what the last three days with builds didn't use,
+so it stays at about what your builds need (around 10 GB for `check`).
+`./dev.sh clean` frees more at once.
 
 ## The repository
 
@@ -16,14 +20,15 @@ audiopi/
 ├─ core/                 Rust workspace
 │  ├─ crates/            audiopid, apctl and the ap-* crates
 │  └─ sources/           built-in sources (src-local)
-├─ plugins/              plugins: spotify, airplay, bluetooth, soundcloud, bandcamp
+├─ plugins/              one folder per plugin (spotify, airplay, bluetooth, radio…)
 ├─ ui/                   npm workspaces
 │  ├─ packages/api       typed API client (openapi-fetch + WebSocket)
-│  └─ apps/web           the Vue app
+│  ├─ apps/web           the Vue app
+│  └─ apps/mobile        the phone app (Capacitor around apps/web's build)
 ├─ os/                   device OS: packages, overlays, systemd units, dev-Pi setup
 ├─ docker/               dev toolchain and dev-stack images (Rust, MPD)
 ├─ scripts/              cargo.sh, npm.sh (Docker wrappers), helpers
-├─ docs/                 DESIGN.md, plugins.md, api/ (REST, WebSocket, OpenAPI)
+├─ docs/                 DESIGN.md, api/ (REST and WebSocket contracts, OpenAPI), plans and reviews
 └─ dev.sh                the development helper
 ```
 
@@ -50,8 +55,10 @@ the setup wizard. Swagger UI over the spec is at
 ./dev.sh audio on         # MPD → this PC's speakers; off | status
 ./dev.sh test             # Rust tests
 ./dev.sh check            # everything CI checks: fmt, clippy, tests, lint, typecheck, build
+./dev.sh clean            # free space in the Rust build volume (incremental caches)
 ./dev.sh shots            # headless Chrome screenshots (phone + desktop) → data/dev/shots
 ./dev.sh shots setup      # screenshots of the wizard's steps
+./dev.sh app              # the phone app: UI built for it, copied into the Android project
 ```
 
 Running the tools directly:
@@ -75,5 +82,6 @@ only the bundler.
 
 - [The dev stack](./dev-stack.md): what's simulated and how.
 - [A dev Pi](./dev-pi.md): running it on real hardware.
+- [The phone app](./phone-app.md): the web UI in an Android app, run from Android Studio.
 - [Conventions](./conventions.md): the rules the code follows.
 - [Changing the API](./api-changes.md).

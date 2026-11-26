@@ -66,7 +66,8 @@ each its value and a newline:
 ## Trying it
 
 In the dev stack (`./dev.sh run`), plugins come straight from `plugins/` and
-their programs from the debug build. Installing only logs, because there's no
+their programs from the debug build (`AUDIOPI_PLUGINS_DIR`,
+`AUDIOPI_PLUGIN_BIN_DIR`). Installing only logs, because there's no
 root in the container, so a plugin that depends on packages won't find them
 there: fake the program, or try it on a Pi.
 
