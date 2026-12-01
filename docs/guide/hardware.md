@@ -27,12 +27,12 @@ exists.
 
 | Metric | Budget |
 |---|---|
-| RAM at idle (OS + MPD + PipeWire + Soloist + audiopid) | ≤ 120 MB |
+| RAM at idle (OS + PipeWire + Soloist + audiopid) | ≤ 120 MB |
 | `audiopid` RSS at idle | ≤ 30 MB |
 | Boot to playable (power on → API answers) | ≤ 20 s (Zero 2 W), ≤ 12 s (Pi 4/5) |
 | First library scan, 50k tracks, USB 3 disk, Pi 4 | ≤ 4 min |
 | Incremental scan, 50k tracks, nothing changed | ≤ 10 s |
-| CPU during FLAC 44.1/16 playback | ≤ 10 % of one core (audiopid + MPD) |
+| CPU during FLAC 44.1/16 playback | ≤ 10 % of one core (audiopid, its engine included) |
 | Web app initial load (gzipped JS + CSS) | ≤ 250 KB |
 
 ## Audio outputs

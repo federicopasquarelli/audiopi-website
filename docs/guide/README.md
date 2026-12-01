@@ -6,7 +6,7 @@ music library, Spotify Connect, AirPlay, Bluetooth, SoundCloud and Bandcamp
 from a web app that works on phones and desktops.
 
 At its centre is one small Rust daemon, `audiopid`. It serves a REST +
-WebSocket API and the web app, drives MPD for playback, and supervises the
+WebSocket API and the web app, plays the audio with its own engine, and supervises the
 plugins that bring in other sources. Underneath is stock Raspberry Pi OS Lite
 (Trixie, 64-bit).
 
@@ -44,7 +44,7 @@ into a development AudioPi (see [Installation](./installation.md)). The
 - The core knows nothing about any one source. A new source is a
   [plugin](../plugins/README.md) and needs no change to the core or the web
   app.
-- GPL programs (MPD, BlueZ, shairport-sync) run as separate processes, so the
+- GPL programs (BlueZ, shairport-sync, ffmpeg if you install it) run as separate processes, so the
   daemon links no GPL code. AudioPi's own code is MIT OR Apache-2.0.
 - The device serves the web app itself, with no CDNs, web fonts or
   analytics, so it works offline.

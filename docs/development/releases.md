@@ -29,7 +29,7 @@ packages own is touched:
 | `/opt/audiopi/plugins/<id>/` | Each plugin: `plugin.toml`, its root scripts, `bin/<program>` |
 | `/opt/audiopi/libexec/` | Helper scripts root runs (`plugin-script`, `usb-mount`, `apply-boot-config`) |
 
-The system gets Debian packages (PipeWire, WirePlumber, MPD,
+The system gets Debian packages (PipeWire, WirePlumber, libopus,
 NetworkManager's helpers, polkit, avahi, ntfs-3g), the `audiopi` system
 user, `/data`, config files and units in `/etc`, and `include audiopi.txt`
 at the end of `/boot/firmware/config.txt`.

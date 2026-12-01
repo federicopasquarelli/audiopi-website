@@ -15,7 +15,7 @@ AirPlay, Bluetooth, SoundCloud and Bandcamp are all plugins.
 
   | Kind | Who picks the music | Audio path |
   |---|---|---|
-  | `catalogue` | The AudioPi app: browse and queue | The plugin `resolve`s an item to a file or URL; MPD plays it |
+  | `catalogue` | The AudioPi app: browse and queue | The plugin `resolve`s an item to a file or URL; AudioPi's engine plays it |
   | `receiver` | An app on another device | The plugin's program plays into PipeWire and reports what's playing |
   | `live` | A signal on a physical input | Not supported by plugins yet |
   | `service` | Nobody: no music of its own | None: it adds to what any source plays (`lyrics`), or follows it (`now_playing`: a display) |

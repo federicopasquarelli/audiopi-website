@@ -26,7 +26,7 @@ self.host.playback(true, SourcePlayback {
 
 - `active: true` (the first argument) means "this device is the one the app
   plays on". When it's active and starts playing, the player hands the
-  output over: MPD pauses, `PlayerState.external` shows the receiver's
+  output over: the queue pauses, `PlayerState.external` shows the receiver's
   playback, and the app's controls are forwarded. Send `active: false` when
   the session ends.
 - Don't send position ticks: report `position_ms` with its `position_ts`.

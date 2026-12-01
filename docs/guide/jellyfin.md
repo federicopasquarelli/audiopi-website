@@ -48,7 +48,7 @@ sections.
 ## What plays
 
 Each track plays as the file it is on the server: FLAC stays FLAC, nothing
-is transcoded. MPD streams it over your network and seeks at once. A FLAC
+is transcoded. AudioPi streams it over your network and seeks at once. A FLAC
 track takes about 1 Mbit/s, which Wi-Fi on any Pi handles.
 
 While one of its tracks plays, Jellyfin's dashboard shows AudioPi playing

@@ -1,7 +1,7 @@
 # Tutorial: a catalogue plugin
 
 This tutorial builds `myradio`, a plugin listing a few internet radio stations
-that play through MPD: manifest, program, browsing, queueing and playing.
+that play through AudioPi's engine: manifest, program, browsing, queueing and playing.
 
 ## 1. The crate
 
@@ -41,7 +41,7 @@ plugin crate it finds, so there's nothing else to register.
 `plugins/myradio/plugin.toml`:
 
 ```toml
-# My radio: a few internet stations, played by MPD.
+# My radio: a few internet stations, played by AudioPi's engine.
 id = "myradio"
 name = "My radio"
 version = "0.1.0"
@@ -78,7 +78,7 @@ async fn main() {
 
 ```rust
 //! A catalogue plugin: a list of radio stations, each a URI
-//! `myradio:<station>` that resolves to its stream URL for MPD.
+//! `myradio:<station>` that resolves to its stream URL for AudioPi's engine.
 
 use ap_plugin_sdk::{BoxFuture, Config, Host, Plugin};
 use ap_source::{Item, Node, NodeKind, NodePage, Playable, SourceError, SourceResult, SourceStatus};
@@ -159,7 +159,7 @@ impl Plugin for Radio {
         Box::pin(async move { Ok(items) })
     }
 
-    /// Called right before the item plays: what MPD should open.
+    /// Called right before the item plays: what the engine should open.
     fn resolve(&self, uri: String) -> BoxFuture<'_, SourceResult<Playable>> {
         let found = station(&uri).map(|(_, _, url)| Playable::Url((*url).into()));
         Box::pin(async move { found.ok_or(SourceError::NotFound) })

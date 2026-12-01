@@ -76,5 +76,7 @@ you've replaced covers; they're made again in the background.
 
 ## Formats
 
-Anything MPD plays and lofty reads tags from: FLAC, MP3, AAC/M4A/ALAC, Ogg
-Vorbis, Opus, WAV, AIFF, APE and more.
+FLAC, MP3, AAC/M4A/ALAC, Ogg Vorbis, Opus, WAV and AIFF play as they are.
+APE, WavPack, Musepack and HE-AAC files are listed too, and play once ffmpeg
+is installed on the Pi (`sudo apt install ffmpeg`); without it they're
+skipped as not supported.

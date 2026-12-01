@@ -16,7 +16,7 @@ by `os/setup.sh --dev`, the same setup a release runs
 
 ## How it differs from a release install
 
-- As on a release install, `audiopid` and the audio stack (PipeWire, WirePlumber, MPD)
+- As on a release install, `audiopid` and the audio stack (PipeWire, WirePlumber)
   run as the `audiopi` system user. The SSH user is in the `audiopi-dev`
   group, so it can deploy to `/opt/audiopi-dev` and restart `audiopid`
   without sudo. Put music in `/data/music` or on a USB drive: `audiopi` can't
@@ -39,7 +39,7 @@ by `os/setup.sh --dev`, the same setup a release runs
 | `/opt/audiopi/plugins/` | Manifests and install scripts, root-owned, written only by `pi-setup` |
 | `/data` | Config, state, the library index, plugins' data |
 | `audiopid.service` | The system service |
-| `pipewire`, `wireplumber`, `audiopi-mpd` | The user's services (`systemctl --user`, linger on) |
+| `pipewire`, `wireplumber` | The user's services (`systemctl --user`, linger on) |
 
 After a manifest or script change, run `pi-setup` again; `deploy` warns when
 they differ.

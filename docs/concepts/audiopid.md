@@ -10,12 +10,13 @@ its own crate, and crates communicate through typed channels and
 | `ap-api` | axum router: REST, the WebSocket hub, `commands::execute`, the embedded web app, the OpenAPI spec (utoipa) |
 | `ap-events` | The event bus, topics, per-connection `seq`, snapshots |
 | `ap-config` | Typed settings with defaults and garde rules, JSON merge patches, atomic saves |
-| `ap-player` | The queue, play order, shuffle/repeat, undo, transport, volume, receiver hand-over, MPD |
+| `ap-player` | The queue, play order, shuffle/repeat, undo, transport, volume, receiver hand-over |
+| `ap-engine` | The audio engine: decoding, gapless, crossfade, ReplayGain, streams, a PipeWire stream |
 | `ap-audio` | The audio switch: a PipeWire session that mutes every source's stream but the holder's; sample rate and mono |
 | `ap-library` | The SQLite index, the scanner, browse and search queries, play history, playlists, cover thumbnails and palettes |
 | `ap-tags` | Reading and writing tags (lofty), safe writes |
 | `ap-source` | The source contract (`Source` trait, manifest, nodes, items, `Playable`), the registry routing URIs, process helpers |
-| `ap-stream` | The local stream proxy MPD plays HLS through |
+| `ap-stream` | The local stream proxy the engine plays SoundCloud's HLS and YouTube's files through |
 | `ap-plugins` | Plugin catalogue, install/uninstall through systemd, supervision, settings and secrets, `ExternalSource` |
 | `ap-plugin-sdk` | The Source Plugin Protocol and the plugin-side runtime |
 | `ap-net` | NetworkManager over D-Bus: Wi-Fi, the setup hotspot, the captive portal |

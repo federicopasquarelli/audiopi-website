@@ -115,7 +115,7 @@ modules land. Topic families take a suffix, such as `plugin:<id>` or
 `player.state` carries `position_ms` and `position_ts`. While playing,
 the position now is `position_ms + (now − position_ts)`. Nothing is sent
 while nothing changes, so traffic and CPU stay near zero during playback.
-When MPD's position drifts more than 1 s from the interpolated one (or
+When the engine's position drifts more than 1 s from the interpolated one (or
 someone seeks), a new `player.state` brings clients back in step.
 
 ## Commands

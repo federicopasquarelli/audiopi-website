@@ -44,8 +44,9 @@ is unreachable.
 
 ## What plays
 
-- MPD plays each stream as the station sends it: MP3, AAC, Ogg, FLAC or
-  HLS.
+- AudioPi plays each stream as the station sends it: MP3, AAC, Ogg, Opus,
+  FLAC or HLS. Stations in HE-AAC (AAC+) sound duller unless ffmpeg is
+  installed on the Pi (`sudo apt install ffmpeg`).
 - A station plays until you press Next or Stop. There's nothing to seek.
 - Starting a station counts a listen in the directory, as its rules ask.
   The directory's *Popular* and *Trending* lists are built from those counts.

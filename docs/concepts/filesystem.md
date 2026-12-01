@@ -20,7 +20,7 @@
 | `/data/samba/` | The Network shares plugin's: Samba's password database, its state and the plugin's checked settings | root |
 | `/data/INTERNAL/` | A folder to copy music into over the network, created and shared by default by the Network shares plugin | service user |
 | `/media/<label>` | USB drives (`/media` is a tmpfs) | |
-| `/run/audiopi/` | Runtime: MPD's socket, plugin sockets and run folders | tmpfs |
+| `/run/audiopi/` | Runtime: plugin sockets and run folders | tmpfs |
 
 `/data` is owned by root and each folder by whoever writes it, so no service
 can swap out a folder another service trusts.
@@ -39,7 +39,7 @@ installed by `install.sh` (see [Installation](../guide/installation.md)):
 | Area | Contents |
 |---|---|
 | Network | NetworkManager's hotspot helpers (dnsmasq-base), polkit, avahi-daemon |
-| Audio | PipeWire, WirePlumber, MPD |
+| Audio | PipeWire, WirePlumber, libopus |
 | Storage | AudioPi's USB automount (udev + `systemd-mount`), `ntfsfix` (Samba's smbd comes with the Network shares plugin) |
 | AudioPi | `/opt/audiopi`: `audiopid` with the web app embedded, the plugins |
 

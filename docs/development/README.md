@@ -26,7 +26,7 @@ audiopi/
 │  ├─ apps/web           the Vue app
 │  └─ apps/mobile        the phone app (Capacitor around apps/web's build)
 ├─ os/                   device OS: packages, overlays, systemd units, dev-Pi setup
-├─ docker/               dev toolchain and dev-stack images (Rust, MPD)
+├─ docker/               dev toolchain and dev-stack images (Rust, PipeWire)
 ├─ scripts/              cargo.sh, npm.sh (Docker wrappers), helpers
 ├─ docs/                 DESIGN.md, api/ (REST and WebSocket contracts, OpenAPI), plans and reviews
 └─ dev.sh                the development helper
@@ -48,11 +48,11 @@ the setup wizard. Swagger UI over the spec is at
 ./dev.sh run              # build everything and (re)start
 ./dev.sh start            # restart audiopid without building
 ./dev.sh watch            # rebuild the web app on save; just reload the browser
-./dev.sh logs             # follow audiopid's log (mpd-logs: MPD's)
+./dev.sh logs             # follow audiopid's log (pipewire-logs: PipeWire's)
 ./dev.sh stop
 ./dev.sh apctl watch      # CLI client; also `system`, `settings get`, `settings set device.name=Kitchen`
 ./dev.sh testlib          # a fake library (silent WAVs with covers) in data/dev/music
-./dev.sh audio on         # MPD → this PC's speakers; off | status
+./dev.sh audio on         # play through this PC's speakers; off | status
 ./dev.sh test             # Rust tests
 ./dev.sh check            # everything CI checks: fmt, clippy, tests, lint, typecheck, build
 ./dev.sh clean            # free space in the Rust build volume (incremental caches)
