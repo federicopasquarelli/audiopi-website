@@ -44,11 +44,12 @@ plugin's **Contact** setting (an email or a web page) is sent with them so
 MusicBrainz can reach you; left empty, AudioPi's project page is.
 :::
 
-## Safe writes
+## How files are written
 
-Each file is written to a hidden copy in its own folder, synced to disk,
-then renamed over the original. A failure or a power cut leaves the original
-whole.
+Each file is edited in place and synced to disk, with no copy made. When the
+tags change size (most edits, and always when a cover is added), the file is
+rewritten once, which takes longer for big files on a slow drive.
+Don't unplug the drive or cut the power while tags are being written.
 
 - The file's main tag is written (ID3v2 for MP3/WAV/AIFF, Vorbis comments for
   FLAC/Ogg/Opus, MP4 atoms, APE). Its other tags, the embedded cover and
