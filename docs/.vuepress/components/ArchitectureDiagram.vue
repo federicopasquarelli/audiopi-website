@@ -3,6 +3,7 @@ const clients = ['Web app (phone, PC)', 'apctl', 'Scripts', 'Home automation']
 const crates = [
   { name: 'ap-api', text: 'REST + WebSocket, commands, the web app' },
   { name: 'ap-player', text: 'Queue, transport, volume, hand-over' },
+  { name: 'ap-engine', text: 'Decoding, gapless, crossfade → PipeWire' },
   { name: 'ap-library', text: 'SQLite index, scanner, covers' },
   { name: 'ap-source', text: 'Source contract, URI registry' },
   { name: 'ap-plugins', text: 'Install, supervise, protocol host' },
@@ -11,11 +12,11 @@ const crates = [
   { name: 'ap-net', text: 'Wi-Fi, hotspot, captive portal' },
   { name: 'ap-system', text: 'Output, boot config, power' },
 ]
-const processes = ['MPD', 'Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
+const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
 </script>
 
 <template>
-  <div class="arch" role="img" aria-label="Clients talk to audiopid over REST and the WebSocket; audiopid drives MPD, plugins and system services; all audio goes through PipeWire to ALSA and the DAC.">
+  <div class="arch" role="img" aria-label="Clients talk to audiopid over REST and the WebSocket; audiopid plays the queue with its own engine and drives plugins and system services; all audio goes through PipeWire to ALSA and the DAC.">
     <div class="row clients">
       <span v-for="c in clients" :key="c" class="chip">{{ c }}</span>
     </div>
@@ -32,7 +33,7 @@ const processes = ['MPD', 'Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager'
         </div>
       </div>
     </div>
-    <div class="link"><span>MPD protocol · plugin socket · D-Bus</span></div>
+    <div class="link"><span>plugin socket · D-Bus</span></div>
     <div class="row procs">
       <span v-for="p in processes" :key="p" class="chip proc">{{ p }}</span>
     </div>
