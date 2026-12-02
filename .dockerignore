@@ -1,0 +1,9 @@
+# Build context for the Dockerfile. .git stays in: the git plugin reads it.
+node_modules/
+docs/.vuepress/.temp/
+docs/.vuepress/.cache/
+docs/.vuepress/dist/
+.docker-sync-stamp
+.env
+.vscode/
+.DS_Store
