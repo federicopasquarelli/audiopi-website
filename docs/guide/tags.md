@@ -46,9 +46,18 @@ MusicBrainz can reach you; left empty, AudioPi's project page is.
 
 ## How files are written
 
-Each file is edited in place and synced to disk, with no copy made. When the
-tags change size (most edits, and always when a cover is added), the file is
-rewritten once, which takes longer for big files on a slow drive.
+In FLAC and MP3 files the tags sit in a header before the music, with some
+spare room after them. When the new tags fit in that room, only the header
+is rewritten, a few KB per file, so saving an album takes a moment even on a
+slow USB drive. AudioPi then reads the file back, and puts the old header
+back if the file came out damaged.
+
+When the new tags don't fit (a cover added, or a file with no spare room),
+the file is written once into a hidden copy next to it, which then replaces
+it. AudioPi leaves spare room in the new file, so the next edits fit. Other
+formats (Ogg, Opus, MP4, WAV, AIFF…) are always saved through a copy, so a
+failure there leaves the original as it was.
+
 Don't unplug the drive or cut the power while tags are being written.
 
 - The file's main tag is written (ID3v2 for MP3/WAV/AIFF, Vorbis comments for
@@ -61,12 +70,13 @@ Don't unplug the drive or cut the power while tags are being written.
   the others are still saved.
 
 ::: tip
-Saving copies the file once, so saving a big album on an SD card or USB stick
-takes a moment.
+The first save of an album whose files have no spare room goes through
+copies, which takes a while on a slow SD card or USB drive. Later edits fit
+and are quick.
 :::
 
 ## Not yet
 
-Undo, in-place saves for FLAC and AIFF (no copy), cover art, patterns
+Undo, in-place saves for Ogg, Opus, MP4, WAV and AIFF, cover art, patterns
 (rename files from tags, fill tags from paths), setting a cover from a
 file of your own, and editing outside the album page.
