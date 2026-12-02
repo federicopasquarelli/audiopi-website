@@ -79,7 +79,9 @@ plugins/<id>/
    `action`…), and the plugin sends events whenever it likes.
 6. Supervision: if the program exits, `audiopid` restarts it with
    backoff. It runs as its own process group: when it stops, everything it
-   started is killed too.
+   started is killed too. When the service stops (a restart, a shutdown),
+   the program gets SIGTERM first: time to clean up quickly (turn off a
+   display, say). Exiting on SIGTERM isn't counted as a crash.
 7. Uninstall: the program is stopped and `uninstall.sh` runs as root.
    Its settings, secrets and `/data/plugins/<id>` are deleted, and its
    components leave the app's slots (also while it's turned off).

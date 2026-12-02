@@ -71,7 +71,7 @@ the phone:
    Pi's home address doesn't mean typing it again.
 
 The phone stays signed in: the node starts with the app. **Sign out** on the
-address screen (Settings → General → *Change device*) removes the phone
+address screen (*Change device*, at the bottom of the sidebar) removes the phone
 from the account's devices.
 
 How it works: `ui/apps/mobile/tailnet` is Go around Tailscale's `tsnet`
@@ -92,8 +92,7 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   chosen on the first screen, which is kept in the WebView's storage. That
   covers the REST client's `baseUrl`, the WebSocket URL and `apiUrl()`. Any
   URL to the device built by hand (covers, a path the
-  server returned) goes through `apiUrl()`. Settings → General (*This app*)
-  and the connection banner switch to another device.
+  server returned) goes through `apiUrl()`. *Change device* (at the bottom of the sidebar) and the connection banner switch to another device.
 - **Origins:** the app's pages are at `http://localhost` on Android
   (`androidScheme: 'http'`, since an https page couldn't call the device's
   plain http) and at `capacitor://localhost` on iOS. `audiopid` accepts these
@@ -137,13 +136,16 @@ current track allows them.
 
 The WebView shows nothing for the browser's Media Session API, so
 `MediaControlsPlugin.java` keeps a native media session and its
-notification. It works like the volume buttons: `useMediaSession` sends it
-what's playing on every `player.state`, and each control pressed comes back
-as an `action` event that the web UI sends as a command (`player.play`,
-`player.pause`, `player.next`, `player.previous`, `player.seek`). The web
-UI also reads the cover and passes it over: on a device reached through
-AudioPi Anywhere, only the WebView goes through the private network's
-proxy.
+notification. It's native from end to end, because Android pauses the
+WebView when the app has been in the background for a minute or two:
+`DeviceLink.java` keeps the controls' own WebSocket to the device,
+subscribed to the player in view (the device's, or this phone's while it
+plays the queue). The title, artist, cover, position and buttons come from
+its `player.state` events, the cover is fetched natively, and each control
+pressed is sent from there as a command (`player.play`, `player.pause`,
+`player.next`, `player.previous`, `player.seek`). The web UI only tells it
+the device's address and the buttons' labels in its language
+(`useMediaSession`, `lib/mediaControls.ts`).
 
 ### With the screen locked
 
@@ -154,11 +156,12 @@ itself, they're the phone's own volume.
 
 The media session declares remote playback with the device's volume
 (`setPlaybackToRemote` and a `VolumeProvider`), so Android sends it the
-buttons, as it does for casting apps. Each press comes back to the web UI
-as a `volumeUp` or `volumeDown` action. While the controls are shown, a
+buttons, as it does for casting apps. Each press is sent as
+`player.volume` with a step of 5. While the controls are shown, a
 foreground service (`PlaybackService`, type `mediaPlayback`) keeps the app
-running, because Android freezes background apps, and the WebView sending
-the commands with them.
+running, because Android freezes background apps and cuts their network.
+Android stops that service by itself after a long pause; a control pressed
+then wakes the app, which starts it again before the command goes out.
 
 ## Playing on the phone
 

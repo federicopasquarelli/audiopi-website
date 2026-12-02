@@ -31,7 +31,8 @@ boards) aren't offered, so the encoder can sit next to them.
 2. Turn the knob. The volume moves in the app as you turn.
 
 No restart is needed. If the card says the encoder isn't set up yet and the
-message stays, restart AudioPi (**Settings → General → Power**).
+message stays, restart AudioPi
+(**Restart** at the bottom of the sidebar).
 
 ## Settings
 

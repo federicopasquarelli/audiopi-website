@@ -31,7 +31,8 @@ The card then shows the output's status:
 | Not detected | Restarted, but no such card: the HAT isn't seated, the USB DAC is unplugged, or the wrong HAT was chosen |
 | Failed | The reason is shown |
 
-**Settings → General → Power** has Restart and Shut down, each confirmed.
+**Restart** and **Shut down** are at the bottom of the sidebar, on every
+page. Each is confirmed first.
 
 ## Sound
 
