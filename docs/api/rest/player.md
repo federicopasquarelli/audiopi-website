@@ -26,6 +26,8 @@ the device's player.
 | `position_ms`, `position_ts` | Position, and when it was true. While playing: `position_ms + (now − position_ts)` |
 | `format` | What the output runs at: `codec` (`null` when the source doesn't know), `sample_rate`, `bits`, `channels` |
 | `volume`, `mute` | 0–100, kept while muted |
+| `volume_fixed` | Direct output (`audio.direct`) holds the volume at 100: hide the volume controls; `player.volume` and `player.mute` are refused |
+| `bitperfect` | With direct output: `true` when the sound card runs at the track's rate and channels in a format that holds its bits (at most 24), `false` when it's converted. `null` without direct output, for about 1.5 s after the format changes or playing starts, while a receiver plays by itself, or when the card can't be read |
 | `shuffle`, `repeat` | `repeat`: `off` / `all` / `one` |
 | `stop_after_current` | Stops when the current item ends |
 | `has_previous`, `has_next`, `can_seek` | What the controls can do now |
@@ -55,6 +57,7 @@ the device's player.
 | 409 | `queue_empty` | Play with nothing in the queue |
 | 409 | `nothing_playable` | No queue item can be played |
 | 409 | `not_seekable` | Seek while what plays can't seek (a stream) |
+| 409 | `volume_fixed` | Volume or mute while direct output holds the volume |
 | 409 | `phone_not_connected` | `player.transfer` to a phone whose engine socket isn't open |
 | 422 | `bad_request` | A body of the wrong shape |
 | 422 | `invalid_params` | `player.transfer` between two phones |

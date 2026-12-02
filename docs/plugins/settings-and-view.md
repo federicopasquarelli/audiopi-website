@@ -199,7 +199,7 @@ order = 0                    # lower first, among the slot's components
 | `now_playing.main` | Now playing, in the cover's place ✱ |
 | `now_playing.actions` | Now playing's bottom row of buttons |
 | `plugin.page` | The plugin's own page, under its card |
-| `tags.album` | The album tag editor, beside its buttons † |
+| `tags.album` | The album tag editor's panel: a button per plugin at its bottom shows that plugin's component in place of the form ✱ † |
 
 ✱ These change their place's layout, so a component there says when it
 shows something: it emits `active` (`defineEmits<{ active: [boolean] }>()`,
@@ -209,7 +209,12 @@ while one is active.
 † This place gives its components a second prop, `context`, `{ album_id }`
 (the album being edited), and listens to their `changed` event: a component
 that wrote the album's tags emits it with the `TagEditResult`, and the tag
-editor closes as after its own save (the MusicBrainz plugin's button).
+editor closes as after its own save (the MusicBrainz plugin). Its components
+also get `picked`, true while theirs is the one shown: start loading then,
+not when mounted (they're mounted, hidden, as soon as the editor opens, to
+say with `active` that they have a button). The component fills the panel:
+make its root a flex column (`flex min-h-0 flex-1 flex-col`) with its own
+scrolling body and buttons; the panel has the way back to the form.
 
 - The files are compiled into the web app, so no plugin code is loaded at
   run time. Each is its own lazy chunk, loaded only while the

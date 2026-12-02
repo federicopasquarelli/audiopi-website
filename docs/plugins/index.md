@@ -81,7 +81,9 @@ plugins/<id>/
    backoff. It runs as its own process group: when it stops, everything it
    started is killed too. When the service stops (a restart, a shutdown),
    the program gets SIGTERM first: time to clean up quickly (turn off a
-   display, say). Exiting on SIGTERM isn't counted as a crash.
+   display, say). Exiting on SIGTERM isn't counted as a crash: being
+   stopped by the signal, or catching it, cleaning up and exiting with
+   code 143 (128 + 15, `protocol::TERMINATED_EXIT_CODE` in the SDK).
 7. Uninstall: the program is stopped and `uninstall.sh` runs as root.
    Its settings, secrets and `/data/plugins/<id>` are deleted, and its
    components leave the app's slots (also while it's turned off).

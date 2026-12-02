@@ -1,13 +1,51 @@
 # Installation
 
-AudioPi is installed onto Raspberry Pi OS Lite (Trixie, 64-bit) with one
-command. Raspberry Pi OS stays as it is; AudioPi keeps its own programs in
-`/opt/audiopi` and its data in `/data`.
+AudioPi runs on Raspberry Pi OS Lite (Trixie, 64-bit). Raspberry Pi OS
+stays as it is; AudioPi keeps its own programs in `/opt/audiopi` and its
+data in `/data`. There are two ways to get it:
+
+- [With Raspberry Pi Imager](#with-raspberry-pi-imager): Imager writes an
+  SD card with AudioPi already on it, and your settings (Wi-Fi, host name,
+  user). You never log in to the Pi.
+- [On a running Pi](#install): start Raspberry Pi OS Lite, log in and run
+  one command.
 
 ::: warning No release yet
 The installer is written, but no release has been published yet. Until
 then, use a [dev AudioPi](#a-dev-audiopi) below.
 :::
+
+## With Raspberry Pi Imager
+
+You need [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 2.x.
+
+1. Download `audiopi.rpi-imager-manifest` from the
+   [latest release](https://github.com/federicopasquarelli/audiopi-releases/releases/latest)
+   and double-click it to open it in Imager (or, in Imager, **App Options** →
+   **Content Repository** → **Use custom file**). The OS list now has one
+   entry, **AudioPi**: Raspberry Pi OS Lite (64-bit) with AudioPi installed.
+2. Pick your Pi, **AudioPi** and the SD card. In the settings Imager offers,
+   set:
+   - the host name (the Pi is then at `http://<host name>.local`),
+   - a user name and password (for SSH and the console, not the web app),
+   - your Wi-Fi network and its country, or nothing (below),
+   - the time zone and keyboard layout,
+   - SSH, if you'd like to log in.
+
+   Imager remembers these for the next card.
+3. Write the card, put it in the Pi and start it. The first start takes a
+   minute or two longer: Raspberry Pi OS grows its partition to the card and
+   applies your settings.
+4. Open the [setup wizard](./first-boot.md):
+   - **With Wi-Fi set in Imager**, the Pi joins your network: open
+     `http://<host name>.local` on a phone or PC on the same network.
+   - **Without**, AudioPi opens its own Wi-Fi network, `AudioPi-Setup-XXXX`:
+     join it with your phone and the wizard opens (it asks for your Wi-Fi
+     there).
+
+If Imager says *Verifying write failed*, the card or the card reader
+returned different data from what was written: try another reader, USB
+port or card.
 
 ## Install
 

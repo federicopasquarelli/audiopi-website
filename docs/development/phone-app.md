@@ -71,7 +71,7 @@ the phone:
    Pi's home address doesn't mean typing it again.
 
 The phone stays signed in: the node starts with the app. **Sign out** on the
-address screen (*Change device*, at the bottom of the sidebar) removes the phone
+address screen (*Change device*, in the device menu next to the bell) removes the phone
 from the account's devices.
 
 How it works: `ui/apps/mobile/tailnet` is Go around Tailscale's `tsnet`
@@ -92,7 +92,7 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   chosen on the first screen, which is kept in the WebView's storage. That
   covers the REST client's `baseUrl`, the WebSocket URL and `apiUrl()`. Any
   URL to the device built by hand (covers, a path the
-  server returned) goes through `apiUrl()`. *Change device* (at the bottom of the sidebar) and the connection banner switch to another device.
+  server returned) goes through `apiUrl()`. *Change device* (the device menu next to the bell, phone app only) and the connection banner switch to another device.
 - **Origins:** the app's pages are at `http://localhost` on Android
   (`androidScheme: 'http'`, since an https page couldn't call the device's
   plain http) and at `capacitor://localhost` on iOS. `audiopid` accepts these

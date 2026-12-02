@@ -1,9 +1,10 @@
 # Releases and the installer
 
-AudioPi has no SD card image of its own. It's installed onto stock
-Raspberry Pi OS Lite (Trixie, 64-bit) by `install.sh`, which downloads a
-release from GitHub and runs the `setup.sh` inside it. Raspberry Pi OS keeps
-its partitions, first boot, Raspberry Pi Imager's settings and SSH.
+AudioPi is installed onto stock Raspberry Pi OS Lite (Trixie, 64-bit) by
+`install.sh`, which downloads a release from GitHub and runs the `setup.sh`
+inside it, either on a running Pi or, for the SD card image, into Raspberry
+Pi's image at build time. Raspberry Pi OS keeps its partitions, first boot,
+Raspberry Pi Imager's settings and SSH.
 
 ::: warning Not run yet
 The installer, the release build and its workflow are written but haven't
@@ -13,10 +14,13 @@ run yet.
 Releases are published in the public repository
 [audiopi-releases](https://github.com/federicopasquarelli/audiopi-releases)
 (the source repository is private): the Release workflow attaches
-`install.sh`, `audiopi-arm64.tar.gz` and its `.sha256` to a release of the
-same tag there, with a token in the secret `RELEASES_TOKEN`. To try a build
-without publishing it, `./dev.sh pi-install <user>@<host>` builds it here
-and installs it on the Pi the same way (`AUDIOPI_TARBALL`).
+`install.sh`, `audiopi-arm64.tar.gz` and its `.sha256`, the SD card image
+`audiopi-arm64.img.xz`, `audiopi.rpi-imager-manifest` and `audiopi-icon.png`
+to a release of the same tag there, with a token in the secret
+`RELEASES_TOKEN`. To try a build without publishing it,
+`./dev.sh pi-install <user>@<host>` builds it here and installs it on the
+Pi the same way (`AUDIOPI_TARBALL`), and `./dev.sh image` builds the SD card
+image and a manifest pointing Imager at it.
 
 ## What goes where
 
@@ -43,6 +47,8 @@ os/
 ├─ dev/           # a dev Pi's too: audiopid from /opt/audiopi-dev
 └─ packages.txt   # what setup.sh installs, and why
 install.sh        # what a Pi runs: download, check, setup.sh
+scripts/image.sh             # the SD card image (image-build.sh in a container)
+scripts/imager-manifest.py   # the Raspberry Pi Imager OS list for it
 ```
 
 ## Building a release
@@ -67,6 +73,37 @@ curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/late
 `AUDIOPI_VERSION=v0.2.0` installs another release; `AUDIOPI_REPO=owner/name`
 takes releases from another repository. Running it again updates: `/data`
 stays.
+
+## The SD card image
+
+The [installation guide](../guide/installation.md#with-raspberry-pi-imager)
+has the steps. How it's built:
+
+```sh
+./dev.sh image               # release + image + manifest in data/dev/release
+scripts/image.sh <dir>       # the image, from a release in <dir> (scripts/release.sh <dir>)
+```
+
+- **The base.** `scripts/imager-manifest.py lite` finds Raspberry Pi's
+  current Raspberry Pi OS Lite (64-bit) in Imager's official list; the
+  image is downloaded (kept in `<dir>/cache`) and checked against its
+  SHA-256.
+- **The install.** In a privileged Debian container, the image is grown by
+  1 GiB (partition and file system), its partitions are mounted on loop
+  devices, and `install.sh` runs in a chroot of it (arm64 through the
+  host's QEMU: Docker Desktop has it, CI sets it up) with
+  `AUDIOPI_IMAGE=1`: `setup.sh`'s image mode does everything but touch
+  running services. What needs the board waits for the image's first start
+  (`audiopi-first-boot.service`): the Pi 4/5 bootloader's power-off setting
+  and the Wi-Fi radio on, for the setup hotspot.
+- **The output.** `audiopi-arm64.img.xz`, and `audiopi-arm64.img.json` with
+  its size and checksum, from which `scripts/imager-manifest.py write`
+  makes `audiopi.rpi-imager-manifest`: one entry, "AudioPi", with the base
+  image's customisation format (`cloudinit-rpi`), boards and capabilities,
+  so Imager offers its settings.
+
+Each image carries the Raspberry Pi OS of its build day; apt updates it from
+there.
 
 ## Uninstalling
 

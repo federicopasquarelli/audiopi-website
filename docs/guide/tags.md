@@ -4,6 +4,9 @@ AudioPi has its own tag editor, built on lofty.
 
 ## From the album page
 
+The tag editor opens as a panel on the right of the screen (swipe it right,
+or tap outside it, to close it).
+
 - **Edit tags** in the album's ⋯ menu edits the album, album artist, genre
   and year of all its tracks, plus every track's own fields. Where tracks differ, the
   field shows "Multiple values" and changes only if you type in it.
@@ -15,7 +18,9 @@ disc, the same ones the library indexes.
 ## From MusicBrainz
 
 With the **MusicBrainz** plugin installed (Plugins), the album's tag editor
-has a **MusicBrainz** button: handy for downloads whose tags are a mess.
+has a **MusicBrainz** button at its bottom: handy for downloads whose tags
+are a mess. It shows the MusicBrainz check in the same panel, made wider;
+the arrow at its top goes back to the tags.
 
 1. Search for the album's release by name and artist (filled in from the
    album), or paste a musicbrainz.org release link. The results show each

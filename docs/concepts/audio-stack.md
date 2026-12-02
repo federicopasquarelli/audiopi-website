@@ -72,11 +72,20 @@ polkit).
   stream is linked into it and its output goes to the default sink, so each
   stream is mixed down. Playback isn't bit-perfect while it's on.
 - Volume at 100 % leaves the samples untouched.
+- Direct output (`audio.direct`) holds all of the above: the player keeps
+  the volume at 100 and refuses changes (`volume_fixed`), drops crossfade,
+  ReplayGain and fades, and the audio switch sets `clock.force-rate` to 0
+  and disables every smart filter (the mono mix, the equalizer's) in
+  WirePlumber's `filters` metadata. It stays on PipeWire, so receivers
+  keep working: the only conversion left is from the engine's 32-bit float
+  samples to the card's integer format, exact for up to 24 bits.
+- With direct output, `bitperfect` in the player state compares the
+  engine's format with what the open ALSA device runs at
+  (`/proc/asound/card*/pcm*p/sub*/hw_params`), 1.5 s after each change of
+  format or start.
 
 ## Planned
 
-- `format.bitperfect` in the player state, comparing the source format with
-  what the ALSA device actually runs.
 - Hardware mixer volume.
 - DSP with PipeWire's filter-chain, for parametric EQ, crossover and room
   correction.

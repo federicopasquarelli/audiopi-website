@@ -47,7 +47,7 @@ In the plugin's card:
 
 - If the card says the LED isn't set up yet and the message stays, check
   that no other plugin uses the same pin, then restart AudioPi
-  (**Restart** at the bottom of the sidebar).
+  (**Restart**, under the power icon next to the bell).
 - If the card shows no problem, check the wiring: an LED put in the other
   way round doesn't light. AudioPi can't tell whether an LED is connected.
 - If the LED glows faintly while the Pi is off, move its + leg to a pin

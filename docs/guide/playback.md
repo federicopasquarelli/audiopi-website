@@ -41,7 +41,7 @@ found deleted), it leaves the queue.
 | Seek | Drag the progress bar |
 | Shuffle | On / off. Turning it on doesn't reorder your queue: a separate play order is kept, and turning it off continues in the original order from the current item |
 | Repeat | Off, all, one. With shuffle, repeat all reshuffles each pass |
-| Volume / mute | 0–100; mute keeps the level |
+| Volume / mute | 0–100; mute keeps the level. Hidden while [direct output](audio-output.md#sound) holds it at 100 |
 
 ## Playback settings
 
@@ -56,7 +56,9 @@ found deleted), it leaves the queue.
 
 Crossfade and volume levelling apply to the queue (the library and
 streaming services) and not to Spotify, AirPlay or Bluetooth. They change
-the signal, so playback isn't bit-perfect while they're on.
+the signal, so playback isn't bit-perfect while they're on. With
+[direct output](audio-output.md#sound) on, fade, crossfade and volume
+levelling are left out (and shown disabled) until you turn it off.
 
 If the queue's next item isn't reachable yet at boot (its USB drive is still
 being checked and mounted), the player waits for its source to say it's

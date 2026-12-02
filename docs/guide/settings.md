@@ -15,6 +15,7 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `audio.output` | `builtin` | `builtin`, `usb` or `hat:<name>` (from `GET /audio/outputs`). Rewrites the boot configuration; takes effect after a reboot |
 | `audio.sample_rate` | `0` | `0` (follow the source), or 44100, 48000, 88200, 96000, 176400, 192000 Hz. Takes effect at once |
 | `audio.mono` | `false` | Mix to one channel on every speaker. Takes effect at once |
+| `audio.direct` | `false` | Direct output: the volume held at 100, and the sample rate, mono, filters, fades, crossfade and ReplayGain left out, so the queue reaches the DAC unchanged. Takes effect at once |
 | `playback.resume` | `false` | After a restart, play again if it was playing |
 | `playback.fade_ms` | `0` | 0–2000. Fade out on pause, stop and skips; fade in on resume |
 | `playback.crossfade_ms` | `0` | 0–10000, in whole seconds. Each queue track's end overlaps the next one's start over this long; `0` plays them gaplessly. Not bit-perfect while fading. Takes effect at once |

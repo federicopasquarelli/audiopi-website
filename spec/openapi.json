@@ -306,6 +306,11 @@
       "AudioSettings": {
         "description": "`audio.*`: the sound output.",
         "properties": {
+          "direct": {
+            "default": false,
+            "description": "Direct output: the queue's music reaches the output exactly as it is\nin the file (bit-perfect). The volume stays at 100 (set it on the\namplifier; volume commands are refused), and while it's on, crossfade,\nReplayGain, fades, `mono`, `sample_rate` and every audio filter (the\nequalizer) are left out, whatever their settings say.\n`player.state.bitperfect` says whether the output really gets the\nsamples unchanged (it may resample a rate it doesn't support). Takes\neffect at once.",
+            "type": "boolean"
+          },
           "mono": {
             "default": false,
             "description": "Mixes the two channels into one, played on every speaker: for a single\nspeaker, or speakers in different places. Applies to every source; not\nbit-perfect while on. Takes effect at once.",
@@ -330,6 +335,13 @@
         "additionalProperties": false,
         "description": "`audio` in a [`SettingsPatch`].",
         "properties": {
+          "direct": {
+            "description": "See `AudioSettings.direct`.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "mono": {
             "description": "See `AudioSettings.mono`.",
             "type": [
@@ -4067,6 +4079,13 @@
             "description": "Whether the audio engine is connected (the device's: to PipeWire).",
             "type": "boolean"
           },
+          "bitperfect": {
+            "description": "With direct output (`audio.direct`), whether the output gets the\nsamples unchanged: the sound card runs at the track's rate and\nchannels, in a sample format that holds its bits (and the track has at\nmost 24 bits: the engine's samples are 32-bit floats). `false` when\nPipeWire resamples or converts it (a rate the card doesn't support).\n`null` without direct output, while the output settles after a change\n(about 1.5 s), while a receiver plays by itself, and where the sound\ncard can't be read.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "can_seek": {
             "description": "The position can be changed.",
             "type": "boolean"
@@ -4144,6 +4163,10 @@
             "format": "int32",
             "minimum": 0,
             "type": "integer"
+          },
+          "volume_fixed": {
+            "description": "The volume can't be changed: direct output (`audio.direct`) holds it\nat 100, and `player.volume` and `player.mute` are refused\n(`volume_fixed`). Clients hide their volume controls.",
+            "type": "boolean"
           }
         },
         "required": [
@@ -5500,6 +5523,7 @@
           "audio": {
             "$ref": "#/components/schemas/AudioSettings",
             "default": {
+              "direct": false,
               "mono": false,
               "output": "builtin",
               "sample_rate": 0
@@ -8666,7 +8690,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -8748,7 +8772,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -8820,7 +8844,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -8892,7 +8916,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -8964,7 +8988,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -9046,7 +9070,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -9138,7 +9162,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -9230,7 +9254,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -9312,7 +9336,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -9394,7 +9418,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -9476,7 +9500,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {
@@ -9651,7 +9675,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -10822,7 +10846,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -10914,7 +10938,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -11079,7 +11103,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -11171,7 +11195,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -11263,7 +11287,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -11355,7 +11379,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "422": {
             "content": {
@@ -11509,7 +11533,7 @@
                 }
               }
             },
-            "description": "The queue is empty"
+            "description": "Not now: the queue is empty (`queue_empty`), nothing in it can play (`nothing_playable`), what plays can't seek (`not_seekable`), direct output holds the volume (`volume_fixed`)"
           },
           "503": {
             "content": {

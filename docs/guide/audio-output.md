@@ -31,15 +31,17 @@ The card then shows the output's status:
 | Not detected | Restarted, but no such card: the HAT isn't seated, the USB DAC is unplugged, or the wrong HAT was chosen |
 | Failed | The reason is shown |
 
-**Restart** and **Shut down** are at the bottom of the sidebar, on every
-page. Each is confirmed first.
+**Restart** and **Shut down** are under the power icon next to the bell (in
+the sidebar on a tablet or computer, at the top of Home on a phone). Each is
+confirmed first.
 
 ## Sound
 
-**Settings → Audio → Sound**. Both apply at once, to every source.
+**Settings → Audio → Sound**. They apply at once, to every source.
 
 | Setting | Default | |
 |---|---|---|
+| Direct output (`audio.direct`) | Off | Sends the music to the DAC exactly as it is in the file. The volume stays at 100 %, so set it on your amplifier: AudioPi hides its volume controls. While it's on, the sample rate, mono, the equalizer, fades, crossfade and volume levelling are left out (their settings are kept for when you turn it off). Spotify, AirPlay and Bluetooth keep working |
 | Sample rate (`audio.sample_rate`) | Follow the source (`0`) | `0` lets the output follow each track's own rate, bit-perfect when the DAC supports it. A fixed rate (44.1–192 kHz) holds the output there and resamples everything to it, for DACs that click or drop out when the rate changes |
 | Mono (`audio.mono`) | Off | Mixes both channels into one, played on every speaker, for a single speaker or a room with the speakers far apart. Not bit-perfect while on |
 
@@ -47,7 +49,14 @@ page. Each is confirmed first.
 
 Everything plays through PipeWire, which follows the source's sample rate
 instead of resampling. With the volume at 100 and no ReplayGain, mono or
-fixed rate, the samples reach the DAC unchanged. More in
+fixed rate, the samples reach the DAC unchanged. Direct output turns all of
+that on for you and keeps it that way.
+
+With direct output on, Now playing says **Bit-perfect** when the DAC is
+running at the track's own format. It says **Not bit-perfect** when the DAC
+can't play the track as it is, usually a sample rate it doesn't support, so
+it gets converted. 32-bit files are never bit-perfect: AudioPi keeps
+24 bits of each sample. More in
 [Concepts → Audio stack](../concepts/audio-stack.md).
 
 ## Not yet

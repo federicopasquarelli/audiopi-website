@@ -20,6 +20,7 @@ and `message` come in an `error` reply.
 | 409 | `queue_empty` | Play with nothing in the queue; save an empty queue |
 | 409 | `nothing_playable` | No queue item can be played |
 | 409 | `not_seekable` | Seek while what plays can't seek (a stream, or a source that can't) |
+| 409 | `volume_fixed` | Volume or mute while direct output (`audio.direct`) holds the volume at 100 |
 | 409 | `phone_not_connected` | `player.transfer` to a phone whose engine socket isn't open |
 | 409 | `busy` | Something that runs one at a time is already running (a Wi-Fi join, a plugin install, the boot config being written) |
 | 409 | `no_wifi` | No Wi-Fi that AudioPi manages |

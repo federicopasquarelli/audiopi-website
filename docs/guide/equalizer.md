@@ -34,6 +34,6 @@ computer you open AudioPi from, and it survives a restart.
   it.
 - While the equalizer is on, playback isn't bit-perfect. Turn it off for
   bit-perfect playback.
-- In direct ALSA mode (**Settings → Audio**), the music player sends its
-  sound straight to the DAC and the equalizer isn't used.
+- With direct output on (**Settings → Audio → Sound**), the equalizer is
+  left out, for every source; it's back when you turn direct output off.
 - Mono (**Settings → Audio → Sound**) and the equalizer work together.

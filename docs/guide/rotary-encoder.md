@@ -32,7 +32,7 @@ boards) aren't offered, so the encoder can sit next to them.
 
 No restart is needed. If the card says the encoder isn't set up yet and the
 message stays, restart AudioPi
-(**Restart** at the bottom of the sidebar).
+(**Restart**, under the power icon next to the bell).
 
 ## Settings
 

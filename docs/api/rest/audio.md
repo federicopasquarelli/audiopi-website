@@ -44,8 +44,9 @@ Clients name `builtin` and `usb` in their own language.
 
 ## Sound settings
 
-`audio.sample_rate` (`0` follows the source) and `audio.mono` are settings
-too, applied at once through PipeWire. See the
+`audio.sample_rate` (`0` follows the source), `audio.mono` and
+`audio.direct` (direct output, bit-perfect) are settings too, applied at
+once through PipeWire. See the
 [settings reference](../../guide/settings.md).
 
 ## Endpoints

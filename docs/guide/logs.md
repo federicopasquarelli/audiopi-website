@@ -8,7 +8,7 @@ a problem report.
 ## Setting it up
 
 Open **Plugins** and install Logs. Then restart AudioPi once
-(**Restart** at the bottom of the sidebar): it can read the system's log from its
+(**Restart**, under the power icon next to the bell): it can read the system's log from its
 next start. Until then the page says so.
 
 Open it from the menu (**Logs**; on a phone, in the Library page's list).
