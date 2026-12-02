@@ -49,6 +49,6 @@ plugin's are kept when you uninstall it, for when you install it again.
 
 The queue's notifications are about the AudioPi's own queue: a phone
 playing its own queue gets none of them (a track it skips is a message on
-that phone).
+that phone, shown only while Tracks skipped is on).
 
 Plugins add their own. To write one, see [Notifications](../plugins/notifications.md).

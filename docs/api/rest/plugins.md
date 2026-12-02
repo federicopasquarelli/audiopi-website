@@ -3,7 +3,7 @@
 Sources that are programs of their own, one folder each in the plugins
 folder (`/opt/audiopi/plugins` on the device). An installed plugin runs
 and is a source like any other. The list is pushed on the `plugins` topic
-(`plugins.changed`). To write one, see [Plugins](../../plugins/README.md).
+(`plugins.changed`). To write one, see [Plugins](../../plugins/index.md).
 
 | Status | `code` | When |
 |---|---|---|
@@ -94,4 +94,4 @@ curl -X POST http://audiopi.local/api/v1/plugins/bluetooth/actions/forget \
 
 ## Endpoints
 
-<ApiOperations tag="plugins" />
+<ApiSpec :tags="['plugins']" />

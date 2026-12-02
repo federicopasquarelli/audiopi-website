@@ -40,10 +40,10 @@ into a development AudioPi (see [Installation](./installation.md)). The
   `audiopid` is held to 30 MB or less at idle, and the web app to 250 KB
   gzipped.
 - The web app uses only the public API, so a script can do anything the app
-  does. See the [API](../api/README.md).
+  does. See the [API](../api/index.md).
 - AudioPi has its own API, plugin format and paths, not another player's.
 - The core knows nothing about any one source. A new source is a
-  [plugin](../plugins/README.md) and needs no change to the core or the web
+  [plugin](../plugins/index.md) and needs no change to the core or the web
   app.
 - GPL programs (BlueZ, shairport-sync, ffmpeg if you install it) run as separate processes, so the
   daemon links no GPL code. AudioPi's own code is MIT OR Apache-2.0.
@@ -54,7 +54,7 @@ into a development AudioPi (see [Installation](./installation.md)). The
 
 - To set one up, read [Hardware](./hardware.md), then
   [Installation](./installation.md) and [First boot](./first-boot.md).
-- For how it works inside, start with the [concepts](../concepts/README.md).
+- For how it works inside, start with the [concepts](../concepts/index.md).
 - For a client or an integration, see the [API quickstart](../api/quickstart.md).
 - To add a source, follow the [plugin tutorial](../plugins/tutorial.md).
-- To work on AudioPi itself, see [Development](../development/README.md).
+- To work on AudioPi itself, see [Development](../development/index.md).

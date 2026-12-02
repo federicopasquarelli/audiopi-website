@@ -2,22 +2,16 @@
 
 A command is one action with one implementation, reachable two ways:
 
-::: code-tabs
-@tab REST
-
-```sh
+::: code-group
+```sh [REST]
 curl -X PUT http://audiopi.local/api/v1/player/volume -d '{"volume": 40}'
 ```
 
-@tab WebSocket
-
-```json
+```json [WebSocket]
 { "id": 7, "op": "command", "command": { "name": "player.volume", "params": { "volume": 40 } } }
 ```
 
-@tab apctl
-
-```sh
+```sh [apctl]
 apctl cmd player.volume '{"volume": 40}'
 ```
 
@@ -40,9 +34,10 @@ Other commands ignore it.
 
 ## Every command
 
-Generated from the spec's `Command` schema:
-
-<WsCommands />
+Every command has a REST route, and that endpoint's description names it
+(``WebSocket: `player.volume` ``). Its parameters are the endpoint's request
+body. See each area's [REST page](./rest/index.md), or every endpoint in the
+[API explorer](./explorer.md).
 
 ## Error codes by command
 

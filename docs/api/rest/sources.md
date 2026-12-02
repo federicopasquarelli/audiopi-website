@@ -77,4 +77,4 @@ for good (`Cache-Control: immutable`).
 
 ## Endpoints
 
-<ApiOperations tag="sources" />
+<ApiSpec :tags="['sources']" />

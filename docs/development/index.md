@@ -38,9 +38,9 @@ audiopi/
 ./dev.sh run        # builds the web app, audiopid and the plugins, then starts it
 ```
 
-Open <http://localhost:7680>. Data goes to `data/dev`. The first visit opens
+Open `http://localhost:7680`. Data goes to `data/dev`. The first visit opens
 the setup wizard. Swagger UI over the spec is at
-<http://localhost:7680/api/docs>.
+`http://localhost:7680/api/docs`.
 
 ## Everyday commands
 

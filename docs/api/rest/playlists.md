@@ -41,4 +41,4 @@ holds at most 10,000 items (`422 invalid_params`). An unknown playlist or a
 
 ## Endpoints
 
-<ApiOperations tag="playlists" />
+<ApiSpec :tags="['playlists']" />

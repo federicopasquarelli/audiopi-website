@@ -36,24 +36,18 @@ Everything in the library has a `uri`, and the queue takes URIs.
 
 ## 3. Play it
 
-::: code-tabs
-@tab curl
-
-```sh
+::: code-group
+```sh [curl]
 curl -X POST http://audiopi.local/api/v1/queue/replace \
   -H 'Content-Type: application/json' \
   -d '{"items": ["local:album/3"], "shuffle": false, "play": true}'
 ```
 
-@tab apctl
-
-```sh
+```sh [apctl]
 apctl cmd queue.replace '{"items": ["local:album/3"]}'
 ```
 
-@tab WebSocket
-
-```json
+```json [WebSocket]
 { "id": 2, "op": "command",
   "command": { "name": "queue.replace", "params": { "items": ["local:album/3"] } } }
 ```
@@ -74,10 +68,8 @@ curl -X POST http://audiopi.local/api/v1/player/next
 
 ## 5. Follow it live
 
-::: code-tabs
-@tab JavaScript
-
-```js
+::: code-group
+```js [JavaScript]
 const ws = new WebSocket('ws://audiopi.local/api/v1/ws')
 let lastSeq = 0
 let state = null
@@ -105,9 +97,7 @@ function positionMs() {
 }
 ```
 
-@tab Python
-
-```python
+```python [Python]
 import json, time
 from websockets.sync.client import connect   # pip install websockets
 
@@ -121,9 +111,7 @@ with connect("ws://audiopi.local/api/v1/ws") as ws:
             print(s["status"], track, s["volume"])
 ```
 
-@tab apctl
-
-```sh
+```sh [apctl]
 apctl watch player queue
 ```
 
@@ -152,4 +140,4 @@ if (data) console.log(data.items.map((a) => a.title))
 
 - [WebSocket](./websocket.md): the envelope, snapshots, resync.
 - [Commands](./commands.md): every command and its REST route.
-- [Reference](./reference.md): every endpoint, generated from the spec.
+- [API explorer](./explorer.md): every endpoint and schema, generated from the spec.

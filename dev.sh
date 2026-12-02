@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# AudioPi's documentation website (VuePress). npm runs in Docker, in the
+# AudioPi's documentation website (VitePress). npm runs in Docker, in the
 # pinned Node image plus git (the Dockerfile's dev stage); nothing is installed on
 # the host.
 #
 #   ./dev.sh [dev]     dev server in the background at http://localhost:8080,
 #                      rebuilding on save; installs the packages the first time
 #   ./dev.sh run       the dev server in the foreground (to see why it stopped)
-#   ./dev.sh build     the static site in docs/.vuepress/dist
+#   ./dev.sh build     the static site in docs/.vitepress/dist
 #   ./dev.sh logs | stop
 #   ./dev.sh install   (re)install the packages, after package.json changes
 #   ./dev.sh spec      copy AudioPi's OpenAPI spec into spec/openapi.json,
@@ -85,7 +85,7 @@ case "$cmd" in
     ;;
   build)
     npm_in_docker -- run build
-    echo "docs/.vuepress/dist"
+    echo "docs/.vitepress/dist"
     ;;
   install)
     npm_in_docker -- install

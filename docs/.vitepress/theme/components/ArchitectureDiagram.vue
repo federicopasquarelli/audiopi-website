@@ -88,7 +88,7 @@ const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
 
 .arrow {
   align-self: center;
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-3);
 }
 
 .link {
@@ -105,7 +105,7 @@ const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
   top: 0;
   bottom: 0;
   left: 50%;
-  border-left: 2px dashed color-mix(in srgb, var(--vp-c-accent) 60%, transparent);
+  border-left: 2px dashed color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent);
 }
 
 .link span {
@@ -114,7 +114,7 @@ const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
   padding: 0.15rem 0.6rem;
   border-radius: 6px;
   background: var(--vp-c-bg-alt);
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
   font-size: 0.8rem;
   font-family: var(--code-font-family, monospace);
 }
@@ -145,7 +145,7 @@ const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
 }
 
 .daemon-head span {
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .crates {
@@ -165,13 +165,13 @@ const processes = ['Soloist', 'shairport-sync', 'BlueZ', 'NetworkManager']
 
 .crate code {
   font-weight: 700;
-  color: var(--vp-c-accent);
+  color: var(--vp-c-brand-1);
   background: none;
   padding: 0;
 }
 
 .crate span {
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
   font-size: 0.84rem;
 }
 

@@ -74,4 +74,4 @@ reset of the library index empties the phones' saved queues.
 
 ## Endpoints
 
-<ApiOperations tag="queue" />
+<ApiSpec :tags="['queue']" />

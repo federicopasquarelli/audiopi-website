@@ -30,8 +30,8 @@ and the DAC's chip sit on the same bus at different addresses.
 ## Setting it up
 
 1. Open **Plugins** and install OLED display.
-2. If its card says to restart, restart AudioPi (**Settings → General →
-   Power**). The first install turns I2C on, which takes a restart, unless
+2. If its card says to restart, restart AudioPi
+   (**Restart** at the bottom of the sidebar). The first install turns I2C on, which takes a restart, unless
    something (often a DAC HAT) had turned it on already.
 3. The display shows the device's name, then the song as soon as something
    plays.

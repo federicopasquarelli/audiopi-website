@@ -20,7 +20,7 @@ BlueZ, shairport-sync, NetworkManager) and for plugins.
 ## Principles
 
 - One API: REST for reads and commands, a WebSocket for events and the same
-  commands, both running the same code. See [API](../api/README.md).
+  commands, both running the same code. See [API](../api/index.md).
 - Sources are plugins. The core knows nothing about any one source, and the
   player only knows URIs. See [Sources](./sources.md).
 - AudioPi owns the queue, and its engine (`ap-engine`, inside `audiopid`) only plays a window of it. See

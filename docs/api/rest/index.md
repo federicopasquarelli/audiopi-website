@@ -17,4 +17,4 @@ parameters and responses).
 | [Network](./network.md) | Wi-Fi, Ethernet, the setup hotspot |
 | [Audio output](./audio.md) | Outputs, the boot configuration, sound cards |
 
-Every endpoint on one page: [Reference](../reference.md).
+Every endpoint on one page: the [API explorer](../explorer.md).

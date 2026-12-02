@@ -55,5 +55,4 @@ WebSocket: `system.reboot`, `system.shutdown`.
 
 ## Endpoints
 
-<ApiOperations tag="system" />
-<ApiOperations tag="settings" />
+<ApiSpec :tags="['system', 'settings']" />

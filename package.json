@@ -2,18 +2,15 @@
   "name": "audiopi-website",
   "private": true,
   "type": "module",
-  "description": "AudioPi's documentation website (VuePress).",
+  "description": "AudioPi's documentation website (VitePress).",
   "license": "MIT OR Apache-2.0",
   "scripts": {
-    "dev": "vuepress dev docs --host 0.0.0.0 --port 8080",
-    "build": "vuepress build docs"
+    "dev": "vitepress dev docs --host 0.0.0.0 --port 8080",
+    "build": "vitepress build docs"
   },
   "devDependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.31",
-    "@vuepress/plugin-search": "2.0.0-rc.137",
-    "@vuepress/theme-default": "2.0.0-rc.137",
-    "sass-embedded": "^1.107.1",
-    "vue": "^3.5.44",
-    "vuepress": "2.0.0-rc.31"
+    "vitepress": "^1.6.4",
+    "vitepress-openapi": "^0.2.22",
+    "vue": "^3.5.44"
   }
 }

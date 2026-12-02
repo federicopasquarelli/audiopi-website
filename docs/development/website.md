@@ -1,6 +1,6 @@
 # This website
 
-The documentation website is a VuePress 2 site with the default theme, in
+The documentation website is a VitePress site with the default theme, in
 its own repository, `federicopasquarelli/audiopi-website`, next to the
 AudioPi checkout. Like every other tool, it runs in Docker, through that
 repository's `dev.sh`:
@@ -9,7 +9,7 @@ repository's `dev.sh`:
 ./dev.sh                       # dev server in the background: http://localhost:8080
 ./dev.sh logs | stop           # follow its log, stop it
 ./dev.sh run                   # the dev server in the foreground (to see why it stopped)
-./dev.sh build                 # static site in docs/.vuepress/dist
+./dev.sh build                 # static site in docs/.vitepress/dist
 ./dev.sh install               # once, and after package.json changes
 ./dev.sh spec                  # copy AudioPi's API spec into spec/openapi.json
 ```
@@ -32,19 +32,16 @@ with the pages that describe the change.
 
 It runs in its own small image, `audiopi-dev-docs` (the `Dockerfile`'s `dev`
 stage: the pinned Node image plus `git`), built by `dev.sh` the first time.
-`git` is there for VuePress's git plugin, which shows each page's "Last
-updated" date and contributors from its history. Contributors' e-mail
-addresses are stripped, and the plugin's changelog (every commit with its
-author's e-mail) is off, so no address reaches the published site. A page
-that isn't committed yet shows neither.
+`git` is there for VitePress's "Last updated" date, which it reads from
+each page's history. A page that isn't committed yet shows none.
 
 To host the site, the same `Dockerfile`, built to its last stage, builds the
 site on top of the `dev` stage and serves it with nginx
 (`docker/nginx.conf.template`) on `$PORT`, 10000 by default, as a Render
 Docker web service expects. The Node version is pinned there only; after
 changing the `dev` stage, bump `DOCS_IMAGE`'s tag in `dev.sh`. Without the
-full git history in the build context, the "Last updated" dates and
-contributors are missing or wrong.
+full git history in the build context, the "Last updated" dates are
+missing or wrong.
 
 ## Layout
 
@@ -59,26 +56,32 @@ audiopi-website/
 ├─ spec/openapi.json            AudioPi's API spec, the copy the API pages use
 ├─ package.json
 └─ docs/
-   ├─ README.md                 the home page (one component: Landing.vue)
+   ├─ index.md                  the home page (one component: Landing.vue)
    ├─ guide/  concepts/  api/  plugins/  development/  project/
-   └─ .vuepress/
-      ├─ config.ts              navbar, sidebar, plugins
-      ├─ client.ts              registers the components
-      ├─ openapi.ts             reads spec/openapi.json at build time
-      ├─ components/            Landing, ArchitectureDiagram, ApiOperations, ApiSchemas, WsCommands
-      ├─ styles/index.scss      the accent colour and the home page's width
-      └─ public/                logo and favicon
+   │                            each folder's own page is its index.md
+   ├─ public/                   logo and favicon
+   └─ .vitepress/
+      ├─ config.mts             navbar, sidebar, search, edit links
+      └─ theme/
+         ├─ index.ts            the default theme and the components
+         ├─ style.css           the accent colour and font
+         └─ components/         Landing, ArchitectureDiagram, ApiSpec
 ```
 
 ## Generated pages
 
-`openapi.ts` is a small VuePress plugin: when the site is prepared, it reads
-`spec/openapi.json` (the copy of the spec `cargo test` writes from the Rust
-handlers) and writes a compact data file into VuePress's temp folder. The
-`ApiOperations`, `ApiSchemas` and `WsCommands` components render it, so the
-[reference](../api/reference.md), [schemas](../api/schemas.md),
-[commands](../api/commands.md) and each REST page's endpoint list can't drift
-from the spec. Restart the dev server after `./dev.sh spec`.
+The API pages show `spec/openapi.json` (the copy of the spec `cargo test`
+writes from the Rust handlers) with
+[vitepress-openapi](https://vitepress-openapi.vercel.app), so they can't
+drift from the spec. The pages use `ApiSpec` (`theme/components/ApiSpec.vue`,
+around its `OASpec` component): the whole spec on the
+[API explorer](../api/explorer.md), one area's endpoints on each REST page
+(`<ApiSpec :tags="['player', 'phones']" />`). `ApiSpec` also does
+vitepress-openapi's setup, and the theme loads it as its own chunk, so
+vitepress-openapi and the spec reach only those pages. The spec is imported
+as JSON, so the dev server picks up `./dev.sh spec` on its own. The pages
+can't send requests (the device sends CORS headers only to the phone app's
+origins), so the playground is hidden.
 
 ## Writing pages
 
@@ -86,9 +89,11 @@ from the spec. Restart the dev server after `./dev.sh spec`.
   area, writing plugins, development. The AudioPi repository keeps only
   `docs/DESIGN.md`, the API contracts (`docs/api/`), `TODO.md`, and plans and
   reviews; its `README.md` links here.
-- One topic per page; the sidebar is in `config.ts`.
+- One topic per page; the sidebar is in `config.mts`, and a new page needs
+  an entry there with its title.
 - Mark what isn't built yet: `<Badge text="planned" type="warning" />`, or a
-  `::: warning` block.
+  `::: warning` block. Alternatives in several languages go in a
+  `::: code-group`, each code block labelled (`` ```sh [curl] ``).
 - Keep `<placeholders>` inside backticks: bare angle brackets are read as
   HTML tags.
 - When a page explains something the code does, the source of truth is the

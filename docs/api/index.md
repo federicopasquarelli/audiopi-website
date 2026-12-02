@@ -24,7 +24,7 @@ debug builds also serve Swagger UI at `/api/docs`.
   [WebSocket](./websocket.md).
 - The Rust types are the source of truth. The OpenAPI spec is generated from
   the handlers (utoipa), and the web app's TypeScript types from the spec.
-  The [reference](./reference.md) and [schemas](./schemas.md) pages on this
+  The [API explorer](./explorer.md) and each REST page's endpoints on this
   site are generated from it too.
 
 ## Conventions
