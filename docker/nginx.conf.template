@@ -1,0 +1,27 @@
+# nginx for the website's container (Dockerfile). ${PORT} is filled in when
+# the container starts; the other $variables are nginx's own.
+server {
+    listen ${PORT};
+    listen [::]:${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # VuePress links pages as /page.html; also accept /page and /dir/.
+    location / {
+        try_files $uri $uri.html $uri/ =404;
+    }
+
+    # Vite's bundles have content hashes in their names.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    error_page 404 /404.html;
+}

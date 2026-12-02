@@ -30,13 +30,21 @@ paths added or removed. `./dev.sh`, `run` and `build` warn when the copy
 differs from a path source. After an API change, run it and commit the copy
 with the pages that describe the change.
 
-It runs in its own small image, `audiopi-dev-docs` (`docker/docs.Dockerfile`:
-the pinned Node image plus `git`), built by `dev.sh` the first time.
+It runs in its own small image, `audiopi-dev-docs` (the `Dockerfile`'s `dev`
+stage: the pinned Node image plus `git`), built by `dev.sh` the first time.
 `git` is there for VuePress's git plugin, which shows each page's "Last
 updated" date and contributors from its history. Contributors' e-mail
 addresses are stripped, and the plugin's changelog (every commit with its
 author's e-mail) is off, so no address reaches the published site. A page
 that isn't committed yet shows neither.
+
+To host the site, the same `Dockerfile`, built to its last stage, builds the
+site on top of the `dev` stage and serves it with nginx
+(`docker/nginx.conf.template`) on `$PORT`, 10000 by default, as a Render
+Docker web service expects. The Node version is pinned there only; after
+changing the `dev` stage, bump `DOCS_IMAGE`'s tag in `dev.sh`. Without the
+full git history in the build context, the "Last updated" dates and
+contributors are missing or wrong.
 
 ## Layout
 
@@ -44,7 +52,8 @@ that isn't committed yet shows neither.
 audiopi-website/
 ├─ dev.sh                       the Docker wrapper
 ├─ .env.example                 AUDIOPI_SPEC_SOURCE, for ./dev.sh spec
-├─ docker/docs.Dockerfile
+├─ Dockerfile                   dev stage (dev.sh) and the hosted site
+├─ docker/nginx.conf.template   nginx for the hosted site
 ├─ scripts/docker-sync.py       refreshes files Docker Desktop serves stale
 ├─ scripts/fetch-spec.py        copies AudioPi's spec into spec/
 ├─ spec/openapi.json            AudioPi's API spec, the copy the API pages use

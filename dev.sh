@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # AudioPi's documentation website (VuePress). npm runs in Docker, in the
-# pinned Node image plus git (docker/docs.Dockerfile); nothing is installed on
+# pinned Node image plus git (the Dockerfile's dev stage); nothing is installed on
 # the host.
 #
 #   ./dev.sh [dev]     dev server in the background at http://localhost:8080,
@@ -19,8 +19,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-NODE_IMAGE="${NODE_IMAGE:-node:24.21.0-alpine3.24}"
-DOCS_IMAGE="audiopi-dev-docs:1"
+DOCS_IMAGE="audiopi-dev-docs:2"
 CONTAINER="audiopi-docs"
 PORT="${DOCS_PORT:-8080}"
 
@@ -41,8 +40,9 @@ fi
 python3 -I "$ROOT/scripts/docker-sync.py"
 
 if ! docker image inspect "$DOCS_IMAGE" >/dev/null 2>&1; then
-  docker build -q --build-arg NODE_IMAGE="$NODE_IMAGE" -t "$DOCS_IMAGE" \
-    -f "$ROOT/docker/docs.Dockerfile" "$ROOT/docker" >/dev/null
+  # The Node version is pinned in the Dockerfile; NODE_IMAGE=<image> overrides it.
+  docker build -q ${NODE_IMAGE:+--build-arg NODE_IMAGE="$NODE_IMAGE"} \
+    --target dev -t "$DOCS_IMAGE" "$ROOT" >/dev/null
 fi
 if ! docker volume inspect audiopi-npm-cache >/dev/null 2>&1; then
   docker run --rm -v audiopi-npm-cache:/npm-cache "$DOCS_IMAGE" chown "$(id -u):$(id -g)" /npm-cache
