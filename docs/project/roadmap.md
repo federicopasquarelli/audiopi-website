@@ -9,7 +9,7 @@ became the way to install it. Some Phase 0 items are deferred on purpose.
 | Phase | Scope | Done when |
 |---|---|---|
 | 0. Foundations | Docker toolchain, Rust workspace, `ap-api` + `ap-events`, `ap-config`, `apctl`, the installer and releases | An install on Raspberry Pi OS runs on the Pi 5 and `apctl` gets `hello` |
-| 1. Core player | Source contract and registry, the library, the queue, MPD, output selection, radio, the first UI | The local library plays on the Pi 5 and Zero 2 W within budgets |
+| 1. Core player | Source contract and registry, the library, the queue, the audio engine, output selection, radio, the first UI | The local library plays on the Pi 5 and Zero 2 W within budgets |
 | 2. First boot | Hotspot + captive portal, wizard, DAC detection, USB automount, SMB/NFS, preseed | A fresh install is set up from a phone with no terminal |
 | 3. Receivers | Spotify (Soloist), AirPlay, Bluetooth both ways, UPnP renderer, hand-over | All wireless sources work and hand over cleanly |
 | 4. Library management | Tag editor, undo journal, import pipeline with an Inbox folder | Tags edited and imports land without a rescan |
@@ -22,7 +22,7 @@ became the way to install it. Some Phase 0 items are deferred on purpose.
 | Phase | Done | Left |
 |---|---|---|
 | 0 | Docker toolchain, Rust workspace, REST + WebSocket with the generated OpenAPI spec, event bus, settings, `apctl`, CI | A first release and a run of the installer, `cargo deny` |
-| 1 | Source contract and registry with `local`; one queue mixing sources with shuffle, repeat, undo and persistence; MPD; the parallel incremental scanner and index; covers; play history; the web app (home, library, album/artist/genre/folder pages, the source browser, Now playing with cover colours, queue, Media Session, settings, in eight languages); playlists of any source; playback resume, fade, crossfade and ReplayGain; internet radio as a plugin; notifications | Smart playlists, M3U/XSPF, file watching, the Zero 2 W budget check |
+| 1 | Source contract and registry with `local`; one queue mixing sources with shuffle, repeat, undo and persistence; MPD, replaced by AudioPi's own engine in December 2026; the parallel incremental scanner and index; covers; play history; the web app (home, library, album/artist/genre/folder pages, the source browser, Now playing with cover colours, queue, Media Session, settings, in eight languages); playlists of any source; playback resume, fade, crossfade and ReplayGain; internet radio as a plugin; notifications | Smart playlists, M3U/XSPF, file watching, the Zero 2 W budget check |
 | 2 | Hotspot, captive portal and Wi-Fi join; the setup wizard; audio output with the boot configuration and reboot; sample rate and mono; USB automount and SMB share (in `os/`) | HAT EEPROM detection, SMB/NFS shares, preseed, drives in the app, tests on a real device |
 | 3 | Spotify, AirPlay and Bluetooth (receiving, and sending in development) as plugins; the plugin system; the audio switch; one shared volume. Spotify, AirPlay and Bluetooth tried on a Pi 4 with real devices | The Spotify expiry warning in the app, AirPlay next/previous/volume, AirPlay 2, Bluetooth sending on a Pi, UPnP renderer |
 | 4–5 | Tag editing, written safely and indexed at once | In-place FLAC/AIFF saves, undo, cover art, patterns, MusicBrainz, the import pipeline, Soulseek |

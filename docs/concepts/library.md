@@ -57,7 +57,7 @@ must match a word or its start. Results are ranked by bm25, title first.
   (median cut) of any source and publishes them as `cover.palette`. Only the
   latest is kept, in memory.
 
-## MPD's own database isn't used
+## One library index
 
-MPD plays files by absolute path. Browsing and search use only AudioPi's
+The engine plays files by absolute path. Browsing and search use only AudioPi's
 index.

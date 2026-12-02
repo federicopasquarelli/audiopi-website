@@ -1,20 +1,20 @@
 # The queue
 
-`ap-player` owns the queue. MPD is only the audio engine: it gets a window
+`ap-player` owns the queue. The audio engine (`ap-engine`) only gets a window
 of the queue, the current item and the next one, which is all it needs for
-gapless playback (MPD in consume mode, files added by absolute path).
+gapless playback (files opened by absolute path).
 
 | Why | |
 |---|---|
-| One queue for every source | Library files, SoundCloud, Bandcamp and future sources mix freely; MPD only knows files and URLs |
-| Large queues stay cheap | Adding a 5,000-track folder doesn't mean 5,000 MPD commands, so the Zero 2 W stays responsive |
+| One queue for every source | Library files, SoundCloud, Bandcamp and future sources mix freely; the engine only knows files and URLs |
+| Large queues stay cheap | Adding a 5,000-track folder is one database transaction, and the engine hears of two items at a time, so the Zero 2 W stays responsive |
 | Shuffle order is AudioPi's | Up next shows the real play order |
 | Persistence | Queue, position and modes survive restarts |
 | Undo | A replaced queue can be restored |
 
 That's the device's own player. Each phone that plays on itself gets a
 player of its own on the device, with its own queue, and its phone is
-its engine instead of MPD. Switching between the device and a phone copies
+its engine instead of the device's. Switching between the device and a phone copies
 the queue across. See [Playing on your phone](../guide/playback.md#playing-on-your-phone)
 and [Sending the queue](../api/rest/player.md#sending-the-queue).
 
@@ -33,7 +33,7 @@ was even if a source is missing; those items are skipped when they come up.
   (`local:album/3`), never thousands of URIs, and the source returns its
   items in play order.
 - Resolve happens right before an item plays, every time: the source
-  returns what MPD should open (a file path, a URL, or an HLS playlist for the
+  returns what the engine should open (a file path, a URL, or an HLS playlist for the
   stream proxy). Because this happens every time, URLs that expire are fine.
 
 An item its source can't resolve is marked `unplayable` and skipped, with
@@ -72,13 +72,13 @@ queued. A track deleted while AudioPi was off leaves the queue at start.
 
 After a restart the player comes back paused at the saved position, or
 playing with `playback.resume` on. Whether it should be playing is the
-player's own state (start, pause, stop, the queue ending), never MPD's
-reports: MPD says it stopped as it shuts down.
+player's own state (start, pause, stop, the queue ending), never the engine's
+reports: an engine may say it stopped as it goes away.
 
 An item that can't play *yet* (its USB drive still being mounted at boot,
 the network not up) isn't skipped: the player waits, for up to 2 minutes,
 for its source to say it's available (`SourceEvent::Available`), unless a
-command, a receiver or MPD going away ends the wait first. Nothing polls: the
+command, a receiver or the engine going away ends the wait first. Nothing polls: the
 local source says so when a library folder's drive is mounted, a plugin when
 it becomes ready, and `audiopid` for every source when the device comes
 online.
@@ -90,6 +90,6 @@ version, size, current item and totals, never its items, which clients load
 a page at a time from `GET /queue/items` (and again when the version
 changes). The player state comes as `player.state`: one per change,
 after it took place
-(the player reads MPD's status first), and none while nothing changes.
+(the player reads the engine's status first), and none while nothing changes.
 There are no periodic events or position ticks: `position_ms` comes with
 `position_ts`, and clients interpolate.

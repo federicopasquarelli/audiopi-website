@@ -16,8 +16,8 @@ option.
 - `audiopid` links no GPL or LGPL code: lofty (MIT/Apache) for tags,
   pure-Rust or BSD/MIT crates elsewhere. Every new dependency gets a license
   check.
-- GPL programs run as separate processes: MPD, BlueZ, shairport-sync,
-  Samba, ntfs-3g's `ntfsfix`, upmpdcli. They're installed from Debian's and
+- GPL programs run as separate processes: BlueZ, shairport-sync,
+  Samba, ntfs-3g's `ntfsfix`, and ffmpeg when you install it. They're installed from Debian's and
   Raspberry Pi's archives, which provide their sources; AudioPi doesn't
   redistribute them.
 - Spotify Soloist is Spotify's proprietary software, downloaded on the

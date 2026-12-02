@@ -273,8 +273,8 @@ const boards = [
         <div class="eyebrow">Under the hood</div>
         <h2 class="section-title">One small Rust daemon, with established programs beside it</h2>
         <p class="section-text">
-          <code>audiopid</code> holds every AudioPi feature in one process: the API, the queue, the library, the
-          plugins. MPD, PipeWire, BlueZ and NetworkManager run beside it, as separate processes.
+          <code>audiopid</code> holds every AudioPi feature in one process: the API, the queue and its audio
+          engine, the library, the plugins. PipeWire, BlueZ and NetworkManager run beside it, as separate processes.
         </p>
       </div>
       <ArchitectureDiagram />

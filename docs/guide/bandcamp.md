@@ -39,7 +39,7 @@ own domain work too.
 
 ## What plays
 
-- Every track an artist lets stream plays in full, as MP3 at 128 kbps. MPD
+- Every track an artist lets stream plays in full, as MP3 at 128 kbps. AudioPi
   plays it straight from Bandcamp and seeks at once.
 - Some releases stream only a few tracks before you buy them. The others are
   listed on the album page but can't be played. Elsewhere (search, an

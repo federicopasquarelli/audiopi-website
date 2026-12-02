@@ -35,7 +35,7 @@ paused, but the switch is what keeps it silent.
 - `audiopid` starts every plugin with
   `PIPEWIRE_PROPS={ audiopi.source = "<id>" }`, which the programs it starts
   inherit (Soloist, shairport-sync), so their streams carry the tag.
-- MPD's unit tags the queue's stream `queue`.
+- The engine tags the queue's stream `queue`.
 - Audio a plugin's programs don't make is claimed by its manifest's
   `streams`: the Bluetooth plugin claims `device.api = "bluez5"`, the phone's
   stream made by PipeWire's Bluetooth plugin.
@@ -47,7 +47,7 @@ All sources share one volume, so the level stays the same at a hand-over:
 
 - A receiver with the `volume` capability that takes the output is set to
   AudioPi's level (and mute). Changes made in its app become AudioPi's
-  level. When the queue takes the output back, MPD gets that level.
+  level. When the queue takes the output back, the engine gets that level.
 - Before it plays, an active receiver (picked in its app) already follows
   AudioPi's level, so its app's slider shows it.
 - A level reported within 3 s of the one just sent is treated as stale (or
@@ -57,7 +57,7 @@ All sources share one volume, so the level stays the same at a hand-over:
   AudioPi's, and AudioPi's volume commands are refused while it holds the
   output.
 
-Volume curves: MPD's PipeWire output is cubic (it writes `(v/100)³`), and so
+Volume curves: the engine's volume is cubic (it scales the samples by `(v/100)³`), and so
 is Soloist, so Spotify's number passes through unchanged. Bluetooth's
 absolute volume (0–127) maps linearly to 0–100.
 

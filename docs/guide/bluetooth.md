@@ -86,10 +86,10 @@ nothing yet. With **Remote control** off, its buttons do nothing.
 A remote connecting or disconnecting is a notification too (see below), so
 you'll see one each time it goes to sleep and wakes up again.
 
-::: warning Remotes aren't tried with a real one yet
-They're tested with a simulated adapter and input devices. In Receive mode,
-the search only finds Bluetooth Low Energy remotes (most are); a classic
-Bluetooth remote is found in Send mode.
+::: warning Only the Satechi R2 has been tried
+Other remotes are tested with a simulated adapter and input devices. In
+Receive mode, the search only finds Bluetooth Low Energy remotes (most are);
+a classic Bluetooth remote is found in Send mode.
 :::
 
 ## Notifications
@@ -105,7 +105,9 @@ speakers), or Remote control is turned on or off (for remotes).
 
 - Switching the mode disconnects what was connected the other way, and an
   audio link that goes the wrong way for the mode is dropped.
-- On the Zero 2 W and 3B+, Wi-Fi and Bluetooth share one radio, so streaming
-  over both at once can stutter. A wired network helps.
+- Wi-Fi and Bluetooth share one radio on every Pi, so streaming over both at
+  once can stutter, most of all on the Zero 2 W and 3B+. Keep Wi-Fi
+  **Power saving** off (Settings → Network, the default): with it on,
+  Bluetooth audio drops out and lags. A wired network helps too.
 - The active codec (SBC, AAC, aptX, LDAC as PipeWire supports them) isn't
   shown yet.

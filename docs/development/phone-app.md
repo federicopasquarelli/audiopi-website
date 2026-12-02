@@ -167,7 +167,7 @@ The device keeps a player for each phone, next to its own: the phone's own
 queue, play order, position, modes and volume, saved on the device. That
 player stays in charge and tells the phone what to play over the engine
 socket ([WebSocket](../api/websocket.md#the-engine-socket)); the phone is
-its engine, as MPD is the device player's.
+its engine, as `ap-engine` is the device player's.
 
 - **The phone's id** (`phone_id`, a random id `PhonePlayer.java` makes once
   and keeps in the app's preferences) names its player on the device. It's

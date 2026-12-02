@@ -37,7 +37,7 @@ and `message` come in an `error` reply.
 | 502 | `network_error` | NetworkManager failed |
 | 502 | `reboot_failed` / `shutdown_failed` | The system refused |
 | 503 | `source_unavailable` | A source can't serve this now (offline, signed out), or a receiver holding the output doesn't support the control |
-| 503 | `player_unavailable` | MPD isn't connected (a phone's player: the phone isn't) |
+| 503 | `player_unavailable` | The audio engine isn't connected to PipeWire (a phone's player: the phone isn't) |
 
 The [engine socket](./websocket.md#the-engine-socket) has no error replies:
 it's closed (code 1008) with a reason, `hello_first`, `bad_id`, or

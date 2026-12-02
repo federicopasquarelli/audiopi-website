@@ -48,7 +48,7 @@ In the web app, install the [Logs](./logs.md) plugin. On a dev Pi, run
 
 ```sh
 journalctl -u audiopid -b --no-pager
-systemctl --user status audiopi-mpd pipewire wireplumber   # as the audio user
+systemctl --user status pipewire wireplumber   # as the audio user
 ```
 
 Plugins' output goes into `audiopid`'s log. Install scripts log into the

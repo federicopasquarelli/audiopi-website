@@ -51,6 +51,5 @@ fixed rate, the samples reach the DAC unchanged. More in
 
 ## Not yet
 
-HAT detection by its EEPROM, a test tone, hardware mixer volume, direct ALSA
-mode (MPD straight to the DAC, bypassing PipeWire), parametric EQ and room
-correction.
+HAT detection by its EEPROM, a test tone, hardware mixer volume, parametric
+EQ and room correction.

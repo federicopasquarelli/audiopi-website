@@ -1,6 +1,6 @@
 # Player
 
-The player owns the queue; MPD only plays a window of it. Every command
+The player owns the queue; the audio engine only plays a window of it. Every command
 answers with the new `PlayerState`, and the same state is pushed on the
 `player` topic.
 
@@ -29,7 +29,7 @@ the device's player.
 | `shuffle`, `repeat` | `repeat`: `off` / `all` / `one` |
 | `stop_after_current` | Stops when the current item ends |
 | `has_previous`, `has_next`, `can_seek` | What the controls can do now |
-| `available` | MPD is connected (a phone's player: the phone is connected) |
+| `available` | The audio engine is connected (a phone's player: the phone is connected) |
 | `source` | Who's playing: the receiver holding the output, else the current item's source |
 | `external` | A receiver holds the output |
 
@@ -58,7 +58,7 @@ the device's player.
 | 409 | `phone_not_connected` | `player.transfer` to a phone whose engine socket isn't open |
 | 422 | `bad_request` | A body of the wrong shape |
 | 422 | `invalid_params` | `player.transfer` between two phones |
-| 503 | `player_unavailable` | MPD isn't connected (a phone's player: the phone isn't) |
+| 503 | `player_unavailable` | The audio engine isn't connected to PipeWire (a phone's player: the phone isn't) |
 | 503 | `source_unavailable` | The receiver holding the output doesn't support that control |
 
 ## Receivers
@@ -151,9 +151,6 @@ forwarded, and the source's status and lengths come back as they are.
 | 404 | `not_found` | An unknown or expired token, or a forgotten phone's |
 | 415 | `unsupported_media` | A live HLS stream (the phone skips it) |
 | 502 | `upstream_failed` | The source's server failed |
-
-`GET /api/v1/player/stream`, the device's output as one endless WAV
-stream, is still there for API clients. The web app no longer uses it.
 
 ## Phones
 

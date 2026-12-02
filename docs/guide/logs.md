@@ -21,7 +21,6 @@ Pick a service, or **All services** to see everything in order:
 |---|---|
 | AudioPi | AudioPi itself: the player, the library, the network, the API |
 | Plugins | Each plugin's own lines, marked with the plugin's name |
-| Music player (MPD) | What plays AudioPi's queue |
 | Sound (PipeWire), Sound routing (WirePlumber) | The sound system and what goes to the output |
 | Network | NetworkManager and Wi-Fi |
 | Bluetooth | BlueZ (once the Bluetooth plugin is installed) |

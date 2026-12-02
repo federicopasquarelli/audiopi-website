@@ -1,6 +1,6 @@
 # Playback and the queue
 
-AudioPi keeps the queue itself. MPD only plays the current item and the
+AudioPi keeps the queue itself. Its engine only plays the current item and the
 next one (for gapless playback), so one queue can mix sources, hold thousands
 of items cheaply, show the real shuffle order and survive restarts. More in [Concepts → The queue](../concepts/queue.md).
 
@@ -49,7 +49,7 @@ found deleted), it leaves the queue.
 
 | Setting | Default | |
 |---|---|---|
-| Resume after a restart (`playback.resume`) | Off | After a restart (of AudioPi, the device, or MPD), play again if it was playing, from where it was. Off: it comes back paused at the same position |
+| Resume after a restart (`playback.resume`) | Off | After a restart (of AudioPi or the device), play again if it was playing, from where it was. Off: it comes back paused at the same position |
 | Fade (`playback.fade_ms`) | 0 | 0–2000 ms. Pause, stop and skips fade out first; resume fades in |
 | Crossfade (`playback.crossfade_ms`) | Off | 1–10 s. The end of each track blends into the start of the next. Off, tracks are gapless |
 | Volume levelling (`playback.replay_gain`) | Off | ReplayGain from your files' tags: per track, per album, or automatic (per album in order, per track when shuffled). Files without the tags play as they are |

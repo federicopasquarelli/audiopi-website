@@ -44,7 +44,7 @@
 
 ## Licensing as a boundary
 
-`audiopid` links no GPL or LGPL code. GPL programs (MPD, BlueZ,
+`audiopid` links no GPL or LGPL code. GPL programs (BlueZ,
 shairport-sync, Samba) run as separate processes.
 
 ## Remote access

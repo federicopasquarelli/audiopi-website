@@ -20,6 +20,7 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `library.roots` | `["/data/music"]` | Absolute paths, no trailing `/`, no `.`/`..`/`//`, none inside another, at most 32. Changing it starts a scan. A patch replaces the whole list |
 | `library.history_days` | `90` | 0–3650. Plays older than this are dropped from the history; `0` keeps them forever |
 | `notifications.kinds` | `{}` | Kinds of [notification](./notifications.md) turned on (`true`) or off (`false`): `library_scan` for the system's, `<plugin>.<kind>` for a plugin's (`bluetooth.device_connected`). A kind left out takes its default. Merged kind by kind; `null` puts one back to its default |
+| `network.wifi_power_save` | `false` | Wi-Fi power saving. Off, because on the Pi it makes Bluetooth audio drop out and lag. A change reconnects the Wi-Fi network in use |
 | `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart |
 | `setup.completed` | `false` | While `false`, the app shows the setup wizard |
 
@@ -34,7 +35,8 @@ rule is `invalid_setting`. On any error nothing changes.
 
 ## Plugin settings
 
-The Plugins page lists every plugin, with **Install** for the ones not
+The Plugins page (in the sidebar, or the last row of the Settings page on
+a phone) lists every plugin, with **Install** for the ones not
 installed. A plugin that can be misused (Soulseek, which can download
 music unlawfully) first shows a disclaimer: **Install** stays off until you
 tick "I've read this and accept it", and it asks again at every install.

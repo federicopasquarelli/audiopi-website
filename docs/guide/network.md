@@ -18,6 +18,16 @@ use, the device leaves it at once.
 **Scan** looks for networks again. The radio can't scan while the hotspot is
 open, so the list then is the one from before it opened.
 
+## Power saving
+
+**Power saving**, in the Wi-Fi card, lets the Wi-Fi radio doze between
+packets to save a little power. It's off by default and best left off if you
+play to AudioPi over Bluetooth: on the Pi, Wi-Fi and Bluetooth share one
+radio, and with power saving on, Bluetooth audio drops out and lags behind.
+It applies to every saved network and to the ones joined later. Changing it
+reconnects the network in use, so the page may stop responding for a few
+seconds.
+
 ## The setup hotspot
 
 When the device has been offline for 30 seconds (no cable, no Wi-Fi), it

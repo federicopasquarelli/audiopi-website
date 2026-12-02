@@ -1,7 +1,8 @@
 # The dev stack
 
-`./dev.sh run` starts `audiopid` in a container on your PC, with MPD in a
-second container next to it. Hardware is simulated:
+`./dev.sh run` starts `audiopid` in a container on your PC, with PipeWire
+and WirePlumber in a second container next to it, set up like the device's.
+Hardware is simulated:
 
 | What | Simulation | Override |
 |---|---|---|
@@ -38,23 +39,30 @@ address.
 
 ## Hearing it
 
-MPD runs in its own container. To hear it on your PC:
+The queue plays into the dev stack's own PipeWire, which uses the device's
+config (allowed sample rates, the mono mix). With no sound card it plays to
+*Nowhere*, in real time. To hear it on your PC:
 
 ```sh
-./dev.sh audio on      # MPD → this PC's speakers through PipeWire's TCP module on 127.0.0.1:4713
+./dev.sh audio on      # this PC's speakers, through PipeWire's TCP module on 127.0.0.1:4713
 ./dev.sh audio status
 ./dev.sh audio off
 ```
 
-It lasts until you log out. The fallback is an MP3 stream at
-<http://localhost:8600>.
+The dev stack connects within 2 s and moves what's playing to the speakers;
+after `off` it goes back to Nowhere. The module lasts until you log out.
+PipeWire's log: `./dev.sh pipewire-logs`.
 
-## Why MPD shares audiopid's PID namespace
+`AUDIOPI_ENGINE=null ./dev.sh run` plays without PipeWire, silently.
 
-MPD only lets Unix-socket clients add files by absolute path when it can see
-the client's process, which it can't across PID namespaces ("Access to local
-files via TCP is not allowed"). So the MPD container shares `audiopid`'s
-network and PID namespaces. On the device both run in the host namespace.
+`audiopid`'s container shares the PipeWire container's PID namespace, as
+both share the host's on a device. PipeWire looks at each client's
+`/proc/<pid>/root`; a client it can't see is taken for a flatpak app, and
+its writes to PipeWire's settings (the fixed sample rate, mono) are refused.
+
+The dev stack has no ffmpeg, so HE-AAC, APE, WavPack, Musepack and Speex
+behave as on a device without it: skipped, HE-AAC played without its high
+band.
 
 ## Docker Desktop notes
 

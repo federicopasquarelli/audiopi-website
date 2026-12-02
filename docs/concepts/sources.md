@@ -8,7 +8,7 @@ and the web app know nothing about any particular one.
 
 | Kind | Who picks the music | Audio path | Examples |
 |---|---|---|---|
-| Catalogue | The AudioPi app: browse, search, queue | AudioPi fetches the audio and MPD plays it | The library, SoundCloud, Bandcamp; later radio, Subsonic, podcasts, CD |
+| Catalogue | The AudioPi app: browse, search, queue | AudioPi fetches the audio and its engine plays it | The library, SoundCloud, Bandcamp; later radio, Subsonic, podcasts, CD |
 | Receiver | An app on another device | The receiver's program plays into PipeWire | Spotify Connect, AirPlay, Bluetooth; later UPnP/OpenHome |
 | Live | A signal on a physical input | PipeWire capture → output | Line in, S/PDIF in <Badge text="planned" type="warning" /> |
 
@@ -67,7 +67,7 @@ Subsonic servers) will have an instance in the prefix: `subsonic@home:…`.
 | `browse(node, offset, limit)` | The app opens the source or one of its nodes | A page of nodes |
 | `search(query, offset, limit)` | The Search page | A page of nodes |
 | `expand(uris)` | `queue.replace` / `queue.add` with the source's URIs | The items, in play order |
-| `resolve(uri)` | Right before an item plays (every time) | A `Playable`: a file path or URL for MPD, or an HLS playlist for the stream proxy |
+| `resolve(uri)` | Right before an item plays (every time) | A `Playable`: a file path or URL for the engine, or an HLS playlist for the stream proxy |
 | `started(uri)` | An item started playing | – |
 | `control(…)` | A receiver holding the output gets the app's controls | – |
 
