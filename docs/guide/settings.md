@@ -35,7 +35,8 @@ rule is `invalid_setting`. On any error nothing changes.
 
 ## Plugin settings
 
-The Plugins page lists every plugin, with **Install** for the ones not
+The Plugins page (in the sidebar, or the last row of the Settings page on
+a phone) lists every plugin, with **Install** for the ones not
 installed. A plugin that can be misused (Soulseek, which can download
 music unlawfully) first shows a disclaimer: **Install** stays off until you
 tick "I've read this and accept it", and it asks again at every install.

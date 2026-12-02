@@ -7,9 +7,11 @@ tablet or a computer; there's nothing to install.
 ## Layout
 
 On a phone (the default layout) there's a bottom bar (Home, Library,
-Search, Queue, Settings, Plugins) with a mini player above it; tap the mini
-player for Now playing. From 768 px wide, a sidebar and a player bar at the
-bottom take their place.
+Search, Queue, Settings) with a mini player above it; tap the mini player
+for Now playing. Plugins is the last row of the Settings page, and the
+pages plugins add (Soulseek, Logs, Equalizer…) are listed on the Library
+page. From 768 px wide, a sidebar and a player bar at the bottom take their
+place; the sidebar lists Plugins and the plugins' pages too.
 
 Every page has its own URL (`/library/albums/3`, `/settings/audio`), so the
 back button, bookmarks and shared links work.
