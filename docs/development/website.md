@@ -61,7 +61,7 @@ audiopi-website/
    │                            each folder's own page is its index.md
    ├─ public/                   logo and favicon
    └─ .vitepress/
-      ├─ config.mts             navbar, sidebar, search, edit links
+      ├─ config.mts             navbar, sidebar, search, edit links, analytics
       └─ theme/
          ├─ index.ts            the default theme and the components
          ├─ style.css           the accent colour and font

@@ -2,6 +2,8 @@ import { defineConfig } from 'vitepress'
 
 const REPO = 'https://github.com/federicopasquarelli/audiopi'
 const WEBSITE_REPO = 'https://github.com/federicopasquarelli/audiopi-website'
+// Google Analytics 4 measurement ID (G-XXXXXXXXXX). Empty: no analytics.
+const GA_ID = 'G-29J1QJKN32'
 
 export default defineConfig({
   lang: 'en-US',
@@ -11,6 +13,24 @@ export default defineConfig({
   cleanUrls: true,
   // "Last updated" from each page's git history (the docs image has git).
   lastUpdated: true,
+
+  // Google Analytics, in built pages only (transformHead doesn't run on the
+  // dev server). GA4 counts the client-side page changes itself (enhanced
+  // measurement's "page changes based on browser history events").
+  transformHead() {
+    if (!GA_ID) return
+    return [
+      ['script', { async: '', src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` }],
+      [
+        'script',
+        {},
+        `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`,
+      ],
+    ]
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
