@@ -173,6 +173,4 @@ curl -X DELETE http://audiopi.local/api/v1/phones/3f9a0c1d2b4e5f60
 
 ## Endpoints
 
-<ApiOperations tag="player" />
-
-<ApiOperations tag="phones" />
+<ApiSpec :tags="['player', 'phones']" />

@@ -60,4 +60,4 @@ they're the commands `notifications.read` and `notifications.delete`.
 
 ## Endpoints
 
-<ApiOperations tag="notifications" />
+<ApiSpec :tags="['notifications']" />

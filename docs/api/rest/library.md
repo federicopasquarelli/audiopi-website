@@ -108,4 +108,4 @@ WebSocket: `library.move`.
 
 ## Endpoints
 
-<ApiOperations tag="library" />
+<ApiSpec :tags="['library']" />

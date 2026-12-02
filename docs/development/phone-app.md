@@ -97,7 +97,7 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   (`androidScheme: 'http'`, since an https page couldn't call the device's
   plain http) and at `capacitor://localhost` on iOS. `audiopid` accepts these
   origins, and only these: CORS on the REST API, and the WebSocket's origin
-  check. See [the API's conventions](../api/README.md).
+  check. See [the API's conventions](../api/index.md).
 - **Android project edits:** `android:usesCleartextTraffic="true"` in the
   manifest, so the device can be reached over plain http. `@capacitor/app`
   handles the back button: it goes back in the WebView's history, then

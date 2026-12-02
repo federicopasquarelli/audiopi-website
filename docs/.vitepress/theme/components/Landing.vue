@@ -127,9 +127,9 @@ const boards = [
             Bluetooth, SoundCloud and Bandcamp from one web app.
           </p>
           <div class="cta">
-            <RouteLink to="/guide/" class="btn primary">Get started</RouteLink>
-            <RouteLink to="/concepts/" class="btn">How it works</RouteLink>
-            <RouteLink to="/api/" class="btn ghost">Explore the API →</RouteLink>
+            <a href="/guide/" class="btn primary">Get started</a>
+            <a href="/concepts/" class="btn">How it works</a>
+            <a href="/api/" class="btn ghost">Explore the API →</a>
           </div>
           <div class="eq" aria-hidden="true">
             <span v-for="n in 24" :key="n" :style="{ animationDelay: `${(n * 137) % 900}ms` }" />
@@ -180,7 +180,7 @@ const boards = [
       </div>
       <p class="stats-note">
         Every release is held to these budgets, which the smallest board sets.
-        <RouteLink to="/project/goals">Design goals →</RouteLink>
+        <a href="/project/goals">Design goals →</a>
       </p>
     </section>
 
@@ -210,8 +210,8 @@ const boards = [
         </div>
       </div>
       <p class="more">
-        <RouteLink to="/concepts/sources">How sources work →</RouteLink>
-        <RouteLink to="/plugins/">Write your own plugin →</RouteLink>
+        <a href="/concepts/sources">How sources work →</a>
+        <a href="/plugins/">Write your own plugin →</a>
       </p>
     </section>
 
@@ -246,8 +246,8 @@ const boards = [
           <li>Gapless <code>seq</code> numbers, so a client can tell when it missed an event</li>
         </ul>
         <div class="cta">
-          <RouteLink to="/api/quickstart" class="btn primary">API quickstart</RouteLink>
-          <RouteLink to="/api/reference" class="btn">Endpoint reference</RouteLink>
+          <a href="/api/quickstart" class="btn primary">API quickstart</a>
+          <a href="/api/explorer" class="btn">API explorer</a>
         </div>
       </div>
       <div class="code-card">
@@ -278,7 +278,7 @@ const boards = [
         </p>
       </div>
       <ArchitectureDiagram />
-      <p class="more"><RouteLink to="/concepts/">Read the architecture →</RouteLink></p>
+      <p class="more"><a href="/concepts/">Read the architecture →</a></p>
     </section>
 
     <!-- Hardware -->
@@ -302,7 +302,7 @@ const boards = [
           <div class="board-ram">{{ b.ram }}</div>
         </div>
       </div>
-      <p class="more"><RouteLink to="/guide/hardware">Supported hardware and DACs →</RouteLink></p>
+      <p class="more"><a href="/guide/hardware">Supported hardware and DACs →</a></p>
     </section>
 
     <!-- Closing -->
@@ -316,8 +316,8 @@ const boards = [
         polling in the app, so it runs fully on a 512 MB Raspberry Pi Zero 2 W.
       </p>
       <div class="cta center">
-        <RouteLink to="/guide/" class="btn primary">Read the guide</RouteLink>
-        <RouteLink to="/project/roadmap" class="btn">See the roadmap</RouteLink>
+        <a href="/guide/" class="btn primary">Read the guide</a>
+        <a href="/project/roadmap" class="btn">See the roadmap</a>
         <a href="https://github.com/federicopasquarelli/audiopi" class="btn ghost" target="_blank" rel="noopener">GitHub</a>
       </div>
       <p class="fineprint">MIT OR Apache-2.0 · Spotify, AirPlay and Bluetooth are trademarks of their owners.</p>
@@ -330,7 +330,7 @@ const boards = [
   --lp-max: 1180px;
   --lp-radius: 18px;
   overflow: hidden;
-  color: var(--vp-c-text);
+  color: var(--vp-c-text-1);
 }
 
 .lp h1,
@@ -354,7 +354,7 @@ const boards = [
 }
 
 .muted {
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-3);
 }
 
 /* ---------- Hero ---------- */
@@ -373,7 +373,7 @@ const boards = [
   pointer-events: none;
 }
 
-[data-theme='dark'] .fluid {
+.dark .fluid {
   opacity: 0.28;
 }
 
@@ -417,7 +417,7 @@ const boards = [
   background: color-mix(in srgb, var(--vp-c-bg) 70%, transparent);
   backdrop-filter: blur(8px);
   font-size: 0.82rem;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .dot {
@@ -440,7 +440,7 @@ const boards = [
   max-width: 36rem;
   font-size: 1.15rem;
   line-height: 1.65;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .cta {
@@ -461,7 +461,7 @@ const boards = [
   border-radius: 999px;
   border: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);
-  color: var(--vp-c-text) !important;
+  color: var(--vp-c-text-1) !important;
   font-weight: 600;
   text-decoration: none !important;
   transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
@@ -469,7 +469,7 @@ const boards = [
 
 .btn:hover {
   transform: translateY(-1px);
-  border-color: var(--vp-c-accent);
+  border-color: var(--vp-c-brand-1);
 }
 
 .btn.primary {
@@ -482,7 +482,7 @@ const boards = [
 .btn.ghost {
   border-color: transparent;
   background: transparent;
-  color: var(--vp-c-accent) !important;
+  color: var(--vp-c-brand-1) !important;
 }
 
 .eq {
@@ -544,8 +544,8 @@ const boards = [
   display: inline-block;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: var(--vp-c-accent-soft);
-  color: var(--vp-c-accent);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -558,14 +558,14 @@ const boards = [
 }
 
 .artist {
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .bar {
   margin-top: 1.1rem;
   height: 5px;
   border-radius: 3px;
-  background: var(--vp-c-control-hover);
+  background: var(--vp-c-default-soft);
   overflow: hidden;
 }
 
@@ -587,13 +587,13 @@ const boards = [
   justify-content: space-between;
   margin-top: 0.4rem;
   font-size: 0.75rem;
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
 }
 
 .format {
   font-weight: 600;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .controls {
@@ -608,7 +608,7 @@ const boards = [
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: var(--vp-c-text);
+  stroke: var(--vp-c-text-1);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -620,7 +620,7 @@ const boards = [
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--vp-c-text);
+  background: var(--vp-c-text-1);
 }
 
 .play svg {
@@ -645,7 +645,7 @@ const boards = [
 
 .dots span.on {
   width: 18px;
-  background: var(--vp-c-accent);
+  background: var(--vp-c-brand-1);
 }
 
 .swap-enter-active,
@@ -692,13 +692,13 @@ const boards = [
   margin-top: 0.4rem !important;
   text-align: center;
   font-size: 0.88rem;
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-3);
 }
 
 .stat-label {
   margin-top: 0.2rem;
   font-size: 0.9rem;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 /* ---------- Sections ---------- */
@@ -726,7 +726,7 @@ const boards = [
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--vp-c-accent);
+  color: var(--vp-c-brand-1);
 }
 
 .section-title {
@@ -741,7 +741,7 @@ const boards = [
   margin: 1rem auto 0 !important;
   font-size: 1.08rem;
   line-height: 1.7;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .grid {
@@ -769,7 +769,7 @@ const boards = [
 .card:hover,
 .feature:hover {
   transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--vp-c-accent) 50%, var(--vp-c-divider));
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 50%, var(--vp-c-divider));
   box-shadow: 0 18px 40px -24px rgb(124 58 237 / 45%);
 }
 
@@ -809,7 +809,7 @@ const boards = [
 .card-text {
   margin-top: 0.5rem !important;
   line-height: 1.6;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .feature {
@@ -863,7 +863,7 @@ const boards = [
   position: relative;
   padding-left: 1.8rem;
   margin: 0.55rem 0;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .checks li::before {
@@ -945,7 +945,7 @@ const boards = [
 }
 
 .board-ram {
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
   font-size: 0.9rem;
 }
 
@@ -973,13 +973,13 @@ const boards = [
   margin: 1rem auto 0 !important;
   font-size: 1.1rem;
   line-height: 1.7;
-  color: var(--vp-c-text-mute);
+  color: var(--vp-c-text-2);
 }
 
 .fineprint {
   margin-top: 3rem !important;
   font-size: 0.82rem;
-  color: var(--vp-c-text-subtle);
+  color: var(--vp-c-text-3);
 }
 
 /* ---------- Responsive ---------- */

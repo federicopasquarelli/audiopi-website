@@ -46,4 +46,4 @@ where to go next (`http://audiopi.local`) before you send it.
 
 ## Endpoints
 
-<ApiOperations tag="network" />
+<ApiSpec :tags="['network']" />

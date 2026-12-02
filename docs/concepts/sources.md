@@ -104,7 +104,7 @@ list in the API. A custom panel per source is a last resort.
 
 Inside `audiopid`, a plugin *is* a `Source` (`ExternalSource`), so the player
 can't tell them apart. Unofficial integrations (undocumented APIs, scraping)
-are always plugins. See [Plugins](../plugins/README.md).
+are always plugins. See [Plugins](../plugins/index.md).
 
 ## What the core provides
 

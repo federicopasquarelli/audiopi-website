@@ -44,4 +44,4 @@ it's closed (code 1008) with a reason, `hello_first`, `bad_id`, or
 `too_many_phones` for a new phone past the 8 a device keeps.
 
 Each area's page lists its own errors, and every endpoint's responses are in
-the [reference](./reference.md).
+the [API explorer](./explorer.md).

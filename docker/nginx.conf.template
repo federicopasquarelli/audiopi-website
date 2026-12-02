@@ -11,7 +11,8 @@ server {
     gzip on;
     gzip_types text/css application/javascript application/json image/svg+xml;
 
-    # VuePress links pages as /page.html; also accept /page and /dir/.
+    # VitePress links pages as /page (cleanUrls); the files are /page.html and
+    # /dir/index.html.
     location / {
         try_files $uri $uri.html $uri/ =404;
     }

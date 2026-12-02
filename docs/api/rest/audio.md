@@ -50,4 +50,4 @@ too, applied at once through PipeWire. See the
 
 ## Endpoints
 
-<ApiOperations tag="audio" />
+<ApiSpec :tags="['audio']" />

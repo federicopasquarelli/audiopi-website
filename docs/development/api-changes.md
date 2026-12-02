@@ -28,9 +28,8 @@ Rust handlers + types ──utoipa──▶ docs/api/openapi.json ──openapi-
    `ui/packages/api/src/schema.d.ts`.
 5. Update the docs in the same change: `docs/api/rest.md`,
    `docs/api/websocket.md`, and the matching page here. The
-   [reference](../api/reference.md), [schemas](../api/schemas.md) and
-   [commands](../api/commands.md) pages are built from the website's own
-   copy of the spec: run `./dev.sh spec` in the website repository and
+   [API explorer](../api/explorer.md) and each REST page's endpoints are
+   built from the website's own copy of the spec: run `./dev.sh spec` in the website repository and
    commit `spec/openapi.json` with the pages that describe the change.
 
 CI fails if `openapi.json` or `schema.d.ts` aren't up to date.

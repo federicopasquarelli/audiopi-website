@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-AudioPi's documentation website (VuePress 2, default theme). AudioPi itself
+AudioPi's documentation website (VitePress, default theme). AudioPi itself
 is the sibling repository `../audiopi` (its `CLAUDE.md` has the project's
 rules); the API pages are generated from `spec/openapi.json`, a copy of its
 `docs/api/openapi.json` made by `./dev.sh spec` (source: `AUDIOPI_SPEC_SOURCE`
