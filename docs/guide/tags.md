@@ -61,8 +61,9 @@ failure there leaves the original as it was.
 Don't unplug the drive or cut the power while tags are being written.
 
 - The file's main tag is written (ID3v2 for MP3/WAV/AIFF, Vorbis comments for
-  FLAC/Ogg/Opus, MP4 atoms, APE). Its other tags, the embedded cover and
-  fields AudioPi doesn't know about stay as they were.
+  FLAC/Ogg/Opus, MP4 atoms, APE). Its other tags and the
+  fields AudioPi doesn't know about stay as they were, and so does the
+  embedded cover: only the MusicBrainz plugin (above) adds one.
 - Only the edited files are re-indexed (no rescan), and the app updates at
   once. Changing an album's title or album artist regroups its tracks under
   a new album; the album page follows them.
@@ -77,6 +78,6 @@ and are quick.
 
 ## Not yet
 
-Undo, in-place saves for Ogg, Opus, MP4, WAV and AIFF, cover art, patterns
+Undo, in-place saves for Ogg, Opus, MP4, WAV and AIFF, editing covers in the editor itself, patterns
 (rename files from tags, fill tags from paths), setting a cover from a
 file of your own, and editing outside the album page.

@@ -9,29 +9,36 @@
 #   ./dev.sh build     the static site in docs/.vuepress/dist
 #   ./dev.sh logs | stop
 #   ./dev.sh install   (re)install the packages, after package.json changes
+#   ./dev.sh spec      copy AudioPi's OpenAPI spec into spec/openapi.json,
+#                      from AUDIOPI_SPEC_SOURCE in .env (scripts/fetch-spec.py)
 #   ./dev.sh npm <args>   any other npm command
 #
-# The API pages are generated from the AudioPi repository's
-# docs/api/openapi.json, mounted read-only from AUDIOPI_REPO (default: the
-# audiopi checkout next to this one). DOCS_PORT=<port> picks another port.
+# The API pages are generated from spec/openapi.json, the copy of AudioPi's
+# spec committed here; dev and build warn when it differs from the source.
+# DOCS_PORT=<port> picks another port.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-AUDIOPI_REPO="${AUDIOPI_REPO:-$ROOT/../audiopi}"
-SPEC_DIR="$AUDIOPI_REPO/docs/api"
 NODE_IMAGE="${NODE_IMAGE:-node:24.21.0-alpine3.24}"
 DOCS_IMAGE="audiopi-dev-docs:1"
 CONTAINER="audiopi-docs"
 PORT="${DOCS_PORT:-8080}"
 
-if [[ ! -f "$SPEC_DIR/openapi.json" ]]; then
-  echo "no spec at $SPEC_DIR/openapi.json: set AUDIOPI_REPO to the audiopi checkout" >&2
+cmd="${1:-dev}"
+
+if [[ "$cmd" == spec ]]; then
+  exec python3 -I "$ROOT/scripts/fetch-spec.py"
+fi
+if [[ ! -f "$ROOT/spec/openapi.json" ]]; then
+  echo "no spec/openapi.json: run \`./dev.sh spec\` (source: AUDIOPI_SPEC_SOURCE in .env)" >&2
   exit 1
 fi
-SPEC_DIR="$(cd "$SPEC_DIR" && pwd)"
+if [[ "$cmd" == dev || "$cmd" == run || "$cmd" == build ]]; then
+  python3 -I "$ROOT/scripts/fetch-spec.py" --check
+fi
 
 # Docker Desktop can serve stale copies of replaced files; refresh recent edits.
-python3 -I "$ROOT/scripts/docker-sync.py" "$SPEC_DIR"
+python3 -I "$ROOT/scripts/docker-sync.py"
 
 if ! docker image inspect "$DOCS_IMAGE" >/dev/null 2>&1; then
   docker build -q --build-arg NODE_IMAGE="$NODE_IMAGE" -t "$DOCS_IMAGE" \
@@ -50,14 +57,11 @@ npm_in_docker() {
   docker run --rm "${args[@]}" \
     --user "$(id -u):$(id -g)" \
     -e HOME=/tmp -e npm_config_cache=/npm-cache -e npm_config_update_notifier=false \
-    -e AUDIOPI_SPEC=/audiopi-api/openapi.json \
     -v audiopi-npm-cache:/npm-cache \
     -v "$ROOT":/src -w /src \
-    -v "$SPEC_DIR":/audiopi-api:ro \
     "$DOCS_IMAGE" npm "$@"
 }
 
-cmd="${1:-dev}"
 [[ "$cmd" == install || "$cmd" == npm || -d "$ROOT/node_modules" ]] || npm_in_docker -- install
 
 case "$cmd" in
@@ -97,7 +101,7 @@ case "$cmd" in
     docker rm -f "$CONTAINER" >/dev/null 2>&1 && echo "stopped" || echo "not running"
     ;;
   *)
-    echo "usage: ./dev.sh [dev|run|build|logs|stop|install|npm <args>]" >&2
+    echo "usage: ./dev.sh [dev|run|build|logs|stop|install|spec|npm <args>]" >&2
     exit 1
     ;;
 esac

@@ -11,12 +11,13 @@
   and scripts.
 - Library management built in: tag editing, MusicBrainz matching, renaming,
   and an import pipeline for new music.
-- Downloads built in: Soulseek (through slsk-web's crates) and Bandcamp
+- Downloads built in: Soulseek (AudioPi's own client, as a plugin) and Bandcamp
   purchases, feeding the import pipeline.
 - Bluetooth in both directions: phone to AudioPi, and AudioPi to
   headphones.
-- Atomic A/B updates with automatic rollback, so a power cut never bricks
-  the device.
+- Updates by running the installer again: it replaces AudioPi's own files
+  and leaves the system and `/data` as they are. Settings and state are
+  written atomically, so a power cut leaves the old file or the new one.
 - Themes, layouts, plugins and DSP to customize it.
 
 ## Non-goals

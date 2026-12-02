@@ -9,10 +9,9 @@ import { openapiPlugin } from './openapi'
 const __dirname = getDirname(import.meta.url)
 const REPO = 'https://github.com/federicopasquarelli/audiopi'
 const WEBSITE_REPO = 'https://github.com/federicopasquarelli/audiopi-website'
-// The spec `cargo test` writes from the Rust handlers, in the AudioPi
-// repository. dev.sh mounts it and sets AUDIOPI_SPEC; without it, the audiopi
-// checkout next to this one.
-const SPEC = process.env.AUDIOPI_SPEC ?? path.resolve(__dirname, '../../../audiopi/docs/api/openapi.json')
+// AudioPi's OpenAPI spec, copied into this repository by `./dev.sh spec`
+// (scripts/fetch-spec.py) from the one `cargo test` writes.
+const SPEC = path.resolve(__dirname, '../../spec/openapi.json')
 
 export default defineUserConfig({
   lang: 'en-US',
@@ -83,6 +82,7 @@ export default defineUserConfig({
             '/guide/search',
             '/guide/tags',
             '/guide/organizer',
+            '/guide/soulseek',
             '/guide/lyrics',
             '/guide/usb-drives',
             '/guide/oled-display',
@@ -92,7 +92,7 @@ export default defineUserConfig({
         },
         {
           text: 'Streaming and receivers',
-          children: ['/guide/spotify', '/guide/airplay', '/guide/bluetooth', '/guide/soundcloud', '/guide/bandcamp', '/guide/jellyfin', '/guide/radio'],
+          children: ['/guide/spotify', '/guide/airplay', '/guide/bluetooth', '/guide/youtube', '/guide/soundcloud', '/guide/bandcamp', '/guide/jellyfin', '/guide/radio'],
         },
         {
           text: 'System',

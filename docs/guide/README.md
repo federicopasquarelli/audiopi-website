@@ -24,11 +24,12 @@ into a development AudioPi (see [Installation](./installation.md)). The
 |---|---|
 | Your library | A parallel, incremental scanner and a SQLite index. Albums, artists, genres and folders, cover art, recently added and played, search. [Library](./library.md) |
 | One queue | Play, Shuffle, Play next and Add to queue on anything. One queue mixes sources, shuffle shows the real play order, and Undo restores a replaced queue. [Playback](./playback.md) |
-| Receivers | Spotify Connect (Spotify's own Soloist client), AirPlay and Bluetooth. A receiver that starts playing takes the output, and AudioPi shows and controls it. [Spotify](./spotify.md) |
+| Receivers | Spotify Connect (Spotify's own Soloist client), AirPlay, Bluetooth and casting from the YouTube apps. A receiver that starts playing takes the output, and AudioPi shows and controls it. [Spotify](./spotify.md) · [YouTube](./youtube.md) |
 | Services | SoundCloud's charts, artists, playlists and search; Bandcamp's discover, genres, artists, albums, search and your collection, with no account; internet radio by country, genre and language. [SoundCloud](./soundcloud.md) · [Bandcamp](./bandcamp.md) · [Radio](./radio.md) |
 | Media servers | A Jellyfin server's artists, albums, playlists and favourites, streamed as they are, with plays reported back. [Jellyfin](./jellyfin.md) |
 | Playlists | Items from any source, stored with what each source said about them. [Playlists](./playlists.md) |
 | Tags | Edit a track's or an album's tags from the album page. [Tags](./tags.md) |
+| Downloads | A Soulseek client: search, download, share. [Soulseek](./soulseek.md) |
 | Setup from a phone | With no network, AudioPi opens a hotspot with a captive portal and the phone shows the setup wizard. [First boot](./first-boot.md) |
 | Audio | Built-in, USB DAC or I²S HAT. The sample rate follows each track or stays fixed; mono is an option. [Audio output](./audio-output.md) |
 | USB drives | Mounted, usable as library folders, shared over SMB. [USB drives](./usb-drives.md) |

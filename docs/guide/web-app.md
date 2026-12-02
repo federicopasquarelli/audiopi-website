@@ -25,7 +25,7 @@ back button, bookmarks and shared links work.
 | Search | The library and every source that can search, in sections (artists, albums, tracks, playlists, stations), each result with its source's icon. See [Search](./search.md) |
 | Now playing | The cover, track, source, the audio quality with the source's icon, seek bar, volume, shuffle and repeat, over a fluid background in the cover's colours |
 | Queue | Up next in the real play order: drag to reorder, remove, jump, Save as playlist |
-| Settings | Typed cards in tabs: General, Network, Audio, Library |
+| Settings | A page per section: General, Theme, Network, Audio, Library, Notifications; Plugins is the last row on a phone |
 | Plugins | Every plugin with Install / Uninstall, and the installed ones' status and settings |
 
 ## Playing things

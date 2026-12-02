@@ -6,8 +6,7 @@ serving the old content of a file that an editor *replaced* (wrote a new file
 and renamed it over the old one) instead of writing into it. Rewriting the
 same bytes into the existing file fixes it. This does that for every file
 changed since the previous run (tracked by a stamp file), so it's cheap to run
-before every container. Called by dev.sh, with the AudioPi repository's
-docs/api folder (the spec) as an extra directory to check.
+before every container. Called by dev.sh.
 
     scripts/docker-sync.py [-v] [extra-dir ...]
 """
@@ -17,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAMP = os.path.join(ROOT, ".docker-sync-stamp")
-DIRS = ["docs", "scripts", "docker"]
+DIRS = ["docs", "scripts", "docker", "spec"]
 SKIP = {"node_modules", "dist", ".git", ".temp", ".cache"}
 
 

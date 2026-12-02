@@ -10,6 +10,9 @@ its own crate, and crates communicate through typed channels and
 | `ap-api` | axum router: REST, the WebSocket hub, `commands::execute`, the embedded web app, the OpenAPI spec (utoipa) |
 | `ap-events` | The event bus, topics, per-connection `seq`, snapshots |
 | `ap-config` | Typed settings with defaults and garde rules, JSON merge patches, atomic saves |
+| `ap-model` | The public API's types, shared by the crates that make them and by plugins that read the API |
+| `ap-notify` | Notifications: the list in `/data/state/notifications.json`, the declared kinds, the `notifications` topic |
+| `ap-util` | Small shared helpers: atomic file writes, delayed saving, lock helpers |
 | `ap-player` | The queue, play order, shuffle/repeat, undo, transport, volume, receiver hand-over |
 | `ap-engine` | The audio engine: decoding, gapless, crossfade, ReplayGain, streams, a PipeWire stream |
 | `ap-audio` | The audio switch: a PipeWire session that mutes every source's stream but the holder's; sample rate and mono |

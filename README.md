@@ -12,10 +12,11 @@ Nothing is installed on the host; npm runs in Docker:
 ./dev.sh run             # the dev server in the foreground
 ./dev.sh build           # static site in docs/.vuepress/dist
 ./dev.sh install         # after package.json changes
+./dev.sh spec            # copy AudioPi's API spec into spec/openapi.json
 ```
 
-The API reference pages are generated at build time from the AudioPi
-repository's `docs/api/openapi.json` (`docs/.vuepress/openapi.ts`). `dev.sh`
-expects the audiopi checkout next to this one (`../audiopi`);
-`AUDIOPI_REPO=<path>` points it elsewhere. More in
-`docs/development/website.md`.
+The API reference pages are generated at build time from `spec/openapi.json`
+(`docs/.vuepress/openapi.ts`), a copy of the AudioPi repository's
+`docs/api/openapi.json`. `./dev.sh spec` refreshes it from
+`AUDIOPI_SPEC_SOURCE` in `.env` (see `.env.example`; default: the audiopi
+checkout next to this one). More in `docs/development/website.md`.

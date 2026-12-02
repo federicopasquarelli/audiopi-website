@@ -8,7 +8,8 @@ These were decided and aren't reopened without a reason:
    It never emulates or copies another player's API, plugin format or
    paths.
 2. Spotify uses Spotify Soloist, never librespot.
-3. No slskd. Soulseek will come from slsk-web's crates.
+3. No slskd. The Soulseek plugin is AudioPi's own client, in
+   `plugins/soulseek`.
 4. No audio fingerprinting: matching uses tags, file names, track numbers
    and durations.
 5. The Pi Zero 2 W (512 MB) and Pi 3B+ are fully supported, arm64 only.
@@ -44,7 +45,7 @@ These were decided and aren't reopened without a reason:
   its own UI component; no generated form, no ad-hoc config files.
 - Prefer a well-known crate over hand-written utilities, if it doesn't cost
   performance or pull in old dependency trees.
-- Persistent data under `/data`; the root is read-only on the device.
+- Persistent data under `/data`, AudioPi's programs in `/opt/audiopi`.
 - File paths from the API are normalized and must resolve inside a library
   root.
 
