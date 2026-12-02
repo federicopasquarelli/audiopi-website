@@ -13,7 +13,7 @@ became the way to install it. Some Phase 0 items are deferred on purpose.
 | 2. First boot | Hotspot + captive portal, wizard, DAC detection, USB automount, SMB/NFS, preseed | A fresh install is set up from a phone with no terminal |
 | 3. Receivers | Spotify (Soloist), AirPlay, Bluetooth both ways, UPnP renderer, hand-over | All wireless sources work and hand over cleanly |
 | 4. Library management | Tag editor, undo journal, import pipeline with an Inbox folder | Tags edited and imports land without a rescan |
-| 5. Soulseek | slsk-web's crates embedded, downloads → import | Search → download → tagged album in the library |
+| 5. Soulseek | A Soulseek client as a plugin, downloads → import | Search → download → tagged album in the library |
 | 6. Services | Plugin protocol + SDK, SoundCloud, Bandcamp, OpenSubsonic, Jellyfin, UPnP servers, podcasts, scrobbling | SoundCloud and Bandcamp usable from the app |
 | 7. Polish | Line in, S/PDIF, CD, kiosk UI, themes, DSP, updates from Settings, MQTT / Home Assistant, multiroom (Snapcast), Squeezelite | 1.0 |
 

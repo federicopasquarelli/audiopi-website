@@ -56,7 +56,9 @@ Sound goes out through one of:
 - USB drives: ext4, exFAT, FAT32 and NTFS, mounted at `/media/<label>`.
   Bus-powered hard drives may need a powered hub on the smaller boards.
   See [USB drives](./usb-drives.md).
-- Network shares (SMB/NFS) <Badge text="planned" type="warning" />.
+- Music on another computer's shares (SMB/NFS) as a library folder <Badge text="planned" type="warning" />.
+  Sharing the Pi's own folders with computers is the Network shares
+  plugin's job (see [USB drives](./usb-drives.md)).
 
 ## Bluetooth and Wi-Fi
 

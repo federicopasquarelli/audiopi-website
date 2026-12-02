@@ -2,8 +2,8 @@
 
 All settings live in one file on the device, `/data/config/audiopi.toml`.
 `audiopid` types and validates them, and each one has its own control in
-**Settings**, which has a page per section (General, Network, Audio,
-Library, Notifications; for example `/settings/audio`).
+**Settings**, which has a page per section (General, Theme, Network,
+Audio, Library, Notifications; for example `/settings/audio`).
 
 Through the API, read them with `GET /api/v1/settings` and change them with a JSON
 merge patch (`PATCH /api/v1/settings`; `null` resets a key). Every change is
@@ -17,6 +17,8 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `audio.mono` | `false` | Mix to one channel on every speaker. Takes effect at once |
 | `playback.resume` | `false` | After a restart, play again if it was playing |
 | `playback.fade_ms` | `0` | 0–2000. Fade out on pause, stop and skips; fade in on resume |
+| `playback.crossfade_ms` | `0` | 0–10000, in whole seconds. Each queue track's end overlaps the next one's start over this long; `0` plays them gaplessly. Not bit-perfect while fading. Takes effect at once |
+| `playback.replay_gain` | `off` | `off`, `track`, `album` or `auto` (album gain while the queue plays in order, track gain while shuffled). Applies the files' ReplayGain tags (and Opus's own gains) to the queue |
 | `library.roots` | `["/data/music"]` | Absolute paths, no trailing `/`, no `.`/`..`/`//`, none inside another, at most 32. Changing it starts a scan. A patch replaces the whole list |
 | `library.history_days` | `90` | 0–3650. Plays older than this are dropped from the history; `0` keeps them forever |
 | `notifications.kinds` | `{}` | Kinds of [notification](./notifications.md) turned on (`true`) or off (`false`): `library_scan` for the system's, `<plugin>.<kind>` for a plugin's (`bluetooth.device_connected`). A kind left out takes its default. Merged kind by kind; `null` puts one back to its default |

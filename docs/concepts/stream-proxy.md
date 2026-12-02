@@ -25,7 +25,10 @@ on MPD 0.24, when MPD still played the queue:
 
 ### How it's served
 
-As one MP4 file with byte ranges:
+As one MP4 file with byte ranges, laid out for ffmpeg, which decoded these
+streams under MPD. AudioPi's engine now reads them with Symphonia (they're
+AAC-LC; only HE-AAC goes to ffmpeg), and SoundCloud plays through it on the
+Pi 5. Whether Symphonia needs the single `sidx` hasn't been checked.
 
 1. The init section.
 2. One `sidx` indexing the whole file, reaching its end (ffmpeg only trusts
@@ -53,7 +56,7 @@ URL resolves the item again, as for HLS.
 
 ### Result
 
-Measured through `audiopid` on a PC: a track starts in 1.2–2.4 s, seeks land
+Measured through `audiopid` on a PC, when MPD played the queue: a track starts in 1.2–2.4 s, seeks land
 exactly and at once (45:00 into a 90-minute set: 0.4 s), tracks follow each
 other gaplessly.
 

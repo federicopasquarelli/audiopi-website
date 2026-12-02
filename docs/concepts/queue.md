@@ -24,8 +24,11 @@ The queue stores URIs and what to show for each (title, artist, album,
 track number, duration, cover, format), as their source expanded them. Each
 item also has its own `id`, so the same track can be queued twice.
 
-Because what's shown is saved with the item, a restored queue shows as it
-was even if a source is missing; those items are skipped when they come up.
+Other sources' items keep what was saved with them, so a restored queue
+shows them as they were even if their source is missing; those items are
+skipped when they come up. Library tracks are the exception: the queue
+keeps only their ids and shows their tags as they are now
+([Persistence](#persistence)).
 
 ## Expand, then resolve
 
