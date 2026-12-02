@@ -7,6 +7,7 @@ from them.
 Rust handlers + types ──utoipa──▶ docs/api/openapi.json ──openapi-typescript──▶ schema.d.ts
                                           │                                       │
                                           └──▶ this website's reference           └──▶ the web app's typed client
+                                               (its copy, ./dev.sh spec)
 ```
 
 ## Steps
@@ -28,7 +29,9 @@ Rust handlers + types ──utoipa──▶ docs/api/openapi.json ──openapi-
 5. Update the docs in the same change: `docs/api/rest.md`,
    `docs/api/websocket.md`, and the matching page here. The
    [reference](../api/reference.md), [schemas](../api/schemas.md) and
-   [commands](../api/commands.md) pages update themselves.
+   [commands](../api/commands.md) pages are built from the website's own
+   copy of the spec: run `./dev.sh spec` in the website repository and
+   commit `spec/openapi.json` with the pages that describe the change.
 
 CI fails if `openapi.json` or `schema.d.ts` aren't up to date.
 

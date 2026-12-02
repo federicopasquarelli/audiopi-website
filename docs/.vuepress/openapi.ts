@@ -1,4 +1,4 @@
-// Reads the OpenAPI spec that `cargo test` writes (docs/api/openapi.json)
+// Reads AudioPi's OpenAPI spec (spec/openapi.json, copied by `./dev.sh spec`)
 // and turns it into the small data set the API reference pages render:
 // operations by tag, schemas, and the WebSocket commands. The spec stays the
 // one source of truth; nothing here is written by hand.

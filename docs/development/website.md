@@ -11,14 +11,24 @@ repository's `dev.sh`:
 ./dev.sh run                   # the dev server in the foreground (to see why it stopped)
 ./dev.sh build                 # static site in docs/.vuepress/dist
 ./dev.sh install               # once, and after package.json changes
+./dev.sh spec                  # copy AudioPi's API spec into spec/openapi.json
 ```
 
 The first `./dev.sh` installs the site's packages. `DOCS_PORT=<port>` picks
 another port.
 
-The API pages need AudioPi's spec: `dev.sh` mounts the audiopi checkout's
-`docs/api/` read-only into the container. It expects the checkout at
-`../audiopi`; `AUDIOPI_REPO=<path>` points it elsewhere.
+The API pages are built from `spec/openapi.json`, this repository's copy
+of AudioPi's spec, so the site builds without an AudioPi checkout and its
+pages match the spec they were written against. `./dev.sh spec`
+(`scripts/fetch-spec.py`) refreshes it from `AUDIOPI_SPEC_SOURCE`, set in
+`.env` (git-ignored; copy `.env.example`): a path to an `openapi.json`,
+absolute or relative to this repository (default
+`../audiopi/docs/api/openapi.json`, the one `cargo test` writes), or a
+device's `http://<host>/api/v1/openapi.json`. It checks that the file is an
+OpenAPI spec, writes it as AudioPi writes it (sorted keys), and lists the
+paths added or removed. `./dev.sh`, `run` and `build` warn when the copy
+differs from a path source. After an API change, run it and commit the copy
+with the pages that describe the change.
 
 It runs in its own small image, `audiopi-dev-docs` (`docker/docs.Dockerfile`:
 the pinned Node image plus `git`), built by `dev.sh` the first time.
@@ -33,8 +43,11 @@ that isn't committed yet shows neither.
 ```
 audiopi-website/
 ├─ dev.sh                       the Docker wrapper
+├─ .env.example                 AUDIOPI_SPEC_SOURCE, for ./dev.sh spec
 ├─ docker/docs.Dockerfile
 ├─ scripts/docker-sync.py       refreshes files Docker Desktop serves stale
+├─ scripts/fetch-spec.py        copies AudioPi's spec into spec/
+├─ spec/openapi.json            AudioPi's API spec, the copy the API pages use
 ├─ package.json
 └─ docs/
    ├─ README.md                 the home page (one component: Landing.vue)
@@ -42,7 +55,7 @@ audiopi-website/
    └─ .vuepress/
       ├─ config.ts              navbar, sidebar, plugins
       ├─ client.ts              registers the components
-      ├─ openapi.ts             reads docs/api/openapi.json at build time
+      ├─ openapi.ts             reads spec/openapi.json at build time
       ├─ components/            Landing, ArchitectureDiagram, ApiOperations, ApiSchemas, WsCommands
       ├─ styles/index.scss      the accent colour and the home page's width
       └─ public/                logo and favicon
@@ -51,12 +64,12 @@ audiopi-website/
 ## Generated pages
 
 `openapi.ts` is a small VuePress plugin: when the site is prepared, it reads
-the AudioPi repository's `docs/api/openapi.json` (the spec `cargo test` writes from the Rust handlers)
-and writes a compact data file into VuePress's temp folder. The
+`spec/openapi.json` (the copy of the spec `cargo test` writes from the Rust
+handlers) and writes a compact data file into VuePress's temp folder. The
 `ApiOperations`, `ApiSchemas` and `WsCommands` components render it, so the
 [reference](../api/reference.md), [schemas](../api/schemas.md),
 [commands](../api/commands.md) and each REST page's endpoint list can't drift
-from the code. Restart `run dev` after regenerating the spec.
+from the spec. Restart the dev server after `./dev.sh spec`.
 
 ## Writing pages
 
