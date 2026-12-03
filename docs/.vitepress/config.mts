@@ -35,13 +35,17 @@ gtag('config', '${GA_ID}');`,
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'theme-color', content: '#0a0a0a' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    // Montserrat is served by the site itself (docs/public/fonts, @font-face
+    // in theme/style.css); the upright Latin file is on every page, so the
+    // browser fetches it right away instead of when it reaches the CSS.
     [
       'link',
       {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400..700;1,400..700&display=swap',
+        rel: 'preload',
+        href: '/fonts/montserrat-latin.woff2',
+        as: 'font',
+        type: 'font/woff2',
+        crossorigin: '',
       },
     ],
   ],

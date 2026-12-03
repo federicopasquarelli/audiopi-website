@@ -1,5 +1,6 @@
 // VitePress's default theme with AudioPi's accent and the site's components.
-import DefaultTheme from 'vitepress/theme'
+// Without its Inter fonts: the site uses Montserrat (style.css).
+import DefaultTheme from 'vitepress/theme-without-fonts'
 import type { Theme } from 'vitepress'
 import { defineAsyncComponent } from 'vue'
 
