@@ -833,7 +833,8 @@ const boards = [
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
-  margin-top: 2.2rem !important;
+  /* auto sides: .lp p's reset outranks .section > *. */
+  margin: 2.2rem auto 0 !important;
   font-weight: 600;
 }
 
@@ -932,6 +933,8 @@ const boards = [
 }
 
 .board-art {
+  /* display: block in the theme's base styles, so text-align can't center it. */
+  margin: 0 auto;
   width: 72px;
   fill: none;
   stroke: #10b981;
