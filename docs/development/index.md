@@ -83,5 +83,6 @@ only the bundler.
 - [The dev stack](./dev-stack.md): what's simulated and how.
 - [A dev Pi](./dev-pi.md): running it on real hardware.
 - [The phone app](./phone-app.md): the web UI in an Android app, run from Android Studio.
+- [AudioPi on a desktop](./desktop-app.md): audiopid's desktop platform and the tray app that runs it.
 - [Conventions](./conventions.md): the rules the code follows.
 - [Changing the API](./api-changes.md).

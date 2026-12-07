@@ -30,7 +30,8 @@ You need [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 2.x.
    - a user name and password (for SSH and the console, not the web app),
    - your Wi-Fi network and its country, or nothing (below),
    - the time zone and keyboard layout,
-   - SSH, if you'd like to log in.
+   - SSH, if you'd like to log in (it can also be turned on later, in
+     **Settings → Developer**).
 
    Imager remembers these for the next card.
 3. Write the card, put it in the Pi and start it. The first start takes a
@@ -65,6 +66,34 @@ port or card.
 
 To update, run the same command again. Your settings, library and plugins
 stay.
+
+## Moving to an SSD
+
+A Pi running AudioPi from its SD card can write a new AudioPi onto an SSD
+plugged into it (USB, or NVMe on a Pi 5), so you don't need to take the
+SSD out to write it on a PC. The SSD starts fresh: nothing on the card is
+copied, and everything on the SSD is erased.
+
+1. Copy the image (`audiopi-arm64.img.xz` from a release) onto the Pi, for
+   example with `scp audiopi-arm64.img.xz <user>@<host>.local:/var/tmp/`.
+2. Log in to the Pi and run:
+
+   ```sh
+   sudo /opt/audiopi/flash-ssd.sh /var/tmp/audiopi-arm64.img.xz
+   ```
+
+3. Answer its questions: which disk, the new user name and password, the
+   host name, and whether the SSD joins the Pi's current Wi-Fi network
+   (if not, AudioPi's setup hotspot opens on its first start). SSH is on,
+   with that user and password. Type `ERASE` to write it. The script reads
+   the SSD back to check it.
+4. On a Pi 4 or Pi 5 it offers to start from the SSD first from now on,
+   keeping the SD card as a fallback. Otherwise, or if you say no, take the
+   card out.
+5. Turn the Pi off (`sudo poweroff`) and on again. The first start takes a
+   few minutes; then `ssh <user>@<host>.local` and `http://<host>.local`
+   work, and the [setup wizard](./first-boot.md) starts. You can delete the
+   image from the card.
 
 ## Turning the Pi off
 

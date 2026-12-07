@@ -15,12 +15,16 @@ Releases are published in the public repository
 [audiopi-releases](https://github.com/federicopasquarelli/audiopi-releases)
 (the source repository is private): the Release workflow attaches
 `install.sh`, `audiopi-arm64.tar.gz` and its `.sha256`, the SD card image
-`audiopi-arm64.img.xz`, `audiopi.rpi-imager-manifest` and `audiopi-icon.png`
-to a release of the same tag there, with a token in the secret
+`audiopi-arm64.img.xz`, `audiopi.rpi-imager-manifest`, `audiopi-icon.png`,
+and [AudioPi for Linux desktops](./desktop-app.md)
+(`audiopi-desktop-linux-x86_64.tar.gz`) to a release of the same tag there, with a token in the secret
 `RELEASES_TOKEN`. To try a build without publishing it,
 `./dev.sh pi-install <user>@<host>` builds it here and installs it on the
 Pi the same way (`AUDIOPI_TARBALL`), and `./dev.sh image` builds the SD card
 image and a manifest pointing Imager at it.
+`./dev.sh pi-flash-ssd <user>@<host> [image]` copies that image to a Pi
+running AudioPi from its SD card and writes it onto the Pi's SSD with
+`/opt/audiopi/flash-ssd.sh` (see [Moving to an SSD](../guide/installation.md#moving-to-an-ssd)).
 
 ## What goes where
 
@@ -53,9 +57,11 @@ scripts/imager-manifest.py   # the Raspberry Pi Imager OS list for it
 
 ## Building a release
 
-Push a `v*` tag and the Release workflow builds `audiopi-arm64.tar.gz` and
-its `.sha256` and attaches them to the tag's GitHub release (or run it by
-hand for an existing tag). Locally:
+Push a `v*` tag and the Release workflow builds everything above and
+attaches it to the tag's GitHub release (or run it by hand for an existing
+tag). The desktop package is built first, by a job of its own
+(`desktop/package.sh`); then one job builds the tarball and the SD card
+image and publishes them all together. Locally:
 
 ```sh
 scripts/release.sh out/      # any PC with Docker

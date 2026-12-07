@@ -152,6 +152,51 @@
         ],
         "type": "object"
       },
+      "AppearanceSettings": {
+        "description": "`appearance.*`: how the web UI looks, the same in every browser and the\nphone app (Settings → Theme).",
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/ThemeMode",
+            "default": "auto",
+            "description": "Light, dark, or `auto`: each phone's or computer's own light or dark\nsetting."
+          },
+          "palette": {
+            "$ref": "#/components/schemas/Palette",
+            "default": "default",
+            "description": "The UI's colour palette."
+          }
+        },
+        "type": "object"
+      },
+      "AppearanceSettingsPatch": {
+        "additionalProperties": false,
+        "description": "`appearance` in a [`SettingsPatch`].",
+        "properties": {
+          "mode": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ThemeMode",
+                "description": "See `AppearanceSettings.mode`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "palette": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Palette",
+                "description": "See `AppearanceSettings.palette`."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
       "Arch": {
         "description": "A kind of CPU, as a manifest's `arch` names it.",
         "enum": [
@@ -1273,6 +1318,46 @@
             "type": "object"
           },
           {
+            "description": "`POST /system/hostname`.",
+            "properties": {
+              "name": {
+                "enum": [
+                  "system.hostname"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/HostnameRequest",
+                "description": "`POST /system/hostname`."
+              }
+            },
+            "required": [
+              "params",
+              "name"
+            ],
+            "type": "object"
+          },
+          {
+            "description": "`POST /system/ssh`.",
+            "properties": {
+              "name": {
+                "enum": [
+                  "system.ssh"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/SshRequest",
+                "description": "`POST /system/ssh`."
+              }
+            },
+            "required": [
+              "params",
+              "name"
+            ],
+            "type": "object"
+          },
+          {
             "description": "`POST /sources/{id}/login`.",
             "properties": {
               "name": {
@@ -1634,6 +1719,29 @@
         "required": [
           "path",
           "name"
+        ],
+        "type": "object"
+      },
+      "DeveloperState": {
+        "description": "`GET /system/developer`, and the result of `system.hostname` and\n`system.ssh`.",
+        "properties": {
+          "hostname": {
+            "description": "The device's host name: the UI is at `http://<hostname>.local`, SSH\nat `<hostname>.local`.",
+            "type": "string"
+          },
+          "ssh": {
+            "description": "The SSH server starts at boot.",
+            "type": "boolean"
+          },
+          "ssh_running": {
+            "description": "The SSH server is running now.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hostname",
+          "ssh",
+          "ssh_running"
         ],
         "type": "object"
       },
@@ -2320,6 +2428,19 @@
         },
         "required": [
           "removed"
+        ],
+        "type": "object"
+      },
+      "HostnameRequest": {
+        "description": "Body of `system.hostname`.",
+        "properties": {
+          "hostname": {
+            "description": "The new host name: 1–63 letters, digits and hyphens, not starting or\nending with a hyphen. Upper case is made lower.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hostname"
         ],
         "type": "object"
       },
@@ -3131,6 +3252,14 @@
         ],
         "type": "object"
       },
+      "Os": {
+        "description": "An operating system, as a manifest's `os` names it.",
+        "enum": [
+          "linux",
+          "macos"
+        ],
+        "type": "string"
+      },
       "OutputKind": {
         "description": "What kind of audio output.",
         "enum": [
@@ -3833,6 +3962,25 @@
         ],
         "type": "object"
       },
+      "Palette": {
+        "description": "`appearance.palette`: the UI's colour palettes (`[data-theme]` in the web\nUI's `style.css`).",
+        "enum": [
+          "default",
+          "ocean",
+          "forest",
+          "sunset",
+          "rose",
+          "mocha",
+          "graphite",
+          "lavender",
+          "lagoon",
+          "crimson",
+          "amber",
+          "plum",
+          "slate"
+        ],
+        "type": "string"
+      },
       "Permission": {
         "description": "What a plugin may do beyond answering the core's calls.",
         "enum": [
@@ -3929,6 +4077,14 @@
           "phones"
         ],
         "type": "object"
+      },
+      "Platform": {
+        "description": "`platform` of `GET /system`.",
+        "enum": [
+          "device",
+          "desktop"
+        ],
+        "type": "string"
       },
       "PlayStatus": {
         "description": "Transport state.",
@@ -4533,7 +4689,7 @@
                 ]
               },
               "supported": {
-                "description": "It runs on this device's CPU (manifest `arch`). If not, it can't be\ninstalled, and an installed one doesn't start.",
+                "description": "It runs on this device's CPU and operating system (manifest `arch`,\n`os`). If not, it can't be\ninstalled, and an installed one doesn't start.",
                 "type": "boolean"
               },
               "values": {
@@ -4633,6 +4789,10 @@
             },
             "type": "array"
           },
+          "desktop": {
+            "description": "It also runs on a desktop computer (audiopid `--platform desktop`),\nwhere none of its scripts run (they set up the device, as root): it\nneeds nothing they'd install, or says itself what's missing. A\ndesktop lists only these. Not with `apply`.",
+            "type": "boolean"
+          },
           "disclaimer": {
             "description": "A disclaimer the user must accept before it's installed (DESIGN.md\n§13.2, \"Disclaimers\"), e.g. for a client that can download music\nunlawfully: its `disclaimer.title` and `disclaimer.body` texts (the\nbody's paragraphs apart by a blank line), shown before Install and on\nits page. `plugins.install` refuses it without `accept_disclaimer`.",
             "type": "boolean"
@@ -4675,6 +4835,13 @@
             "description": "The kinds of notification it posts (`Host::notify`), each a switch\nin Settings → Notifications (`notifications.kinds`, as\n`<id>.<kind>`), labelled by its `notifications.<kind>.label` and\n`.help` strings. A notification of a kind not listed is refused.\nNeeds `notifications`, which needs at least one.",
             "items": {
               "$ref": "#/components/schemas/NotificationKindSpec"
+            },
+            "type": "array"
+          },
+          "os": {
+            "description": "The operating systems it runs on (a program it needs has no build\nfor the others: Spotify's Soloist on macOS). Elsewhere it can't be\ninstalled and doesn't start, and a desktop package leaves it out.\nEmpty: every one.",
+            "items": {
+              "$ref": "#/components/schemas/Os"
             },
             "type": "array"
           },
@@ -5520,6 +5687,13 @@
       "Settings": {
         "description": "Every setting (`GET /settings`, and `data` of `settings.changed`). Missing\nkeys in the file take their defaults.",
         "properties": {
+          "appearance": {
+            "$ref": "#/components/schemas/AppearanceSettings",
+            "default": {
+              "mode": "auto",
+              "palette": "default"
+            }
+          },
           "audio": {
             "$ref": "#/components/schemas/AudioSettings",
             "default": {
@@ -5584,6 +5758,16 @@
         "additionalProperties": false,
         "description": "Body of `PATCH /settings`: a JSON merge patch over [`Settings`] (it mirrors\n`Settings` with every field optional). Only the keys given change; `null`\nresets a key to its default. Unknown keys are rejected.",
         "properties": {
+          "appearance": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppearanceSettingsPatch"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "audio": {
             "oneOf": [
               {
@@ -5904,6 +6088,19 @@
           }
         ]
       },
+      "SshRequest": {
+        "description": "Body of `system.ssh`.",
+        "properties": {
+          "enabled": {
+            "description": "On: the SSH server starts now and at every boot. Off: it stops, and\ndoesn't start at boot.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
       "SystemInfo": {
         "description": "`GET /api/v1/system`.",
         "properties": {
@@ -5916,6 +6113,10 @@
           "name": {
             "description": "The `device.name` setting.",
             "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform",
+            "description": "What AudioPi runs on. Clients hide what a desktop computer doesn't\nhave: the network, the audio output's boot configuration, restarting\nand turning off, plugins."
           },
           "uptime_ms": {
             "description": "Since audiopid started.",
@@ -5932,7 +6133,8 @@
           "name",
           "version",
           "api",
-          "uptime_ms"
+          "uptime_ms",
+          "platform"
         ],
         "type": "object"
       },
@@ -6145,6 +6347,15 @@
           "key"
         ],
         "type": "object"
+      },
+      "ThemeMode": {
+        "description": "`appearance.mode`: light or dark.",
+        "enum": [
+          "auto",
+          "light",
+          "dark"
+        ],
+        "type": "string"
       },
       "ToPhone": {
         "description": "A message from audiopid to the phone. `current` and `next` are media\ntokens: the phone fetches each at `/api/v1/player/media/{token}`.",
@@ -12063,6 +12274,108 @@
         ]
       }
     },
+    "/api/v1/system/developer": {
+      "get": {
+        "description": "The device's host name and whether its SSH server is on, read from the\nsystem each time.",
+        "operationId": "state",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeveloperState"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "AudioPi runs on a desktop computer (`unsupported`)"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "systemd couldn't be asked (`system_failed`)"
+          }
+        },
+        "summary": "The developer settings.",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/system/hostname": {
+      "post": {
+        "description": "The device is then at `http://<hostname>.local`; the old name stops\nanswering. `network.state`'s `hostname` follows. Returns the new\ndeveloper settings. WebSocket: `system.hostname`.",
+        "operationId": "hostname",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostnameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeveloperState"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Another change is under way (`busy`), or AudioPi runs on a desktop computer (`unsupported`)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not a valid host name (`invalid_hostname`)"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "The system refused (`system_failed`)"
+          }
+        },
+        "summary": "Change the host name.",
+        "tags": [
+          "system"
+        ]
+      }
+    },
     "/api/v1/system/reboot": {
       "post": {
         "description": "E.g. so a new audio output takes effect. The connection drops; clients\nreconnect when it's back. WebSocket: `system.reboot`.",
@@ -12085,7 +12398,7 @@
                 }
               }
             },
-            "description": "The audio output is still being set up (`busy`)"
+            "description": "The audio output is still being set up (`busy`), or AudioPi runs on a desktop computer (`unsupported`)"
           },
           "502": {
             "content": {
@@ -12126,7 +12439,7 @@
                 }
               }
             },
-            "description": "The audio output is still being set up (`busy`)"
+            "description": "The audio output is still being set up (`busy`), or AudioPi runs on a desktop computer (`unsupported`)"
           },
           "502": {
             "content": {
@@ -12140,6 +12453,57 @@
           }
         },
         "summary": "Shut the device down.",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/api/v1/system/ssh": {
+      "post": {
+        "description": "On, the SSH server starts now and at every boot (its host keys are made\nif there are none); off, it stops and stays off. Sessions open when it's\nturned off stay open. Returns the new developer settings. WebSocket:\n`system.ssh`.",
+        "operationId": "ssh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeveloperState"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Another change is under way (`busy`), or AudioPi runs on a desktop computer (`unsupported`)"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "The system refused (`system_failed`)"
+          }
+        },
+        "summary": "Turn SSH on or off.",
         "tags": [
           "system"
         ]

@@ -49,6 +49,20 @@ read.
 
 WebSocket: `system.reboot`, `system.shutdown`.
 
+## Developer settings
+
+The host name and the SSH server, on a Raspberry Pi only (on a desktop
+computer each answers `409 unsupported`).
+
+| Call | Answers | Errors |
+|---|---|---|
+| `GET /system/developer` | `DeveloperState`: `{"hostname": "audiopi", "ssh": false, "ssh_running": false}` (`ssh`: starts at boot; `ssh_running`: runs now) | `502 system_failed` |
+| `POST /system/hostname` `{"hostname": "kitchen"}` | `DeveloperState`. The device then answers at `kitchen.local`, no longer at the old name; `network.state`'s `hostname` follows | `422 invalid_hostname` (not 1–63 letters, digits and hyphens, or a hyphen first or last), `409 busy`, `502 system_failed` |
+| `POST /system/ssh` `{"enabled": true}` | `DeveloperState`. On: starts now and at every boot; off: stops (open sessions stay) and stays off | `409 busy`, `502 system_failed` |
+
+WebSocket: `system.hostname` (`hostname`), `system.ssh` (`enabled`). The
+host name isn't the device name (`device.name`), which is a setting.
+
 ## The spec
 
 `GET /openapi.json` serves the OpenAPI 3.1 spec itself.
