@@ -48,6 +48,7 @@ body. See each area's [REST page](./rest/index.md), or every endpoint in the
 | `queue_empty`, `nothing_playable`, `player_unavailable` | Player and queue commands (`not_found`: an unknown `player` too) |
 | `invalid_params`, `not_found`, `phone_not_connected` | `player.transfer` (`invalid_params`: between two phones; `not_found`: an unknown `to`) |
 | `not_found` | `phone.forget` (an unknown handle) |
+| `not_found`, `too_many_phones`, `invalid_params` | `phone.push` (`not_found`: an `id` that can't be a phone's; `invalid_params`: a token that can't be one) |
 | `unknown_setting`, `invalid_setting`, `internal` | `settings.patch` |
 | `no_wifi`, `busy`, `invalid_params`, `network_error` | Network commands |
 | `busy`, `reboot_failed` / `shutdown_failed` | `system.reboot`, `system.shutdown` |

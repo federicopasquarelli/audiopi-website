@@ -49,6 +49,13 @@ After a UI change, run `./dev.sh app` again and press **Run**. To debug
 the WebView, open `chrome://inspect` in Chrome on the PC while the app is
 running (debug builds only).
 
+Push notifications use Firebase Cloud Messaging: put the Firebase
+project's `google-services.json` in `ui/apps/mobile/android/app/` (from the
+Firebase console, for the package `io.github.federicopasquarelli.audiopi`).
+Without it the app still builds, with push off and a Gradle warning. How
+pushes get from an AudioPi to the phone, and the relay that sends them:
+[Push notifications](./push-relay.md).
+
 `.local` names don't always resolve on Android. Use the IP address if
 `audiopi.local` doesn't connect.
 
@@ -231,6 +238,8 @@ its engine, as `ap-engine` is the device player's.
 - Lyrics and the cover's colours follow the device's player only, and a
   phone's own player has no notifications.
 - Crossfade and volume levelling on the phone; live HLS radio on the phone.
+- Push notifications are built but not tried end to end yet: the relay
+  isn't deployed ([Push notifications](./push-relay.md)).
 - A signed release build, and iOS.
 - The loopback proxy can be used by other apps on the phone, as with
   Tailscale's own app. It will be limited to the app's WebView.

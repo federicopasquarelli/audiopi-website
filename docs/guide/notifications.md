@@ -13,9 +13,25 @@ mark them all read or clear them. Tapping one takes you to what it's about
 pops up in every open app, with a button to the same place.
 
 They're kept on the device (the newest 200), so every phone and computer
-sees the same list, and reading them on one marks them read on all. There
-are no push notifications, so nothing reaches a phone whose AudioPi tab is
-closed.
+sees the same list, and reading them on one marks them read on all.
+
+The Android app also gets them as push notifications, even when it's
+closed, written in the app's language; tapping one opens the app at what
+it's about. In a browser nothing reaches a closed AudioPi tab.
+
+In the Android app, **Settings → Notifications** starts with a *This phone*
+card: **Allow notifications** asks Android to let AudioPi show them, and
+the phone then registers with the AudioPi it's connected to (it shows in
+Settings → Audio → Phones with a *Notifications* badge). If you refused,
+turn them on in Android's settings (Apps → AudioPi → Notifications).
+
+The switches below decide what's pushed too: a kind turned off isn't
+posted at all. Push notifications pass through AudioPi's relay and
+Google's Firebase, with their text (a track's title, a plugin's message).
+
+::: warning
+Built, but not yet tried on a phone.
+:::
 
 ## Choosing which
 
