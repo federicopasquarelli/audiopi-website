@@ -1,6 +1,6 @@
 # Push notifications and the relay
 
-<Badge text="Built, not tried end to end yet" type="warning" />
+<Badge text="Tried on an Android phone" type="tip" />
 
 The phone app gets AudioPi's notifications as push notifications, even
 when it's closed. They go through Firebase Cloud Messaging, and Firebase
@@ -31,7 +31,7 @@ AudioPi ──POST /v1/send──▶ relay (Render) ──FCM HTTP v1──▶ F
    Firebase and answers how each went.
 4. **The phone shows it** while the app isn't in front (in front, the
    in-app toast shows it), on the *Notifications* channel. Tapping it opens
-   the app at the notification's page.
+   the app at the notification's page and marks it read on the device.
 
 A token Firebase no longer takes (the app was uninstalled, or its data
 cleared) comes back as `unregistered`, and the AudioPi drops it.
@@ -77,7 +77,7 @@ CI runs the same check (the `relay` job).
 | `token` | The phone's Firebase token: printable ASCII without spaces, at most 4096 characters |
 | `title`, `body` | The text, already in the phone's language. Cut to 200 and 1000 characters, control characters dropped |
 | `link` | Optional: a path of the app (`/queue`), opened when the notification is tapped |
-| `id` | Optional: the notification's id on the device (digits) |
+| `id` | Optional: the notification's id on the device (digits), marked read when the notification is tapped |
 
 It answers `{"results": [...]}`, one per message in the same order:
 `sent`, `unregistered` (a dead token), `failed` or `rate_limited`. Errors

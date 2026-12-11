@@ -16,6 +16,7 @@ shows what users see.
 | Data | `/data` | `$XDG_DATA_HOME/audiopi` (`~/.local/share/audiopi`) |
 | Run folder | `/run/audiopi` | `$XDG_RUNTIME_DIR/audiopi` |
 | Listens on | `server.listen` (`0.0.0.0:80`) | `0.0.0.0:7680` (`--listen` wins) |
+| `.local` name | The Pi's host name (Settings → Developer) | Its own, `server.hostname` (`audiopi`), published with the computer's addresses through its avahi-daemon; the computer's host name is left alone |
 | Library at first start | `/data/music` | the user's music folder (`XDG_MUSIC_DIR`, else `~/Music`) |
 | Network | NetworkManager, setup hotspot | not managed |
 | Audio output | boot configuration, reboot | the computer's own (`audio.output` only kept) |

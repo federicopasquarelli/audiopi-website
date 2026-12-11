@@ -41,7 +41,8 @@ folder to start over.
   and previous keys control AudioPi, and GNOME's and KDE's media controls
   (in the top bar or the system tray) show what's playing with its cover.
 - **From a phone or another computer** at home, open
-  `http://<computer name>.local:7680` (or the computer's address).
+  `http://audiopi.local:7680` (or `http://<computer name>.local:7680`, or
+  the computer's address). The phone app lists it on its address screen.
 
 The first time, AudioPi uses your Music folder as its library and scans it.
 To use other folders, go to **Settings → Library**.
@@ -52,6 +53,20 @@ The icon shows in KDE Plasma, Ubuntu, Cinnamon, Xfce and most other desktops.
 (Ubuntu has it already; Fedora and Debian don't). Without it, open AudioPi
 from the applications menu, then go to `http://localhost:7680` in your
 browser.
+
+## Its name on the network
+
+AudioPi gives the computer a second name on the home network, just for
+itself: `audiopi.local`, so phones reach it at `http://audiopi.local:7680`.
+The computer's own name doesn't change. To use another name, go to
+**Settings → General → Network name**.
+
+- If another device already has the name (an AudioPi Pi called `audiopi`,
+  say), the card says so: choose another one.
+- It needs avahi-daemon, the mDNS service most Linux desktops run. Without
+  it the card says the name isn't announced; the computer's own address
+  still works.
+- On macOS this doesn't work yet.
 
 ## Plugins
 

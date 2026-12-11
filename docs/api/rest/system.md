@@ -51,17 +51,45 @@ WebSocket: `system.reboot`, `system.shutdown`.
 
 ## Developer settings
 
-The host name and the SSH server, on a Raspberry Pi only (on a desktop
-computer each answers `409 unsupported`).
+The host name and the SSH server. On a desktop computer the host name is
+AudioPi's own name for the computer (`server.hostname`, published next to
+the computer's own name, which stays as it is), and `system.ssh` answers
+`409 unsupported`.
 
 | Call | Answers | Errors |
 |---|---|---|
-| `GET /system/developer` | `DeveloperState`: `{"hostname": "audiopi", "ssh": false, "ssh_running": false}` (`ssh`: starts at boot; `ssh_running`: runs now) | `502 system_failed` |
-| `POST /system/hostname` `{"hostname": "kitchen"}` | `DeveloperState`. The device then answers at `kitchen.local`, no longer at the old name; `network.state`'s `hostname` follows | `422 invalid_hostname` (not 1–63 letters, digits and hyphens, or a hyphen first or last), `409 busy`, `502 system_failed` |
-| `POST /system/ssh` `{"enabled": true}` | `DeveloperState`. On: starts now and at every boot; off: stops (open sessions stay) and stays off | `409 busy`, `502 system_failed` |
+| `GET /system/developer` | `DeveloperState`: `{"hostname": "audiopi", "hostname_status": "active", "ssh": false, "ssh_running": false}` (`hostname_status`: `active`, `registering`, `taken` by another device, or `unavailable` without avahi-daemon; always `active` on a Pi. `ssh`: starts at boot; `ssh_running`: runs now) | `502 system_failed` |
+| `POST /system/hostname` `{"hostname": "kitchen"}` | `DeveloperState`. The device then answers at `kitchen.local`, no longer at the old name; `network.state`'s `hostname` follows. On a desktop it answers once the network was asked (a few seconds), and the name is kept in `server.hostname` | `422 invalid_hostname` (not 1–63 letters, digits and hyphens, or a hyphen first or last), `409 busy`, `502 system_failed` |
+| `POST /system/ssh` `{"enabled": true}` | `DeveloperState`. On: starts now and at every boot; off: stops (open sessions stay) and stays off | `409 busy`, `409 unsupported` (a desktop computer), `502 system_failed` |
 
 WebSocket: `system.hostname` (`hostname`), `system.ssh` (`enabled`). The
 host name isn't the device name (`device.name`), which is a setting.
+
+## Finding AudioPis on the network
+
+Every AudioPi announces the DNS-SD service `_audiopi._tcp` over mDNS
+(IPv4), so a client can list the AudioPis on its network without an
+address typed in; the phone app's address screen does. The port is the
+API's (80 on a Pi, 7680 on a desktop computer), the service's name is the
+device name (` #2` added while another service has it), and its TXT
+entries are:
+
+| Key | Value |
+|---|---|
+| `id` | 16 hex digits, stable for this AudioPi: tells two with the same name apart |
+| `platform` | `device` or `desktop`, as in `GET /system` |
+| `api` | The API version, `1` |
+| `version` | audiopid's version |
+| `host` | The `.local` name to connect by, without `.local` |
+
+Connect to `http://<host>.local[:<port>]`, or to the resolved address when
+the name doesn't resolve, and check with `GET /system`. Networks that keep
+devices apart (guest Wi-Fi, some mesh systems) pass no mDNS.
+
+```sh
+avahi-browse -rt _audiopi._tcp     # Linux
+dns-sd -B _audiopi._tcp            # macOS
+```
 
 ## The spec
 

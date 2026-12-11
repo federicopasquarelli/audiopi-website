@@ -17,7 +17,7 @@ sees the same list, and reading them on one marks them read on all.
 
 The Android app also gets them as push notifications, even when it's
 closed, written in the app's language; tapping one opens the app at what
-it's about. In a browser nothing reaches a closed AudioPi tab.
+it's about and marks it read. In a browser nothing reaches a closed AudioPi tab.
 
 In the Android app, **Settings → Notifications** starts with a *This phone*
 card: **Allow notifications** asks Android to let AudioPi show them, and

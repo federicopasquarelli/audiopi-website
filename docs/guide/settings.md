@@ -25,7 +25,8 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `library.history_days` | `90` | 0–3650. Plays older than this are dropped from the history; `0` keeps them forever |
 | `notifications.kinds` | `{}` | Kinds of [notification](./notifications.md) turned on (`true`) or off (`false`): `library_scan` for the system's, `<plugin>.<kind>` for a plugin's (`bluetooth.device_connected`). A kind left out takes its default. Merged kind by kind; `null` puts one back to its default |
 | `network.wifi_power_save` | `false` | Wi-Fi power saving. Off, because on the Pi it makes Bluetooth audio drop out and lag. A change reconnects the Wi-Fi network in use |
-| `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart |
+| `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart. Not used by the desktop app (port 7680) |
+| `server.hostname` | `audiopi` | The desktop app only: its own name on the network, `http://audiopi.local:7680`, next to the computer's own name. Letters, digits and hyphens, at most 63. Changed in **Settings → General** |
 | `setup.completed` | `false` | While `false`, the app shows the setup wizard |
 | `appearance.mode` | `auto` | `light` or `dark` in every browser and the phone app; `auto` follows each one's own setting |
 | `appearance.palette` | `default` | The app's colours, the same in every browser and the phone app: `default`, `ocean`, `forest`, `sunset`, `rose`, `mocha`, `graphite`, `lavender`, `lagoon`, `crimson`, `amber`, `plum` or `slate` |
@@ -57,6 +58,10 @@ settings file:
 
 Uninstalling AudioPi leaves both as they are. Through the API:
 [developer settings](../api/rest/system.md#developer-settings).
+
+In the desktop app, **Settings → General → Network name** is AudioPi's own
+name on the network (`http://<name>.local:7680`). The computer keeps its
+own name too. See [the desktop app](./desktop-app.md#its-name-on-the-network).
 
 ## Plugin settings
 
