@@ -72,13 +72,20 @@ The computer's own name doesn't change. To use another name, go to
 
 **Settings → Plugins** lists the plugins that work on a computer: Spotify,
 YouTube, SoundCloud, Bandcamp, Radio, Jellyfin, lyrics (LRCLIB),
-MusicBrainz, the library organizer and Soulseek. Install them as on a Pi;
-nothing is installed on the computer itself. The ones that only make sense
+MusicBrainz, the library organizer, Soulseek and, on Linux, AudioPi
+Anywhere. Install them as on a Pi; nothing is installed on the computer
+itself. The ones that only make sense
 on a Pi (Bluetooth, network shares, the display, the knob, the LED…) aren't
 listed, and neither is AirPlay for now.
 
 Spotify and YouTube take over the speakers as on a Pi: when one starts,
 AudioPi's own playback pauses.
+
+**AudioPi Anywhere** on a computer uses the computer's own private network
+app instead of setting one up: install that app (the plugin's card links
+to it) and sign in with it, and the card shows the address AudioPi has
+from anywhere, ending in `:7680`. Signing in and out happens in that app,
+not in AudioPi, and there's no HTTPS setting.
 
 **Firewall.** Phones find Spotify Connect and YouTube on the home network.
 If your computer has a firewall on (Fedora's is on by default), open mDNS
@@ -96,8 +103,8 @@ desktop's own sound settings. On a computer, AudioPi doesn't do:
   settings,
 - restarting or turning off the computer,
 - the plugins that need a Pi (Bluetooth, network shares, the OLED display,
-  the rotary knob, the power LED, the equalizer, system information, logs,
-  AudioPi Anywhere), and AirPlay for now.
+  the rotary knob, the power LED, the equalizer, system information, logs),
+  and AirPlay for now.
 
 ::: warning Open to your home network
 Like a Pi, AudioPi on a computer has no password yet: anyone on your

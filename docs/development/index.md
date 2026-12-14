@@ -54,7 +54,7 @@ the setup wizard. Swagger UI over the spec is at
 ./dev.sh testlib          # a fake library (silent WAVs with covers) in data/dev/music
 ./dev.sh audio on         # play through this PC's speakers; off | status
 ./dev.sh test             # Rust tests
-./dev.sh check            # everything CI checks: fmt, clippy, tests, lint, typecheck, build
+./dev.sh check            # formats the Rust code, then everything else CI checks: clippy, tests, lint, typecheck, build
 ./dev.sh clean            # free space in the Rust build volume (incremental caches)
 ./dev.sh shots            # headless Chrome screenshots (phone + desktop) → data/dev/shots
 ./dev.sh shots setup      # screenshots of the wizard's steps

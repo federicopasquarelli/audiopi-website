@@ -37,11 +37,19 @@ listed on a desktop, and only those are. Installing and uninstalling there
 run none of its scripts, which set up a Pi as root: AudioPi only starts it,
 or stops it and deletes its settings and data. So a desktop plugin needs
 nothing its `install.sh` would set up, or says itself what's missing.
-`desktop` can't go with `apply`.
+`apply.sh` doesn't run there either: a plugin with both `desktop` and
+`apply` has to manage without it. The program learns it's on a desktop
+from `AUDIOPI_PLUGIN_DESKTOP=1` (`Host::desktop()` in the SDK), and a
+setting marked `desktop = false` isn't listed there.
 
 The desktop's plugins: Spotify (Soloist's x86_64 build), YouTube,
-SoundCloud, Bandcamp, Radio, Jellyfin, LRCLIB, MusicBrainz, the organizer
-and Soulseek. Not AirPlay for now.
+SoundCloud, Bandcamp, Radio, Jellyfin, LRCLIB, MusicBrainz, the organizer,
+Soulseek and AudioPi Anywhere (Linux only). Not AirPlay for now.
+
+AudioPi Anywhere on a desktop only shows the computer's own Tailscale,
+which belongs to the whole computer: no buttons, no preferences set, no
+HTTPS (its `https` setting is `desktop = false`). Not signed in, its card
+says to sign in with the computer's app; no tailscaled, to install it.
 
 The audio switch runs as on a Pi, so a receiver taking over mutes the
 queue's stream even if its pause fails. It's started without an output

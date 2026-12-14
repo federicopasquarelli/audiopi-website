@@ -22,7 +22,7 @@ off:
 You can use another pin for the + leg (see Settings). GPIO2 and 3 (where the
 [OLED display](./oled-display.md) goes) and GPIO18 to 21 (used by DAC
 boards) aren't offered. Don't pick a pin another plugin uses, such as the
-[rotary encoder](./rotary-encoder.md)'s (GPIO17 and 27 by default).
+[rotary encoder](./rotary-encoder.md)'s (GPIO17 and 27 by default, and 22 for its push button).
 
 ## Setting it up
 

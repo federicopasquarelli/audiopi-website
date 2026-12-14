@@ -71,6 +71,7 @@ plugins/<id>/
    | `AUDIOPI_PLUGIN_DATA` | `/data/plugins/<id>`: persistent, deleted on uninstall |
    | `AUDIOPI_PLUGIN_RUN` | `/run/audiopi/plugins/<id>`: tmpfs, cleared at boot |
    | `AUDIOPI_PLUGIN_API` | audiopid's web UI and API on the loopback, e.g. `http://127.0.0.1:80` (`Host::api_url()`): for a plugin that reads the library or points something at the web UI |
+   | `AUDIOPI_PLUGIN_DESKTOP` | `1` on a [desktop computer](../development/desktop-app.md), where none of its scripts ran (`Host::desktop()`); not set on a device |
    | `PIPEWIRE_PROPS` | `{ audiopi.source = "<id>" }`, so its audio is recognised |
 
 4. Configure: the first call is always `configure` (settings, secrets,
@@ -99,7 +100,7 @@ plugins/<id>/
 | `plugins/airplay` | receiver | A Debian package from `install.sh`, a generated config, metadata over UDP, cover art |
 | `plugins/youtube` | receiver | A protocol spoken by the plugin itself (DIAL over SSDP/HTTP, YouTube's Lounge long poll), AudioPi's player playing its audio (the `player` permission), a code shown on its card (prototype) |
 | `plugins/oled` | service | `now_playing`: follows the player whatever the source; hardware (I2C) on its own thread, health in the status and a notice, `choice` and `switch` settings, a fake for the dev stack |
-| `plugins/rotary-encoder` | service | Hardware set up by the kernel: an overlay loaded by its `apply.sh` with the pins chosen, an input device read on a blocking thread that `poll`s it, the volume through audiopid's API on the loopback (`Host::api_url`, permission `player.control`) |
+| `plugins/rotary-encoder` | service | Hardware set up by the kernel: overlays loaded by its `apply.sh` with the pins chosen (the knob, its push button), input devices each read on a blocking thread that `poll`s it, the volume and play/pause through audiopid's API on the loopback (`Host::api_url`, permission `player.control`) |
 | `plugins/power-led` | service | Hardware the kernel runs by itself: an overlay loaded by its `apply.sh` (the LED, with a trigger read from the device tree) that also changes the board's own LED and undoes it when turned off; the program only reports on its card whether the LED is there |
 | `plugins/system-info` | service | `live`: values measured only while its page is open (`watch`), read from /proc and /sys on the blocking pool, no settings; tested against a Pi 5's files in a folder |
 | `plugins/logs` | service | `pages`: a page of its own with requests and events, `watch` to follow only while it's open, a program it runs (journalctl) for each page, a group from `install.sh`, a fake for the dev stack |
@@ -107,6 +108,7 @@ plugins/<id>/
 | `plugins/network-shares` | service | `apply`: an `apply.sh` doing the work as root with its settings (Samba), a `folders` setting, a hook for USB drives, a program that only shows a notice |
 | `plugins/bluetooth` | receiver | A system service over D-Bus, card buttons, a device list with item buttons, a `switch` and a `choice` setting, the `Disabled` status, `streams` |
 | `plugins/organizer` | service | audiopid's REST API over the loopback (`Host::api_url`): reading the library and moving its files (`library.move`), a card button and a page of its own, the planning in pure functions tested without a disk, reports kept in its data folder |
+| `plugins/audiodb` | service | A `secret` setting (the user's API key), background work at a web service's rate limit, the library's changes followed on audiopid's WebSocket and its artists' pictures set over the REST API on the loopback, a component on the artist page (`library.artist`) asking its program with a request, answers kept in its data folder, a fake for the dev stack |
 | `plugins/ui-demo` | test | Vue components in every UI slot (`plugins/<id>/ui`), the `active` event, two components sharing state, a switch setting read by a component |
 | `core/crates/ap-plugins/src/bin/echo.rs` | test | The smallest possible plugin |
 

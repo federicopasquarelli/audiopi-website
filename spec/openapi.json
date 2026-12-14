@@ -238,6 +238,56 @@
         ],
         "type": "string"
       },
+      "ArtistImage": {
+        "description": "`library.artist`: an artist's picture was set or cleared\n(`library.set_artist_image`); also its result.",
+        "properties": {
+          "image": {
+            "description": "The picture's URL; `null`: none (its albums' cover shows).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Album artist, as on its albums.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ArtistImageRequest": {
+        "additionalProperties": false,
+        "description": "Body of `library.set_artist_image`.",
+        "properties": {
+          "name": {
+            "description": "An album artist of the library (matched ignoring case).",
+            "type": "string"
+          },
+          "url": {
+            "description": "An `http://` or `https://` URL, at most 2048 characters, without\nspaces; `null` clears it.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ArtistSort": {
+        "description": "Order of `GET /library/artists`.",
+        "enum": [
+          "name",
+          "added",
+          "played"
+        ],
+        "type": "string"
+      },
       "ArtistSummary": {
         "description": "An album artist (`GET /library/artists`).",
         "properties": {
@@ -248,6 +298,13 @@
           },
           "art": {
             "description": "Cover of one of its albums.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image": {
+            "description": "The artist's own picture, when a plugin found one\n(`library.set_artist_image`): an http(s) URL on another host, loaded\nfrom there. Clients show it in place of `art`.",
             "type": [
               "string",
               "null"
@@ -1213,6 +1270,26 @@
             "type": "object"
           },
           {
+            "description": "`PUT /library/artists/image`: an artist's picture, or none.",
+            "properties": {
+              "name": {
+                "enum": [
+                  "library.set_artist_image"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/ArtistImageRequest",
+                "description": "`PUT /library/artists/image`: an artist's picture, or none."
+              }
+            },
+            "required": [
+              "params",
+              "name"
+            ],
+            "type": "object"
+          },
+          {
             "description": "`PATCH /settings`: a JSON merge patch.",
             "properties": {
               "name": {
@@ -1596,6 +1673,26 @@
               "name"
             ],
             "type": "object"
+          },
+          {
+            "description": "`PUT /phones/push`: the calling phone's push token, or none.",
+            "properties": {
+              "name": {
+                "enum": [
+                  "phone.push"
+                ],
+                "type": "string"
+              },
+              "params": {
+                "$ref": "#/components/schemas/PhonePushRequest",
+                "description": "`PUT /phones/push`: the calling phone's push token, or none."
+              }
+            },
+            "required": [
+              "params",
+              "name"
+            ],
+            "type": "object"
           }
         ]
       },
@@ -1726,11 +1823,15 @@
         "description": "`GET /system/developer`, and the result of `system.hostname` and\n`system.ssh`.",
         "properties": {
           "hostname": {
-            "description": "The device's host name: the UI is at `http://<hostname>.local`, SSH\nat `<hostname>.local`.",
+            "description": "The device's host name: the UI is at `http://<hostname>.local`, SSH\nat `<hostname>.local`. On a desktop computer, AudioPi's own name for\nit (`server.hostname`): the UI is at `http://<hostname>.local:7680`.",
             "type": "string"
           },
+          "hostname_status": {
+            "$ref": "#/components/schemas/NameStatus",
+            "description": "Whether `<hostname>.local` answers. A Raspberry Pi's is `active`; a\ndesktop's may be `registering`, `taken` by another device on the\nnetwork, or `unavailable` (no avahi-daemon on the computer)."
+          },
           "ssh": {
-            "description": "The SSH server starts at boot.",
+            "description": "The SSH server starts at boot (never on a desktop: not AudioPi's).",
             "type": "boolean"
           },
           "ssh_running": {
@@ -1740,6 +1841,7 @@
         },
         "required": [
           "hostname",
+          "hostname_status",
           "ssh",
           "ssh_running"
         ],
@@ -2783,6 +2885,16 @@
         ],
         "type": "object"
       },
+      "NameStatus": {
+        "description": "Whether a `.local` name answers.",
+        "enum": [
+          "active",
+          "registering",
+          "taken",
+          "unavailable"
+        ],
+        "type": "string"
+      },
       "NetworkSettings": {
         "description": "`network.*`: the network connection (Settings → Network).",
         "properties": {
@@ -3404,6 +3516,13 @@
                     "null"
                   ]
                 },
+                "image": {
+                  "description": "The artist's own picture, when a plugin found one\n(`library.set_artist_image`): an http(s) URL on another host, loaded\nfrom there. Clients show it in place of `art`.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
                 "name": {
                   "description": "Album artist, as on its albums.",
                   "type": "string"
@@ -4012,13 +4131,46 @@
           "name": {
             "description": "The phone's name, as its app sent it last.",
             "type": "string"
+          },
+          "push": {
+            "description": "Whether its app registered for push notifications (`phone.push`).",
+            "type": "boolean"
           }
         },
         "required": [
           "handle",
           "name",
           "connected",
-          "last_seen_ms"
+          "last_seen_ms",
+          "push"
+        ],
+        "type": "object"
+      },
+      "PhonePushRequest": {
+        "description": "Body of `phone.push`, sent by the phone app only.",
+        "properties": {
+          "id": {
+            "description": "The calling phone's own id (the one its engine socket's `hello`\nsends): letters, digits and `-`, 1–64 of them.",
+            "type": "string"
+          },
+          "lang": {
+            "description": "The app's language (`it`, `pt-BR`), which pushed texts are written\nin; English when blank or not one of the UI's.",
+            "type": "string"
+          },
+          "name": {
+            "description": "The phone's name, for Settings; blank keeps the one it has.",
+            "type": "string"
+          },
+          "token": {
+            "description": "Its push token (Firebase Cloud Messaging), at most 4096 printable\ncharacters; `null` or left out: no push notifications to it any more.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id"
         ],
         "type": "object"
       },
@@ -4790,7 +4942,7 @@
             "type": "array"
           },
           "desktop": {
-            "description": "It also runs on a desktop computer (audiopid `--platform desktop`),\nwhere none of its scripts run (they set up the device, as root): it\nneeds nothing they'd install, or says itself what's missing. A\ndesktop lists only these. Not with `apply`.",
+            "description": "It also runs on a desktop computer (audiopid `--platform desktop`),\nwhere none of its scripts run (they set up the device, as root): it\nneeds nothing they'd install, or says itself what's missing. A\ndesktop lists only these. With `apply`, its program manages there\nwithout `apply.sh` (told by `AUDIOPI_PLUGIN_DESKTOP`).",
             "type": "boolean"
           },
           "disclaimer": {
@@ -5582,9 +5734,16 @@
       "ServerSettings": {
         "description": "`server.*`: the web UI and API.",
         "properties": {
+          "hostname": {
+            "default": "audiopi",
+            "description": "A desktop computer only: AudioPi's own name for it on the network,\npublished over mDNS next to the computer's own (`audiopi`: the UI is\nat `http://audiopi.local:7680`). Changed with `system.hostname`. A\nRaspberry Pi's is its host name.",
+            "maxLength": 63,
+            "minLength": 1,
+            "type": "string"
+          },
           "listen": {
             "default": "0.0.0.0:80",
-            "description": "Address and port of the web UI and API. Takes effect after a restart.",
+            "description": "Address and port of the web UI and API. Takes effect after a restart.\nNot used on a desktop computer (port 7680).",
             "type": "string"
           }
         },
@@ -5594,6 +5753,13 @@
         "additionalProperties": false,
         "description": "`server` in a [`SettingsPatch`].",
         "properties": {
+          "hostname": {
+            "description": "See `ServerSettings.hostname`.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "listen": {
             "description": "See `ServerSettings.listen`.",
             "type": [
@@ -5637,6 +5803,10 @@
                 "type": "null"
               }
             ]
+          },
+          "desktop": {
+            "description": "Also on a desktop computer (the plugin's `desktop`); `false`: only on\na device, the desktop's catalogue leaves it out (e.g. what a device's\nown service would do there, that the computer's isn't the plugin's\nto change).",
+            "type": "boolean"
           },
           "group": {
             "description": "The group it's shown in: settings of one group are a card of their\nown on the plugin's page, titled by its `groups.<group>.title`\nstring (`.help` too), in the order the groups first appear. None:\nin the plugin's main card.",
@@ -5742,6 +5912,7 @@
           "server": {
             "$ref": "#/components/schemas/ServerSettings",
             "default": {
+              "hostname": "audiopi",
               "listen": "0.0.0.0:80"
             }
           },
@@ -5916,6 +6087,14 @@
           "reason"
         ],
         "type": "object"
+      },
+      "SortOrder": {
+        "description": "Direction of a list's sort. Without it each sort keeps its own:\nnames A–Z, years and dates newest first.",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string"
       },
       "SoundCard": {
         "description": "A sound card the system has (ALSA, `/proc/asound/cards`).",
@@ -6913,7 +7092,8 @@
           "now_playing.main",
           "now_playing.actions",
           "plugin.page",
-          "tags.album"
+          "tags.album",
+          "library.artist"
         ],
         "type": "string"
       },
@@ -7396,6 +7576,24 @@
             }
           },
           {
+            "description": "Default: the sort's own (`desc` for `year`, `added` and `played`).",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortOrder"
+            }
+          },
+          {
+            "description": "With `sort=played`: also the albums never played, after the played\nones in either direction, by artist. Default false.",
+            "in": "query",
+            "name": "include_unplayed",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Only albums by this album artist (exact, case-insensitive).",
             "in": "query",
             "name": "artist",
@@ -7643,8 +7841,36 @@
     },
     "/api/v1/library/artists": {
       "get": {
+        "description": "A–Z, recently added first (`sort=added`, by the artist's newest album),\nor (`sort=played`) the artists with a played track, most recently played\nfirst.",
         "operationId": "artists",
         "parameters": [
+          {
+            "description": "Default `name`.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ArtistSort"
+            }
+          },
+          {
+            "description": "Default: the sort's own (`desc` for `added` and `played`).",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/SortOrder"
+            }
+          },
+          {
+            "description": "With `sort=played`: also the artists never played, after the played\nones in either direction, A–Z. Default false.",
+            "in": "query",
+            "name": "include_unplayed",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Index of the first item, default 0.",
             "in": "query",
@@ -7688,7 +7914,57 @@
             }
           }
         },
-        "summary": "List album artists, A–Z.",
+        "summary": "List album artists.",
+        "tags": [
+          "library"
+        ]
+      }
+    },
+    "/api/v1/library/artists/image": {
+      "put": {
+        "description": "An http(s) URL on another host (e.g. one a plugin found), shown in place\nof the cover of one of the artist's albums (`ArtistSummary.image`);\n`url: null` clears it. The artist is an album artist of the library,\nmatched ignoring case; 404 if no album has it. Publishes\n`library.artist`. Same as the WebSocket command\n`library.set_artist_image`.",
+        "operationId": "set_artist_image",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtistImageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistImage"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "No album has that album artist"
+          }
+        },
+        "summary": "Set an artist's picture.",
         "tags": [
           "library"
         ]
@@ -8684,6 +8960,67 @@
           }
         },
         "summary": "The phones known.",
+        "tags": [
+          "phones"
+        ]
+      }
+    },
+    "/api/v1/phones/push": {
+      "put": {
+        "description": "The phone app sends its own id and its push token (Firebase Cloud\nMessaging), or `null` to stop. A phone not known yet is added (at most 8:\n`409 too_many_phones`), and shows `push: true` in `PhoneInfo`; the token\nitself is never shown. Forgetting the phone drops it. Returns the phones\nknown. WebSocket: `phone.push`.",
+        "operationId": "register_phone_push",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhonePushRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhonesState"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "`id` can't be a phone's (`not_found`)"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "8 phones are known already (`too_many_phones`)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "`token` isn't a push token (`invalid_params`)"
+          }
+        },
+        "summary": "Register a phone for push notifications.",
         "tags": [
           "phones"
         ]
@@ -12276,7 +12613,7 @@
     },
     "/api/v1/system/developer": {
       "get": {
-        "description": "The device's host name and whether its SSH server is on, read from the\nsystem each time.",
+        "description": "The device's host name and whether its SSH server is on, read from the\nsystem each time. On a desktop computer, AudioPi's own name for it and\nwhether that answers; SSH is off.",
         "operationId": "state",
         "responses": {
           "200": {
@@ -12287,16 +12624,6 @@
                 }
               }
             }
-          },
-          "409": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
-                }
-              }
-            },
-            "description": "AudioPi runs on a desktop computer (`unsupported`)"
           },
           "502": {
             "content": {
@@ -12317,7 +12644,7 @@
     },
     "/api/v1/system/hostname": {
       "post": {
-        "description": "The device is then at `http://<hostname>.local`; the old name stops\nanswering. `network.state`'s `hostname` follows. Returns the new\ndeveloper settings. WebSocket: `system.hostname`.",
+        "description": "The device is then at `http://<hostname>.local`; the old name stops\nanswering. `network.state`'s `hostname` follows. Returns the new\ndeveloper settings. On a desktop computer it changes AudioPi's own name\nfor it (the computer's host name stays), kept in `server.hostname`, and\nanswers once the network was asked about it: `hostname_status` says\nwhether another device has it. WebSocket: `system.hostname`.",
         "operationId": "hostname",
         "requestBody": {
           "content": {
@@ -12347,7 +12674,7 @@
                 }
               }
             },
-            "description": "Another change is under way (`busy`), or AudioPi runs on a desktop computer (`unsupported`)"
+            "description": "Another change is under way (`busy`)"
           },
           "422": {
             "content": {
