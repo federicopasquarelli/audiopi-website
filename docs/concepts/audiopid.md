@@ -14,7 +14,7 @@ its own crate, and crates communicate through typed channels and
 | `ap-notify` | Notifications: the list in `/data/state/notifications.json`, the declared kinds, the `notifications` topic |
 | `ap-util` | Small shared helpers: atomic file writes, delayed saving, lock helpers |
 | `ap-player` | The queue, play order, shuffle/repeat, undo, transport, volume, receiver hand-over |
-| `ap-engine` | The audio engine: decoding, gapless, crossfade, ReplayGain, streams, a PipeWire stream |
+| `ap-engine` | The audio engine: decoding, gapless, crossfade, ReplayGain, streams, a PipeWire stream (CoreAudio on macOS) |
 | `ap-audio` | The audio switch: a PipeWire session that mutes every source's stream but the holder's; sample rate and mono |
 | `ap-library` | The SQLite index, the scanner, browse and search queries, play history, playlists, cover thumbnails and palettes |
 | `ap-tags` | Reading and writing tags (lofty), safe writes |

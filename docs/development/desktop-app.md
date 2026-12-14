@@ -119,9 +119,10 @@ the Mac version with `desktop/macos/package.sh`: an unsigned `AudioPi.app`
 `audiopi-desktop-macos-arm64.zip` and attached to the run as the artifact
 `desktop-macos`. Its plugins are the desktop ones whose manifest `os`
 allows macOS, so not Spotify. The script fails if a program links a
-library a Mac doesn't have (Homebrew's, say). audiopid doesn't build for
-macOS yet, so the job is allowed to fail without failing CI; its
-`cargo check` step lists what still doesn't compile.
+library a Mac doesn't have (Homebrew's, say). On a Mac, audiopid plays
+through CoreAudio instead of PipeWire. CI requires the job; its
+`cargo check` step lists every crate that doesn't compile. Releases don't
+include the Mac app yet.
 
 To try a build on a Mac: download the artifact from the run's page, unzip
 it, and remove the quarantine flag macOS puts on downloads
