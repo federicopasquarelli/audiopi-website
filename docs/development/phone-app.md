@@ -40,17 +40,27 @@ JVM, pick **Use JVM 21**: Capacitor 8 is built for Java 21.
    downloads Gradle and the Android libraries).
 2. Plug in the phone and accept the debugging prompt on it. It appears in
    the device list next to *Run*.
-3. Press **Run**. The app opens on its address screen.
-4. Type the AudioPi's address: the Pi's IP (`192.168.1.20`), or
+3. Press **Run**. The app opens on its address screen, which lists the
+   AudioPis it finds on the phone's network.
+4. Pick one, or type the AudioPi's address: the Pi's IP (`192.168.1.20`), or
    `http://<this PC's IP>:7680` to use the [dev stack](./dev-stack.md)
-   (`./dev.sh run`) from the phone on the same Wi-Fi.
+   (`./dev.sh run`) from the phone on the same Wi-Fi. The dev stack isn't
+   listed: it runs in Docker, without avahi-daemon.
 
 After a UI change, run `./dev.sh app` again and press **Run**. To debug
 the WebView, open `chrome://inspect` in Chrome on the PC while the app is
 running (debug builds only).
 
+Push notifications use Firebase Cloud Messaging: put the Firebase
+project's `google-services.json` in `ui/apps/mobile/android/app/` (from the
+Firebase console, for the package `io.github.federicopasquarelli.audiopi`).
+Without it the app still builds, with push off and a Gradle warning. How
+pushes get from an AudioPi to the phone, and the relay that sends them:
+[Push notifications](./push-relay.md).
+
 `.local` names don't always resolve on Android. Use the IP address if
-`audiopi.local` doesn't connect.
+`audiopi.local` doesn't connect. A device picked from the list is tried at
+its `.local` name first, then at the address the phone found.
 
 ## Away from home
 
@@ -93,6 +103,13 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   covers the REST client's `baseUrl`, the WebSocket URL and `apiUrl()`. Any
   URL to the device built by hand (covers, a path the
   server returned) goes through `apiUrl()`. *Change device* (the device menu next to the bell, phone app only) and the connection banner switch to another device.
+- **The AudioPis on the network:** every AudioPi announces the mDNS service
+  `_audiopi._tcp` ([Finding AudioPis](../api/rest/system.md#finding-audiopis-on-the-network)).
+  `LocalDevicesPlugin.java` browses for it with Android's `NsdManager`
+  while the address screen is open, resolves each one (one at a time) and
+  sends it to `lib/localDevices.ts`; `LocalDevices.vue` asks each one
+  `GET /api/v1/system` and lists those that answer. A browser can't do
+  this, so only the app lists them.
 - **Origins:** the app's pages are at `http://localhost` on Android
   (`androidScheme: 'http'`, since an https page couldn't call the device's
   plain http) and at `capacitor://localhost` on iOS. `audiopid` accepts these

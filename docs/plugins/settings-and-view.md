@@ -200,6 +200,7 @@ order = 0                    # lower first, among the slot's components
 | `now_playing.actions` | Now playing's bottom row of buttons |
 | `plugin.page` | The plugin's own page, under its card |
 | `tags.album` | The album tag editor's panel: a button per plugin at its bottom shows that plugin's component in place of the form ✱ † |
+| `library.artist` | An artist's page in the library, under its Play buttons ‡ |
 
 ✱ These change their place's layout, so a component there says when it
 shows something: it emits `active` (`defineEmits<{ active: [boolean] }>()`,
@@ -215,6 +216,9 @@ not when mounted (they're mounted, hidden, as soon as the editor opens, to
 say with `active` that they have a button). The component fills the panel:
 make its root a flex column (`flex min-h-0 flex-1 flex-col`) with its own
 scrolling body and buttons; the panel has the way back to the form.
+
+‡ Its components get `context`, `{ artist }`: the album artist's name, as
+on its albums (the TheAudioDB plugin's biography).
 
 - The files are compiled into the web app, so no plugin code is loaded at
   run time. Each is its own lazy chunk, loaded only while the

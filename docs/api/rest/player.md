@@ -158,16 +158,30 @@ forwarded, and the source's status and lengths come back as they are.
 ## Phones
 
 `GET /phones` → `PhonesState`: `{phones: [{handle, name, connected,
-last_seen_ms}]}`, the phones known, most recently seen first, for
+last_seen_ms, push}]}`, the phones known, most recently seen first, for
 Settings. `handle` is made by the device to name a phone here, never the
-phone's own id, and nothing about what a phone plays is in it. It's pushed
-on the `phones` topic (`phones.changed`) when a phone is added, forgotten,
-connects or goes.
+phone's own id, and nothing about what a phone plays is in it. `push` says
+whether its app registered for push notifications. It's pushed on the
+`phones` topic (`phones.changed`) when a phone is added, forgotten,
+connects or goes, or its push registration changes.
+
+`PUT /phones/push` (WebSocket `phone.push`) is the phone app registering
+for push notifications: `{"id", "token", "name", "lang"}`, its own id (the
+engine socket's), its Firebase Cloud Messaging token, its name for Settings
+(blank keeps the one it has) and the app's language (`it`, `pt-BR`), which
+the pushes are written in. `"token": null` stops them; the phone stays
+known. A phone not known yet is added, even if it never played (at most 8:
+`409 too_many_phones`). The token is never shown, and forgetting the phone
+drops it. It returns the `PhonesState`; `404 not_found` for an id that
+can't be a phone's, `422 invalid_params` for a token that can't be one.
+Each new notification is then pushed to it
+([Push notifications](../../development/push-relay.md)).
 
 `DELETE /phones/{handle}` (WebSocket `phone.forget`, `{"handle"}`) forgets
 a phone: its player stops, its saved queue is deleted, its media tokens
 stop working and its engine socket, if open, is told `release`. It returns
-the `PhonesState` left, or `404 not_found` for an unknown handle.
+the `PhonesState` left, or `404 not_found` for an unknown handle. Its
+push token goes with it.
 
 ```sh
 curl http://audiopi.local/api/v1/phones

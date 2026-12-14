@@ -2,7 +2,9 @@
 
 AudioPi's interface is a web app served by the device itself at
 `http://audiopi.local` (or the device's address). Open it on a phone, a
-tablet or a computer; there's nothing to install.
+tablet or a computer; there's nothing to install. AudioPi can also run on
+a Linux computer itself, playing through its speakers: see
+[AudioPi on a computer](./desktop-app.md).
 
 ## Layout
 
@@ -58,9 +60,12 @@ only the latest palette is kept, in memory.
 
 ## Theme and language
 
-The theme (light, dark or following the system) and the language (English,
+Light or dark and the colour palette are device settings
+(`appearance.mode`, `appearance.palette`): choosing them in Settings → Theme
+changes them in every browser and the phone app. Automatic follows each
+phone's or computer's own light or dark setting. The language (English,
 Danish, French, German, Italian, Portuguese (Brazilian), Spanish and
-Swedish) are stored per browser, not on the device.
+Swedish) is stored per browser.
 
 ## Live, no polling
 

@@ -3,7 +3,8 @@
 All settings live in one file on the device, `/data/config/audiopi.toml`.
 `audiopid` types and validates them, and each one has its own control in
 **Settings**, which has a page per section (General, Theme, Network,
-Audio, Library, Notifications; for example `/settings/audio`).
+Audio, Library, Notifications, and on a Raspberry Pi Developer; for example
+`/settings/audio`).
 
 Through the API, read them with `GET /api/v1/settings` and change them with a JSON
 merge patch (`PATCH /api/v1/settings`; `null` resets a key). Every change is
@@ -11,7 +12,7 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 
 | Key | Default | Rules and effect |
 |---|---|---|
-| `device.name` | `AudioPi` | 1–63 characters, no control characters. Also the Spotify, AirPlay and Bluetooth name |
+| `device.name` | `AudioPi` | 1–63 characters, no control characters. Also the Spotify, AirPlay and Bluetooth name, unless their plugin's card sets another |
 | `audio.output` | `builtin` | `builtin`, `usb` or `hat:<name>` (from `GET /audio/outputs`). Rewrites the boot configuration; takes effect after a reboot |
 | `audio.sample_rate` | `0` | `0` (follow the source), or 44100, 48000, 88200, 96000, 176400, 192000 Hz. Takes effect at once |
 | `audio.mono` | `false` | Mix to one channel on every speaker. Takes effect at once |
@@ -24,8 +25,11 @@ pushed to all clients as `settings.changed`. See [the API](../api/rest/system.md
 | `library.history_days` | `90` | 0–3650. Plays older than this are dropped from the history; `0` keeps them forever |
 | `notifications.kinds` | `{}` | Kinds of [notification](./notifications.md) turned on (`true`) or off (`false`): `library_scan` for the system's, `<plugin>.<kind>` for a plugin's (`bluetooth.device_connected`). A kind left out takes its default. Merged kind by kind; `null` puts one back to its default |
 | `network.wifi_power_save` | `false` | Wi-Fi power saving. Off, because on the Pi it makes Bluetooth audio drop out and lag. A change reconnects the Wi-Fi network in use |
-| `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart |
+| `server.listen` | `0.0.0.0:80` | Address and port; takes effect after a restart. Not used by the desktop app (port 7680) |
+| `server.hostname` | `audiopi` | The desktop app only: its own name on the network, `http://audiopi.local:7680`, next to the computer's own name. Letters, digits and hyphens, at most 63. Changed in **Settings → General** |
 | `setup.completed` | `false` | While `false`, the app shows the setup wizard |
+| `appearance.mode` | `auto` | `light` or `dark` in every browser and the phone app; `auto` follows each one's own setting |
+| `appearance.palette` | `default` | The app's colours, the same in every browser and the phone app: `default`, `ocean`, `forest`, `sunset`, `rose`, `mocha`, `graphite`, `lavender`, `lagoon`, `crimson`, `amber`, `plum` or `slate` |
 
 ```sh
 curl -X PATCH http://audiopi.local/api/v1/settings \
@@ -35,6 +39,29 @@ curl -X PATCH http://audiopi.local/api/v1/settings \
 
 A misspelled key is an error (`unknown_setting`), and a value that breaks a
 rule is `invalid_setting`. On any error nothing changes.
+
+## Developer settings
+
+**Settings → Developer** (on a Raspberry Pi, not in the desktop app)
+changes two things that belong to the system rather than to AudioPi's
+settings file:
+
+- **Host name**: the device's name on the network, the `<name>` in
+  `http://<name>.local` (and in `ssh <user>@<name>.local`). Letters, digits
+  and hyphens, at most 63. A page opened at the old name moves to the new
+  one by itself; the old name stops answering. It isn't the device name in
+  **General**, which is what AirPlay, Spotify and Bluetooth show (unless
+  their plugin's card gives them a name of their own).
+- **SSH**: turns the SSH server on (now and at every start) or off. You log
+  in as the user set up in Raspberry Pi Imager. Turn it on only on a
+  network you trust.
+
+Uninstalling AudioPi leaves both as they are. Through the API:
+[developer settings](../api/rest/system.md#developer-settings).
+
+In the desktop app, **Settings → General → Network name** is AudioPi's own
+name on the network (`http://<name>.local:7680`). The computer keeps its
+own name too. See [the desktop app](./desktop-app.md#its-name-on-the-network).
 
 ## Plugin settings
 
@@ -56,6 +83,7 @@ never returns them. Change them with
 
 ## Per-browser choices
 
-The theme (light, dark, system) and the language (English, Danish, French,
-German, Italian, Portuguese (Brazilian), Spanish and Swedish) are remembered
-by each browser.
+The language (English, Danish, French, German, Italian, Portuguese
+(Brazilian), Spanish and Swedish) is remembered by each browser. Light or
+dark and the colours are the device's (`appearance.mode`,
+`appearance.palette`), the same everywhere.

@@ -127,7 +127,8 @@ with two choices: the AudioPi, by its name, and **This phone**.
 ### Phones in Settings
 
 **Settings → Audio → Phones** lists the phones that have played on
-themselves from this AudioPi, each connected or when it was last seen.
+themselves from this AudioPi, each connected or when it was last seen, and
+the phones whose app gets its notifications (marked *Notifications*).
 **Forget** deletes a phone's queue from the AudioPi; the phone can play
 on itself again later, starting with an empty queue. An AudioPi keeps up
 to 8 phones: forget one to make room for a ninth.

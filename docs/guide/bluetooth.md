@@ -83,8 +83,9 @@ moment. **Remote volume step** sets how much one press of a volume button
 changes the volume (1, 2 or 5 out of 100). Other buttons, such as arrows, do
 nothing yet. With **Remote control** off, its buttons do nothing.
 
-A remote connecting or disconnecting is a notification too (see below), so
-you'll see one each time it goes to sleep and wakes up again.
+A remote goes to sleep a few seconds after a press and wakes up at the next
+one. That's why it shows as disconnected most of the time: its buttons still
+work.
 
 ::: warning Only the Satechi R2 has been tried
 Other remotes are tested with a simulated adapter and input devices. In
@@ -94,12 +95,12 @@ a classic Bluetooth remote is found in Send mode.
 
 ## Notifications
 
-Any paired Bluetooth device connecting or disconnecting (a phone, a speaker
-or a remote) is a [notification](./notifications.md), with its name:
-switches **Device connected** and **Device disconnected**, both on. Nothing
-is said for the devices already connected when AudioPi starts, nor while
-Bluetooth audio is turned on or off or switches mode (for phones and
-speakers), or Remote control is turned on or off (for remotes).
+A phone or a speaker connecting or disconnecting is a
+[notification](./notifications.md), with its name: switches **Device
+connected** and **Device disconnected**, both on. Remotes aren't: they
+disconnect every time they go to sleep. Nothing is said for the devices
+already connected when AudioPi starts, nor while Bluetooth audio is turned on
+or off or switches mode.
 
 ## Good to know
 

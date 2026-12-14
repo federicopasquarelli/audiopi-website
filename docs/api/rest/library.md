@@ -30,15 +30,27 @@ A root that doesn't exist (an unplugged disk) is reported in
 
 | Call | Returns |
 |---|---|
-| `GET /library/albums?sort=&artist=&genre=&offset=&limit=` | `Page<AlbumSummary>`. `sort`: `artist` (default: album artist, year, title), `title`, `year` (newest first), `added`, `played` (only albums with a played track) |
+| `GET /library/albums?sort=&order=&artist=&genre=&offset=&limit=` | `Page<AlbumSummary>`. `sort`: `artist` (default: album artist, year, title), `title`, `year` (newest first), `added`, `played` (only albums with a played track). `order`: `asc` or `desc`, default the sort's own (names A–Z, the others newest first). `include_unplayed=true` (with `played`): the albums never played too, after the played ones |
 | `GET /library/albums/{id}` | `AlbumDetail`: the summary plus `dir`, `formats` and `tracks` in play order |
-| `GET /library/artists` | `Page<ArtistSummary>`: album artists A–Z with counts and one album's cover |
+| `GET /library/artists?sort=&order=&offset=&limit=` | `Page<ArtistSummary>`: album artists with counts, one album's cover (`art`) and the artist's own picture (`image`: an http(s) URL on another host that a plugin set, `null` for none; show it in place of `art`). `sort`: `name` (default, A–Z), `added` (recently added first, by the artist's newest album), `played` (recently played first; only artists with a played track). `order`: `asc` or `desc`, default the sort's own. `include_unplayed=true` (with `played`): the artists never played too, after the played ones |
 | `GET /library/genres` | `GenreSummary[]` A–Z with album counts |
 | `GET /library/folders?path=` | `FolderListing`: without `path`, the roots; else subfolders (natural order, recursive counts), tracks, `parent` and `ancestors` for breadcrumbs |
 | `GET /library/history` | `Page<PlayedTrack>`: played tracks, latest first, with `played_ms` and `play_count` |
 
 Names sort by their letters without accents or case. Album ids stay the same
 across rescans while the album exists.
+
+## Artist pictures
+
+`PUT /library/artists/image` with `{"name", "url"}` sets an artist's
+picture: `name` is an album artist of the library (matched ignoring case),
+`url` an `http://` or `https://` URL (at most 2048 characters, no spaces),
+or `null` to clear it. `400` for any other `url`, `404` if no album has that
+album artist. It returns `ArtistImage` (`{name, image}`, the name as on the
+albums) and publishes the same as `library.artist`. The picture is kept by
+name, so it's there again if the artist's albums leave the library and come
+back. WebSocket: `library.set_artist_image`. The
+[TheAudioDB plugin](../../guide/artists.md) sets them.
 
 ## Search
 

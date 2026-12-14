@@ -10,6 +10,10 @@ and pipewire-alsa from Debian. Then pick AudioPi in the AirPlay menu of any
 Apple device: from Control Center, the Music app, or any app with an AirPlay
 button.
 
+It's listed under the device's name, unless you give the card's **Name in
+AirPlay** field another one (at most 50 bytes are announced). Changing
+either restarts shairport-sync, which ends a session that's playing.
+
 ## Using it
 
 AudioPi shows the track, artist, album, cover and progress as the sending

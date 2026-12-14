@@ -36,8 +36,8 @@ Start a scan from the card, or with `POST /api/v1/library/scan`
 
 | Section | What's there |
 |---|---|
-| Albums | A cover grid, sorted by artist, title, year, recently added or recently played, loading as you scroll |
-| Artists | Album artists A–Z. An artist's page shows their albums, then every album in full |
+| Albums | A cover grid, sorted by artist, title, year, recently added or recently played (albums never played come after), ascending or descending, loading as you scroll |
+| Artists | Album artists, A–Z, recently added (by their newest album) or recently played (artists never played come after), ascending or descending. An artist's page shows their albums, then every album in full. With the [TheAudioDB plugin](./artists.md), each artist's picture and biography |
 | Folders | The folders as they are on disk, in natural order (`CD2` before `CD10`), with breadcrumbs |
 | Genres | Genre → its albums |
 | Playlists | Your [playlists](./playlists.md) |

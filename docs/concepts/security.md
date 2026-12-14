@@ -50,4 +50,9 @@ shairport-sync, Samba) run as separate processes.
 ## Remote access
 
 SSH and the login are Raspberry Pi OS's, set in Raspberry Pi Imager when the
-card is flashed. AudioPi doesn't change them.
+card is flashed. AudioPi never changes the users or their passwords, but
+**Settings → Developer** can turn the SSH server on or off and rename the
+device. The web app has no login, so anyone who can open it can do that;
+logging in over SSH still takes the user's password or key. audiopid does
+it through two root units polkit lets it start (`audiopi-hostname@<name>`,
+`audiopi-ssh@on|off`), with the host name checked twice.

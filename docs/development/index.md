@@ -54,7 +54,7 @@ the setup wizard. Swagger UI over the spec is at
 ./dev.sh testlib          # a fake library (silent WAVs with covers) in data/dev/music
 ./dev.sh audio on         # play through this PC's speakers; off | status
 ./dev.sh test             # Rust tests
-./dev.sh check            # everything CI checks: fmt, clippy, tests, lint, typecheck, build
+./dev.sh check            # formats the Rust code, then everything else CI checks: clippy, tests, lint, typecheck, build
 ./dev.sh clean            # free space in the Rust build volume (incremental caches)
 ./dev.sh shots            # headless Chrome screenshots (phone + desktop) → data/dev/shots
 ./dev.sh shots setup      # screenshots of the wizard's steps
@@ -83,5 +83,6 @@ only the bundler.
 - [The dev stack](./dev-stack.md): what's simulated and how.
 - [A dev Pi](./dev-pi.md): running it on real hardware.
 - [The phone app](./phone-app.md): the web UI in an Android app, run from Android Studio.
+- [AudioPi on a desktop](./desktop-app.md): audiopid's desktop platform and the tray app that runs it.
 - [Conventions](./conventions.md): the rules the code follows.
 - [Changing the API](./api-changes.md).
