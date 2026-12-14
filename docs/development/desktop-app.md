@@ -113,7 +113,7 @@ entry: the media controls name AudioPi but show a generic icon (MPRIS's
 job also runs clippy for macOS: clippy doesn't link, so no Apple tools are
 needed.
 
-CI's `macos` job, on GitHub's `macos-14` runner (Apple silicon), builds
+CI's `macos` job, on GitHub's `macos-15` runner (Apple silicon), builds
 the Mac version with `desktop/macos/package.sh`: an unsigned `AudioPi.app`
 (a menu-bar app, without a Dock icon), zipped as
 `audiopi-desktop-macos-arm64.zip` and attached to the run as the artifact
