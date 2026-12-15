@@ -6,9 +6,10 @@ inside it, either on a running Pi or, for the SD card image, into Raspberry
 Pi's image at build time. Raspberry Pi OS keeps its partitions, first boot,
 Raspberry Pi Imager's settings and SSH.
 
-::: warning Not run yet
-The installer, the release build and its workflow are written but haven't
-run yet.
+::: warning Not installed yet
+The Release workflow has run: it published the first pre-release,
+`v0.1.0-beta.1`, in December 2026. No one has installed it yet, either on
+a Pi or by flashing its SD card image.
 :::
 
 Releases are published in the public repository
@@ -61,7 +62,15 @@ Push a `v*` tag and the Release workflow builds everything above and
 attaches it to the tag's GitHub release (or run it by hand for an existing
 tag). The desktop package is built first, by a job of its own
 (`desktop/package.sh`); then one job builds the tarball and the SD card
-image and publishes them all together. Locally:
+image and publishes them all together.
+
+A tag with a hyphen (`v0.1.0-beta.1`) is published as a **pre-release**: a
+test version that's never GitHub's latest release. That way the standard
+install command, which downloads `releases/latest`, never installs it. Its
+release notes give the command that does (see below). Tags without a hyphen
+are full releases.
+
+Locally:
 
 ```sh
 scripts/release.sh out/      # any PC with Docker
@@ -78,7 +87,12 @@ curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/late
 
 `AUDIOPI_VERSION=v0.2.0` installs another release; `AUDIOPI_REPO=owner/name`
 takes releases from another repository. Running it again updates: `/data`
-stays.
+stays. While there are only pre-releases, `releases/latest` doesn't exist
+(the command above gets a 404), so a pre-release is installed by its tag:
+
+```sh
+curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/download/v0.1.0-beta.1/install.sh | sudo AUDIOPI_VERSION=v0.1.0-beta.1 bash
+```
 
 ## The SD card image
 
