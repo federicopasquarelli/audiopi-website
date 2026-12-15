@@ -10,20 +10,26 @@ data in `/data`. There are two ways to get it:
 - [On a running Pi](#install): start Raspberry Pi OS Lite, log in and run
   one command.
 
-::: warning No release yet
-The installer is written, but no release has been published yet. Until
-then, use a [dev AudioPi](#a-dev-audiopi) below.
+::: warning Only test versions so far
+Until the first full release, the addresses with `files-latest` below don't
+work. The notes of each test version on the
+[releases page](https://github.com/federicopasquarelli/audiopi-releases/releases)
+have its own address for Imager and its own install command.
 :::
 
 ## With Raspberry Pi Imager
 
 You need [Raspberry Pi Imager](https://www.raspberrypi.com/software/) 2.x.
 
-1. Download `audiopi.rpi-imager-manifest` from the
-   [latest release](https://github.com/federicopasquarelli/audiopi-releases/releases/latest)
-   and double-click it to open it in Imager (or, in Imager, **App Options** →
-   **Content Repository** → **Use custom file**). The OS list now has one
-   entry, **AudioPi**: Raspberry Pi OS Lite (64-bit) with AudioPi installed.
+1. In Imager, open **App Options** → **Content Repository** → **Use custom
+   URL** and enter:
+
+   ```
+   https://raw.githubusercontent.com/federicopasquarelli/audiopi-releases/files-latest/audiopi.rpi-imager-manifest
+   ```
+
+   The OS list now has one entry, **AudioPi**: Raspberry Pi OS Lite (64-bit)
+   with AudioPi installed. Imager downloads it by itself.
 2. Pick your Pi, **AudioPi** and the SD card. In the settings Imager offers,
    set:
    - the host name (the Pi is then at `http://<host name>.local`),
@@ -58,7 +64,7 @@ port or card.
 3. Install AudioPi:
 
    ```sh
-   curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/latest/download/install.sh | sudo bash
+   curl -fsSL https://raw.githubusercontent.com/federicopasquarelli/audiopi-releases/files-latest/install.sh | sudo bash
    ```
 
 4. Open `http://<host>.local` on a phone or PC. The [setup wizard](./first-boot.md)

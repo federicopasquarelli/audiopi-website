@@ -91,7 +91,7 @@ desktop/
   backend: the StatusNotifierItem D-Bus protocol in pure Rust, with no GTK
   or libappindicator. The app has its own workspace because ksni brings
   zbus 5, while the core uses zbus 6. The macOS code (AppKit through
-  `tao`) is checked by CI but not packaged yet.
+  `tao`) is packaged by `desktop/macos/package.sh`.
 
 ## Building and checking
 
@@ -114,20 +114,21 @@ job also runs clippy for macOS: clippy doesn't link, so no Apple tools are
 needed.
 
 CI's `macos` job, on GitHub's `macos-15` runner (Apple silicon), builds
-the Mac version with `desktop/macos/package.sh`: an unsigned `AudioPi.app`
-(a menu-bar app, without a Dock icon), zipped as
-`audiopi-desktop-macos-arm64.zip` and attached to the run as the artifact
+the Mac version with `desktop/macos/package.sh`: `AudioPi.app` (a menu-bar
+app, without a Dock icon, not signed by an Apple developer) in a disk image,
+`audiopi-desktop-macos-arm64.dmg`, attached to the run as the artifact
 `desktop-macos`. Its plugins are the desktop ones whose manifest `os`
 allows macOS, so not Spotify. The script fails if a program links a
 library a Mac doesn't have (Homebrew's, say). On a Mac, audiopid plays
 through CoreAudio instead of PipeWire. CI requires the job; its
-`cargo check` step lists every crate that doesn't compile. Releases don't
-include the Mac app yet.
+`cargo check` step lists every crate that doesn't compile. The Release
+workflow builds it the same way.
 
 To try a build on a Mac: download the artifact from the run's page, unzip
-it, and remove the quarantine flag macOS puts on downloads
-(`xattr -dr com.apple.quarantine AudioPi.app`, or right-click → Open the
-first time). Allow incoming connections when macOS asks, so phones on the
+it, open the disk image and drag AudioPi to Applications, then remove the
+quarantine flag macOS puts on downloads (`xattr -dr com.apple.quarantine
+/Applications/AudioPi.app`, or open it once and click Open Anyway in System
+Settings → Privacy & Security). Allow incoming connections when macOS asks, so phones on the
 network reach it on port 7680.
 
 ## Releases

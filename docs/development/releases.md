@@ -6,20 +6,20 @@ inside it, either on a running Pi or, for the SD card image, into Raspberry
 Pi's image at build time. Raspberry Pi OS keeps its partitions, first boot,
 Raspberry Pi Imager's settings and SSH.
 
-::: warning Not installed yet
-The Release workflow has run: it published the first pre-release,
-`v0.1.0-beta.1`, in December 2026. No one has installed it yet, either on
-a Pi or by flashing its SD card image.
-:::
-
 Releases are published in the public repository
 [audiopi-releases](https://github.com/federicopasquarelli/audiopi-releases)
-(the source repository is private): the Release workflow attaches
-`install.sh`, `audiopi-arm64.tar.gz` and its `.sha256`, the SD card image
-`audiopi-arm64.img.xz`, `audiopi.rpi-imager-manifest`, `audiopi-icon.png`,
-and [AudioPi for Linux desktops](./desktop-app.md)
-(`audiopi-desktop-linux-x86_64.tar.gz`) to a release of the same tag there, with a token in the secret
-`RELEASES_TOKEN`. To try a build without publishing it,
+(the source repository is private) by the Release workflow, with a token in
+the secret `RELEASES_TOKEN`. `scripts/publish.sh` puts them in two places:
+
+| Where | Files | For |
+|---|---|---|
+| The release's page | `audiopi-arm64.img.xz` (the SD card image), `audiopi-desktop-linux-x86_64.tar.gz` and `audiopi-desktop-macos-arm64.dmg` ([AudioPi on a computer](./desktop-app.md)) | People |
+| The branch `files-<tag>` | `install.sh`, `audiopi-arm64.tar.gz` and its `.sha256`, `audiopi.rpi-imager-manifest`, `audiopi-icon.png` | `install.sh` and Raspberry Pi Imager, which download them from `raw.githubusercontent.com` |
+
+A full release also replaces the branch `files-latest`. `v0.1.0-beta.1` came
+before this and has everything on its page.
+
+To try a build without publishing it,
 `./dev.sh pi-install <user>@<host>` builds it here and installs it on the
 Pi the same way (`AUDIOPI_TARBALL`), and `./dev.sh image` builds the SD card
 image and a manifest pointing Imager at it.
@@ -59,14 +59,14 @@ scripts/imager-manifest.py   # the Raspberry Pi Imager OS list for it
 ## Building a release
 
 Push a `v*` tag and the Release workflow builds everything above and
-attaches it to the tag's GitHub release (or run it by hand for an existing
-tag). The desktop package is built first, by a job of its own
-(`desktop/package.sh`); then one job builds the tarball and the SD card
+publishes it (or run it by hand for an existing tag). The desktop packages
+are built first, by jobs of their own (`desktop/package.sh` on Linux,
+`desktop/macos/package.sh` on macOS); then one job builds the tarball and the SD card
 image and publishes them all together.
 
 A tag with a hyphen (`v0.1.0-beta.1`) is published as a **pre-release**: a
-test version that's never GitHub's latest release. That way the standard
-install command, which downloads `releases/latest`, never installs it. Its
+test version that's never GitHub's latest release and doesn't replace
+`files-latest`. That way the standard install command never installs it. Its
 release notes give the command that does (see below). Tags without a hyphen
 are full releases.
 
@@ -82,16 +82,16 @@ programs already in `files/opt/audiopi`.
 ## Installing and updating
 
 ```sh
-curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/latest/download/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/federicopasquarelli/audiopi-releases/files-latest/install.sh | sudo bash
 ```
 
 `AUDIOPI_VERSION=v0.2.0` installs another release; `AUDIOPI_REPO=owner/name`
 takes releases from another repository. Running it again updates: `/data`
-stays. While there are only pre-releases, `releases/latest` doesn't exist
+stays. While there are only pre-releases, `files-latest` doesn't exist
 (the command above gets a 404), so a pre-release is installed by its tag:
 
 ```sh
-curl -fsSL https://github.com/federicopasquarelli/audiopi-releases/releases/download/v0.1.0-beta.1/install.sh | sudo AUDIOPI_VERSION=v0.1.0-beta.1 bash
+curl -fsSL https://raw.githubusercontent.com/federicopasquarelli/audiopi-releases/files-v0.1.0-beta.2/install.sh | sudo AUDIOPI_VERSION=v0.1.0-beta.2 bash
 ```
 
 ## The SD card image

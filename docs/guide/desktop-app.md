@@ -1,19 +1,20 @@
 # AudioPi on a computer
 
-<Badge text="Linux, new" type="warning" />
+<Badge text="New" type="warning" />
 
 AudioPi also runs on a desktop computer instead of a Raspberry Pi. It plays
 your music folder through the computer's speakers, and you use the same
 [web app](./web-app.md) in your browser, or from your phone on the same
-network. An icon in the tray starts AudioPi, opens it, and shows what's
+network. An icon in the tray (the menu bar on a Mac) starts AudioPi, opens it, and shows what's
 playing.
 
-For now this is Linux only; macOS comes later.
+It runs on Linux and on Macs with Apple silicon (macOS 11 or later). The Mac
+app is a first version, not yet tried on many Macs.
 
-## Installing it
+## Installing it on Linux
 
 Download `audiopi-desktop-linux-x86_64.tar.gz` from the
-[latest release](https://github.com/federicopasquarelli/audiopi-releases/releases/latest),
+[releases page](https://github.com/federicopasquarelli/audiopi-releases/releases),
 then run:
 
 ```sh
@@ -29,6 +30,23 @@ so if something is missing.
 To remove it: `audiopi-desktop/install.sh --uninstall`. Your settings,
 playlists and library index stay in `~/.local/share/audiopi`; delete that
 folder to start over.
+
+## Installing it on a Mac
+
+1. Download `audiopi-desktop-macos-arm64.dmg` from the
+   [releases page](https://github.com/federicopasquarelli/audiopi-releases/releases),
+   open it and drag **AudioPi** to **Applications**.
+2. Open AudioPi. macOS blocks it the first time, because the app isn't signed
+   with an Apple developer account.
+3. Go to **System Settings → Privacy & Security**, click **Open Anyway** next
+   to AudioPi and confirm. From then on it opens normally.
+4. If macOS asks whether AudioPi may accept incoming connections, allow it, so
+   your phone can reach it.
+
+AudioPi has no Dock icon: look for it in the menu bar. Spotify isn't
+available on a Mac.
+
+To remove it, quit AudioPi and delete it from Applications.
 
 ## Using it
 
