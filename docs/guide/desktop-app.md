@@ -90,10 +90,9 @@ The computer's own name doesn't change. To use another name, go to
 
 **Settings → Plugins** lists the plugins that work on a computer: Spotify,
 YouTube, SoundCloud, Bandcamp, Radio, Jellyfin, lyrics (LRCLIB),
-MusicBrainz, the library organizer, Soulseek and, on Linux, AudioPi
-Anywhere. Install them as on a Pi; nothing is installed on the computer
-itself. The ones that only make sense
-on a Pi (Bluetooth, network shares, the display, the knob, the LED…) aren't
+MusicBrainz, the library organizer, Soulseek and AudioPi Anywhere. Install
+them as on a Pi; nothing is installed on the computer itself. The ones that
+only make sense on a Pi (Bluetooth, network shares, the display, the knob, the LED…) aren't
 listed, and neither is AirPlay for now.
 
 Spotify and YouTube take over the speakers as on a Pi: when one starts,
@@ -104,6 +103,12 @@ app instead of setting one up: install that app (the plugin's card links
 to it) and sign in with it, and the card shows the address AudioPi has
 from anywhere, ending in `:7680`. Signing in and out happens in that app,
 not in AudioPi, and there's no HTTPS setting.
+
+On a Mac, install the version from the app's website, not the App Store's:
+AudioPi can't read the App Store version's address. The Mac's user also has
+to be an administrator. Without either, the card says it can't read the
+address, but AudioPi can still be reached from anywhere at the Mac's name
+on your private network, ending in `:7680`.
 
 **Firewall.** Phones find Spotify Connect and YouTube on the home network.
 If your computer has a firewall on (Fedora's is on by default), open mDNS

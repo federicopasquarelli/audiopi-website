@@ -42,8 +42,8 @@ JVM, pick **Use JVM 21**: Capacitor 8 is built for Java 21.
    the device list next to *Run*.
 3. Press **Run**. The app opens on its address screen, which lists the
    AudioPis it finds on the phone's network.
-4. Pick one, or type the AudioPi's address: the Pi's IP (`192.168.1.20`), or
-   `http://<this PC's IP>:7680` to use the [dev stack](./dev-stack.md)
+4. Pick one, or press **Enter an address** and type the AudioPi's: the Pi's
+   IP (`192.168.1.20`), or `http://<this PC's IP>:7680` to use the [dev stack](./dev-stack.md)
    (`./dev.sh run`) from the phone on the same Wi-Fi. The dev stack isn't
    listed: it runs in Docker, without avahi-daemon.
 
@@ -76,9 +76,10 @@ the phone:
    page opens in the browser: sign in to the same account and connect the
    phone, then come back to the app.
 3. The AudioPis on the network are listed. **Connect** to one. Its address
-   (`http://<name>.<network>.ts.net`) works at home and away. The address
-   screen still offers the last address you typed, so going back to the
-   Pi's home address doesn't mean typing it again.
+   (`http://<name>.<network>.ts.net`, ending in `:7680` for AudioPi on a
+   computer) works at home and away. **Enter an address** still offers the
+   last address you typed, so going back to the Pi's home address doesn't
+   mean typing it again.
 
 The phone stays signed in: the node starts with the app. **Sign out** on the
 address screen (*Change device*, in the device menu next to the bell) removes the phone

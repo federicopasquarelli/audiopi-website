@@ -44,12 +44,15 @@ setting marked `desktop = false` isn't listed there.
 
 The desktop's plugins: Spotify (Soloist's x86_64 build), YouTube,
 SoundCloud, Bandcamp, Radio, Jellyfin, LRCLIB, MusicBrainz, the organizer,
-Soulseek and AudioPi Anywhere (Linux only). Not AirPlay for now.
+Soulseek and AudioPi Anywhere. Not AirPlay for now.
 
 AudioPi Anywhere on a desktop only shows the computer's own Tailscale,
 which belongs to the whole computer: no buttons, no preferences set, no
 HTTPS (its `https` setting is `desktop = false`). Not signed in, its card
-says to sign in with the computer's app; no tailscaled, to install it.
+says to sign in with the computer's app; no tailscaled, to install it. On
+macOS it reads the standalone app's port and token from `/Library/Tailscale`
+(the token needs an administrator's account); the App Store's app keeps them
+in its sandbox, so the card says it can't read the address.
 
 The audio switch runs as on a Pi, so a receiver taking over mutes the
 queue's stream even if its pause fails. It's started without an output
