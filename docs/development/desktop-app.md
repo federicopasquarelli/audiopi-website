@@ -16,7 +16,7 @@ shows what users see.
 | Data | `/data` | `$XDG_DATA_HOME/audiopi` (`~/.local/share/audiopi`) |
 | Run folder | `/run/audiopi` | `$XDG_RUNTIME_DIR/audiopi` |
 | Listens on | `server.listen` (`0.0.0.0:80`) | `0.0.0.0:7680` (`--listen` wins) |
-| `.local` name | The Pi's host name (Settings → Developer) | Its own, `server.hostname` (`audiopi`), published with the computer's addresses through its avahi-daemon; the computer's host name is left alone |
+| `.local` name | The Pi's host name (Settings → Developer) | Its own, `server.hostname` (`audiopi`), published with the computer's addresses through its avahi-daemon (on macOS, Bonjour's `dns-sd` command, with one address); the computer's host name is left alone |
 | Library at first start | `/data/music` | the user's music folder (`XDG_MUSIC_DIR`, else `~/Music`) |
 | Network | NetworkManager, setup hotspot | not managed |
 | Audio output | boot configuration, reboot | the computer's own (`audio.output` only kept) |
@@ -125,7 +125,9 @@ allows macOS, so not Spotify. The script fails if a program links a
 library a Mac doesn't have (Homebrew's, say). On a Mac, audiopid plays
 through CoreAudio instead of PipeWire. CI requires the job; its
 `cargo check` step lists every crate that doesn't compile. The Release
-workflow builds it the same way.
+workflow builds it the same way. To try a branch's build on a Mac,
+`./dev.sh ci-builds [branch]` downloads the newest successful run's
+`.dmg` into `data/dev/ci/<branch>/` (it needs GitHub's `gh`, signed in).
 
 To try a build on a Mac: download the artifact from the run's page, unzip
 it, open the disk image and drag AudioPi to Applications, then remove the

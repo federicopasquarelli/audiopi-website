@@ -81,10 +81,10 @@ The computer's own name doesn't change. To use another name, go to
 
 - If another device already has the name (an AudioPi Pi called `audiopi`,
   say), the card says so: choose another one.
-- It needs avahi-daemon, the mDNS service most Linux desktops run. Without
-  it the card says the name isn't announced; the computer's own address
-  still works.
-- On macOS this doesn't work yet.
+- On Linux it needs avahi-daemon, the mDNS service most Linux desktops run.
+  Without it the card says the name isn't announced; the computer's own
+  address still works.
+- On a Mac it uses macOS's own Bonjour: nothing to install.
 
 ## Plugins
 
