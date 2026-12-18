@@ -16,8 +16,7 @@ the secret `RELEASES_TOKEN`. `scripts/publish.sh` puts them in two places:
 | The release's page | `audiopi-arm64.img.xz` (the SD card image), `audiopi-desktop-linux-x86_64.tar.gz` and `audiopi-desktop-macos-arm64.dmg` ([AudioPi on a computer](./desktop-app.md)) | People |
 | The branch `files-<tag>` | `install.sh`, `audiopi-arm64.tar.gz` and its `.sha256`, `audiopi.rpi-imager-manifest`, `audiopi-icon.png` | `install.sh` and Raspberry Pi Imager, which download them from `raw.githubusercontent.com` |
 
-A full release also replaces the branch `files-latest`. `v0.1.0-beta.1` came
-before this and has everything on its page.
+A full release also replaces the branch `files-latest`.
 
 To try a build without publishing it,
 `./dev.sh pi-install <user>@<host>` builds it here and installs it on the

@@ -5,8 +5,19 @@
 `GET /system` → `SystemInfo`:
 
 ```json
-{ "name": "Living room", "version": "0.1.0", "api": 1, "uptime_ms": 2792 }
+{
+  "name": "Living room", "version": "0.1.0", "api": 1, "uptime_ms": 2792, "platform": "desktop",
+  "address": "http://192.168.1.20:7680",
+  "local_address": "http://audiopi.local:7680",
+  "open_link": "https://audiopi-push.onrender.com/open/#192.168.1.20:7680"
+}
 ```
+
+`address` is where a phone on the same network reaches AudioPi, by IP
+address; `local_address` is the same by its `.local` name (`null` while the
+name doesn't answer), which keeps working when the IP address changes.
+`open_link` opens `address` on a phone, in AudioPi's app when it's
+installed; it's what the setup wizard's QR code holds on a computer.
 
 ## Settings
 

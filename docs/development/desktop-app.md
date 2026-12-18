@@ -16,7 +16,7 @@ shows what users see.
 | Data | `/data` | `$XDG_DATA_HOME/audiopi` (`~/.local/share/audiopi`) |
 | Run folder | `/run/audiopi` | `$XDG_RUNTIME_DIR/audiopi` |
 | Listens on | `server.listen` (`0.0.0.0:80`) | `0.0.0.0:7680` (`--listen` wins) |
-| `.local` name | The Pi's host name (Settings → Developer) | Its own, `server.hostname` (`audiopi`), published with the computer's addresses through its avahi-daemon; the computer's host name is left alone |
+| `.local` name | The Pi's host name (Settings → Developer) | Its own, `server.hostname` (`audiopi`), published with the computer's addresses through its avahi-daemon (on macOS, Bonjour's `dns-sd` command, with one address); the computer's host name is left alone |
 | Library at first start | `/data/music` | the user's music folder (`XDG_MUSIC_DIR`, else `~/Music`) |
 | Network | NetworkManager, setup hotspot | not managed |
 | Audio output | boot configuration, reboot | the computer's own (`audio.output` only kept) |
@@ -44,12 +44,15 @@ setting marked `desktop = false` isn't listed there.
 
 The desktop's plugins: Spotify (Soloist's x86_64 build), YouTube,
 SoundCloud, Bandcamp, Radio, Jellyfin, LRCLIB, MusicBrainz, the organizer,
-Soulseek and AudioPi Anywhere (Linux only). Not AirPlay for now.
+Soulseek and AudioPi Anywhere. Not AirPlay for now.
 
 AudioPi Anywhere on a desktop only shows the computer's own Tailscale,
 which belongs to the whole computer: no buttons, no preferences set, no
 HTTPS (its `https` setting is `desktop = false`). Not signed in, its card
-says to sign in with the computer's app; no tailscaled, to install it.
+says to sign in with the computer's app; no tailscaled, to install it. On
+macOS it reads the standalone app's port and token from `/Library/Tailscale`
+(the token needs an administrator's account); the App Store's app keeps them
+in its sandbox, so the card says it can't read the address.
 
 The audio switch runs as on a Pi, so a receiver taking over mutes the
 queue's stream even if its pause fails. It's started without an output
@@ -122,7 +125,9 @@ allows macOS, so not Spotify. The script fails if a program links a
 library a Mac doesn't have (Homebrew's, say). On a Mac, audiopid plays
 through CoreAudio instead of PipeWire. CI requires the job; its
 `cargo check` step lists every crate that doesn't compile. The Release
-workflow builds it the same way.
+workflow builds it the same way. To try a branch's build on a Mac,
+`./dev.sh ci-builds [branch]` downloads the newest successful run's
+`.dmg` into `data/dev/ci/<branch>/` (it needs GitHub's `gh`, signed in).
 
 To try a build on a Mac: download the artifact from the run's page, unzip
 it, open the disk image and drag AudioPi to Applications, then remove the

@@ -87,6 +87,23 @@ are `{"error": {"code", "message"}}`: `400 bad_request`, `413 too_large`
 
 `GET /healthz` answers `{"ok": true}`.
 
+### Phone links
+
+The relay also serves what a desktop's QR code opens (`GET /system`'s
+`open_link`, `https://audiopi-push.onrender.com/open/#<address>`):
+
+- `GET /open/`: a page that sends the browser on to
+  `http://<address>/`, the address read from the fragment (which the relay
+  never receives). It only goes to addresses on a home network (10/8,
+  172.16/12, 192.168/16, `.local` names), so the link can't send anyone
+  elsewhere, and only its own script runs (a hash-based
+  `Content-Security-Policy`).
+- `GET /.well-known/assetlinks.json`: Android's Digital Asset Links, which
+  let the phone app open those links itself (an App Link): one statement
+  for `io.github.federicopasquarelli.audiopi` with the SHA-256
+  fingerprints in `ANDROID_CERT_FINGERPRINTS`. Without them it's `[]`
+  and links open in the browser.
+
 ### Its protection
 
 The relay has no secret: anything in an AudioPi release would be public.
@@ -115,7 +132,14 @@ src/main.ts`, deployed again only when `relay/` changes.
    `FIREBASE_SERVICE_ACCOUNT`: paste the whole JSON file's content.
 3. When it's live, open `https://<service>.onrender.com/healthz`.
 4. If the address isn't `https://audiopi-push.onrender.com`, put it in
-   `push::DEFAULT_RELAY` (`core/crates/audiopid/src/push.rs`).
+   `push::DEFAULT_RELAY` (`core/crates/audiopid/src/push.rs`), the app's
+   intent filter (`AndroidManifest.xml`) and `RELAY_HOST`
+   (`ui/apps/web/src/lib/openLink.ts`).
+5. Set `ANDROID_CERT_FINGERPRINTS` to the SHA-256 fingerprint of each key
+   the app is signed with, separated by commas (`keytool -list -v
+   -keystore <keystore>` prints it; Android Studio's builds use the debug
+   keystore, `~/.android/debug.keystore`, password `android`). They aren't
+   secret. Then check `https://<service>.onrender.com/.well-known/assetlinks.json`.
 
 An AudioPi takes another relay from `--push-relay` or
 `AUDIOPI_PUSH_RELAY`; an empty value turns push notifications off.
@@ -124,7 +148,9 @@ An AudioPi takes another relay from `--push-relay` or
 A free web service stops after 15 minutes without requests, and the next
 one wakes it, which takes about a minute. audiopid waits up to 90 seconds
 for the relay, so the first push after a quiet spell arrives late but
-arrives.
+arrives. A phone link's page waits the same minute, and Android checks
+`assetlinks.json` when the app is installed: if the relay was asleep then,
+links open in the browser until Android checks again.
 :::
 
 ## Not done yet
