@@ -120,6 +120,14 @@ The UI side is `lib/tailnet.ts` and `AnywhereSignIn.vue`.
   manifest, so the device can be reached over plain http. `@capacitor/app`
   handles the back button: it goes back in the WebView's history, then
   leaves the app.
+- **Phone links:** an intent filter with `android:autoVerify` takes the
+  relay's `https://audiopi-push.onrender.com/open/…` links (a desktop's QR
+  code), verified against the relay's `assetlinks.json`
+  ([the relay](./push-relay.md#phone-links)). `lib/openLink.ts` reads the
+  address in the link's fragment (`App.getLaunchUrl()`, and
+  `appUrlOpen` while the app runs) and connects to it, only for home
+  network addresses. To check verification on a phone:
+  `adb shell pm get-app-links io.github.federicopasquarelli.audiopi`.
 
 ## The app icon
 

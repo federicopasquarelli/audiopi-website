@@ -62,6 +62,23 @@ To remove it, quit AudioPi and delete it from Applications.
   `http://audiopi.local:7680` (or `http://<computer name>.local:7680`, or
   the computer's address). The phone app lists it on its address screen.
 
+## Opening it on your phone
+
+The first step of setup, on the computer, shows a QR code; it's also in
+**Settings → General → Open on your phone**. Scan it with the phone's
+camera:
+
+- With the AudioPi app installed (Android), the app opens and connects to
+  the computer.
+- Without it, the phone's browser opens AudioPi.
+
+The phone has to be on the same network as the computer, and the scan
+needs the phone to have internet: the code goes through AudioPi's own
+page, which sends the phone on to the computer's address (the address
+never reaches that page). The first scan after a quiet spell can take up
+to a minute. The address is written under the code too, to type in a
+browser.
+
 The first time, AudioPi uses your Music folder as its library and scans it.
 To use other folders, go to **Settings → Library**.
 
