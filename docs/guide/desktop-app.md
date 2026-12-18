@@ -77,7 +77,9 @@ needs the phone to have internet: the code goes through AudioPi's own
 page, which sends the phone on to the computer's address (the address
 never reaches that page). The first scan after a quiet spell can take up
 to a minute. The address is written under the code too, to type in a
-browser.
+browser: the computer's name on the network (`audiopi.local:7680`, as the
+app lists it), and its IP address to try if a browser can't open that
+name.
 
 The first time, AudioPi uses your Music folder as its library and scans it.
 To use other folders, go to **Settings → Library**.
