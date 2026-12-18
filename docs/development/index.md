@@ -10,7 +10,10 @@ website has its own repository and `dev.sh` ([This website](./website.md)).
 Caches live in Docker volumes. Builds are incremental: the Rust build folder
 (volume `audiopi-cargo-target`) is kept between runs, and after each build
 `scripts/cargo.sh` deletes what the last three days with builds didn't use,
-so it stays at about what your builds need (around 10 GB for `check`).
+so it stays at about what your builds need. Past 10 GB
+(`AUDIOPI_TARGET_MAX_GB`) it keeps only what the last 24 hours used, then
+drops the incremental caches. Dev builds carry line numbers only, no full
+debug info: all of `check`'s builds take about 6 GB.
 `./dev.sh clean` frees more at once.
 
 ## The repository
